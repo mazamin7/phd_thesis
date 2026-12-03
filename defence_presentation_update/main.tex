@@ -3074,6 +3074,31 @@ Consider a domain $\Omega$ decomposed into $2$ subdomains $\Omega_1,\Omega_2$ ov
     \end{block}
 \end{frame}
 
+\begin{frame}{3. DPNN benchmark: multimodal standing waves}
+    \centering
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{0.38\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{images/0_StandingWaves_u0_recon.pdf}
+            \vspace{1mm}
+            {\scriptsize Reconstruction of $u_0(x)$}
+        \end{column}
+        \begin{column}{0.58\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{images/0_StandingWaves_spacetime.png}
+            \vspace{1mm}
+            {\scriptsize Reference field and absolute errors}
+        \end{column}
+    \end{columns}
+
+    \vspace{2mm}
+    \begin{block}{}
+        \centering
+        \small
+        For multimodal standing waves, the tested PINN gives the lowest field error (2.80\%). PSTD-DPNN and FDTD-DPNN give 6.21\% and 7.90\%, while PSTD-DPNN takes 12.5 ms/epoch versus 95.1 ms/epoch for the PINN.
+    \end{block}
+\end{frame}
+
 \begin{frame}{3. DPNN benchmark: smooth Gaussian pulse}
 
     \centering
@@ -3127,7 +3152,7 @@ Consider a domain $\Omega$ decomposed into $2$ subdomains $\Omega_1,\Omega_2$ ov
             \centering
             \includegraphics[width=\textwidth]{images/2_Triangle_spacetime.png}
             \vspace{1mm}
-            {\scriptsize Absolute error over space and time}
+            {\scriptsize Reference field and absolute errors}
         \end{column}
     \end{columns}
     \vspace{4mm}
