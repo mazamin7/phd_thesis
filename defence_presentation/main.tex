@@ -2702,7 +2702,7 @@ Consider a domain $\Omega$ decomposed into $2$ subdomains $\Omega_1,\Omega_2$ ov
     \vspace{3mm}
     \begin{block}{}
         \centering\small
-        Lossless ARD-PSTD in a stepped room, partitioned into three rectangular subdomains. The wavefronts clearly cross the virtual interfaces without visible spurious reflections.
+        Lossless ARD-PSTD in the three-subdomain room. The wavefronts clearly cross the virtual interfaces without visible spurious reflections.
     \end{block}
 
 \end{frame}
@@ -2715,11 +2715,11 @@ Consider a domain $\Omega$ decomposed into $2$ subdomains $\Omega_1,\Omega_2$ ov
     \vspace{2mm}
     \begin{block}{}
         \centering\small
-        Below 200 Hz, coarse ARD-PSTD, fine FDTD, and fine TD-FEM agree closely on the modal peaks in the stepped room.
+        Below 200 Hz, coarse ARD-PSTD, fine FDTD, and fine TD-FEM agree closely on the modal peaks in the three-subdomain room.
     \end{block}
 \end{frame}
 
-\begin{frame}{2. ARD: Damping in a stepped 3D room}
+\begin{frame}{2. ARD: Damping in the three-subdomain room}
     \pgfsetblendmode{multiply}
     \centering
     \begin{tabular}{cccc}
@@ -2999,36 +2999,55 @@ Consider a domain $\Omega$ decomposed into $2$ subdomains $\Omega_1,\Omega_2$ ov
 
 \end{frame}
 
-\begin{frame}{3. DPNN benchmark: setup and methods}
-    \centering
+\begin{frame}{3. DPNN benchmark: physical experiments}
+    \small
+    \textbf{Three initial pressure profiles} on a 1D domain $[0,2]$ m:
+    \begin{itemize}
+        \item \textbf{Standing waves:} sum of the first five cosine modes
+        \item \textbf{Gaussian pulse:} smooth, centred at $x=1$ m, $\sigma=0.1$ m
+        \item \textbf{Triangular pulse:} non-smooth, centred at $x=1$ m, half-width $0.1$ m
+    \end{itemize}
+    \vspace{2mm}
+    \textbf{Synthetic microphone recordings}
+    \begin{itemize}
+        \item \textbf{10 sensors}, recording for \textbf{2 s} at 41 instants ($\Delta t=0.05$ s)
+        \item Gaussian measurement noise at \textbf{30 dB signal-to-noise ratio}
+        \item Common medium: $c=1$ m/s, $\gamma=0.1$ s$^{-1}$, $\nu=0.005$ m$^2$/s
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{3. DPNN benchmark: compared methods}
+    \setbeamercolor{block title}{fg=black,bg=black!12}
+    \setbeamercolor{block body}{fg=black,bg=black!5}
     \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.46\textwidth}
-            \small
-            \textbf{Common benchmark}
-            \begin{itemize}
-                \item 1D damped wave equation on $[0,2]$ m
-                \item 10 sensors and 41 time samples
-                \item 30 dB Gaussian measurement noise
-                \item standing-wave, Gaussian, and triangular initial profiles
-            \end{itemize}
+        \begin{column}{0.32\textwidth}
+            \begin{block}{PSTD-DPNN}
+                \footnotesize
+                Initial field: SIREN, 3 hidden layers of 32 units.\\[2mm]
+                \textbf{2,211} trainable parameters.\\[2mm]
+                Exact modal propagator; 40 spatial nodes.
+            \end{block}
         \end{column}
-        \begin{column}{0.48\textwidth}
-            \small
-            \textbf{Compared inverse solvers}
-            \begin{itemize}
-                \item PSTD-DPNN: exact modal propagator
-                \item FDTD-DPNN: second-order finite differences
-                \item PINN: 4 layers, 128 units, 300 collocation points per epoch
-                \item 350 Adam epochs on CPU
-            \end{itemize}
+        \begin{column}{0.32\textwidth}
+            \begin{block}{FDTD-DPNN}
+                \footnotesize
+                Initial field: SIREN, 3 hidden layers of 32 units.\\[2mm]
+                \textbf{2,211} trainable parameters.\\[2mm]
+                Second-order differences; 41 spatial nodes.
+            \end{block}
+        \end{column}
+        \begin{column}{0.32\textwidth}
+            \begin{block}{PINN}
+                \footnotesize
+                Space-time field: SIREN, 4 hidden layers of 128 units.\\[2mm]
+                \textbf{50,051} trainable parameters.\\[2mm]
+                PDE residual at 300 collocation points per epoch.
+            \end{block}
         \end{column}
     \end{columns}
-
-    \vspace{4mm}
-    \begin{block}{}
-        \centering\small
-        The comparison evaluates the reconstructed initial field, full space-time field, attenuation parameters $\gamma$ and $\nu$, and measured time per epoch.
-    \end{block}
+    \vspace{3mm}
+    \centering\small
+    All methods estimate $\gamma$ and $\nu$ and use \textbf{350 Adam epochs on CPU}.
 \end{frame}
 
 \begin{frame}{3. DPNN benchmark: quantitative comparison}
@@ -3040,13 +3059,13 @@ Consider a domain $\Omega$ decomposed into $2$ subdomains $\Omega_1,\Omega_2$ ov
         \midrule
         Standing waves & PSTD-DPNN & 6.21\% & 12.5 ms \\
         & FDTD-DPNN & 7.90\% & 21.6 ms \\
-        & PINN & 2.80\% & 95.1 ms \\
+        & PINN & \textbf{2.80\%} & 95.1 ms \\
         \midrule
-        Gaussian pulse & PSTD-DPNN & 1.68\% & 12.1 ms \\
+        Gaussian pulse & PSTD-DPNN & \textbf{1.68\%} & \textbf{12.1 ms} \\
         & FDTD-DPNN & 5.91\% & 21.0 ms \\
         & PINN & 5.73\% & 93.1 ms \\
         \midrule
-        Triangular pulse & PSTD-DPNN & 3.09\% & 13.8 ms \\
+        Triangular pulse & PSTD-DPNN & \textbf{3.09\%} & \textbf{13.8 ms} \\
         & FDTD-DPNN & 14.67\% & 22.4 ms \\
         & PINN & 28.20\% & 91.3 ms \\
         \bottomrule
@@ -3054,7 +3073,7 @@ Consider a domain $\Omega$ decomposed into $2$ subdomains $\Omega_1,\Omega_2$ ov
 
     \vspace{2mm}
     \footnotesize
-    The PINN baseline is strongest on smooth standing waves. PSTD-DPNN gives the lowest field error for the localized Gaussian and non-smooth triangular profiles, with roughly one seventh of the tested PINN epoch time.
+    The \textbf{PINN is most accurate for standing waves}, but represents the full space-time field with \textbf{50,051 parameters} and takes 95.1 ms/epoch. PSTD-DPNN represents only the initial field (2,211 parameters) and takes 12.5 ms/epoch. It has the lowest error for the two localized profiles.
 \end{frame}
 
 \begin{frame}{3. DPNN benchmark: what determines parameter recovery}
@@ -3064,16 +3083,16 @@ Consider a domain $\Omega$ decomposed into $2$ subdomains $\Omega_1,\Omega_2$ ov
         \toprule
         Profile & PSTD-DPNN field error & $\gamma$ error & $\nu$ error \\
         \midrule
-        Standing waves & 6.21\% & 86.0\% & 11.0\% \\
+        Standing waves & 6.21\% & \textbf{86.0\%} & 11.0\% \\
         Gaussian pulse & 1.68\% & 3.5\% & 2.0\% \\
         Triangular pulse & 3.09\% & 4.7\% & 3.6\% \\
         \bottomrule
     \end{tabular}
 
-    \vspace{7mm}
+    \vspace{3mm}
     \begin{block}{}
         \centering\small
-        Parameter recovery depends on the initial profile and its modal content. In the tested localized profiles, PSTD-DPNN identifies both attenuation parameters within 5\%; the standing-wave case makes $\gamma$ substantially harder to identify.
+        \textbf{Modal decay depends on $\gamma+\nu k^2$.} Limited or unevenly observed modal content can make the two contributions difficult to separate, offering a possible explanation for the larger standing-wave errors. The localized cases recover both parameters within \textbf{5\%}.
     \end{block}
 \end{frame}
 
@@ -3099,7 +3118,7 @@ Consider a domain $\Omega$ decomposed into $2$ subdomains $\Omega_1,\Omega_2$ ov
     \begin{block}{}
         \centering
         \small
-        For multimodal standing waves, the tested PINN gives the lowest field error (2.80\%). PSTD-DPNN and FDTD-DPNN give 6.21\% and 7.90\%, while PSTD-DPNN takes 12.5 ms/epoch versus 95.1 ms/epoch for the PINN.
+        For multimodal standing waves, the tested PINN gives the lowest field error (\textbf{2.80\%}). PSTD-DPNN and FDTD-DPNN give 6.21\% and 7.90\%, while PSTD-DPNN takes \textbf{12.5 ms/epoch} versus 95.1 ms/epoch for the PINN.
     \end{block}
 \end{frame}
 
@@ -3139,7 +3158,7 @@ Consider a domain $\Omega$ decomposed into $2$ subdomains $\Omega_1,\Omega_2$ ov
     \begin{block}{}
         \centering
         \small
-        For the smooth pulse, PSTD-DPNN gives 1.68\% field error and recovers $\gamma$ and $\nu$ within 3.5\% and 2.0\%. The tested PINN gives 5.73\% field error and costs 93.1 ms/epoch, versus 12.1 ms/epoch for PSTD-DPNN.
+        For the smooth pulse, PSTD-DPNN gives \textbf{1.68\% field error} and recovers $\gamma$ and $\nu$ within 3.5\% and 2.0\%. The tested PINN gives 5.73\% field error and costs 93.1 ms/epoch, versus \textbf{12.1 ms/epoch} for PSTD-DPNN.
     \end{block}
 
 \end{frame}
@@ -3164,7 +3183,7 @@ Consider a domain $\Omega$ decomposed into $2$ subdomains $\Omega_1,\Omega_2$ ov
     \vspace{4mm}
     \begin{block}{}
         \centering\small
-        PSTD-DPNN gives 3.09\% field error and estimates both attenuation parameters within 5\% in this test. FDTD-DPNN and the tested PINN baseline show 14.67\% and 28.20\% field error, respectively.
+        PSTD-DPNN gives \textbf{3.09\% field error} and estimates both attenuation parameters within \textbf{5\%} in this test. FDTD-DPNN and the tested PINN baseline show 14.67\% and 28.20\% field error, respectively.
     \end{block}
 \end{frame}
 

@@ -162,13 +162,13 @@ The update follows a kick-drift-kick sequence. A first half-kick applies the dis
 
 ### Slide 37 — Three-dimensional benchmark
 
-We now look at a lossless stepped room split into three rectangular subdomains. The snapshots show propagation at three times. Wavefronts pass across the virtual interfaces without visible spurious reflections in these images; this is a qualitative observation for the displayed simulation.
+We now look at a lossless three-subdomain room, partitioned into three rectangular subdomains. The snapshots show propagation at three times. Wavefronts pass across the virtual interfaces without visible spurious reflections in these images; this is a qualitative observation for the displayed simulation.
 
 ### Slide 38 — Cross-solver frequency response
 
 Here we compare receiver responses from coarse ARD-PSTD, fine FDTD and fine time-domain finite elements. Below 200 hertz, the modal peaks agree closely in this room. This comparison checks consistency among the solvers for the chosen setup.
 
-### Slide 39 — Damping in a stepped room
+### Slide 39 — Damping in the three-subdomain room
 
 These snapshots use the same room and time while increasing nu from zero through the three displayed values. The reverberant field becomes progressively smoother as damping increases. The images illustrate the effect qualitatively; they do not by themselves establish a quantitative error or decay law.
 
@@ -182,27 +182,31 @@ We now turn to sound field reconstruction. A sinusoidal representation network d
 
 The objective is the mismatch between predicted and observed signals at the sensors and sampling times. Automatic differentiation carries gradients through the forward solver to update the initial-field network and the physical parameters. With the analytical PSTD modal solution, predictions at the observation times can be evaluated without sequentially stepping through every intermediate time. The accuracy still depends on the spatial discretization and the model.
 
-### Slide 42 — Benchmark setup and methods
+### Slide 42 — Physical experiments
 
-The benchmark compares PSTD-based and FDTD-based differentiable physics networks with a physics-informed neural network, using the same reconstruction problem and sensor observations described here. The three initial profiles test different spatial structures: standing waves, a smooth localized Gaussian and a non-smooth triangular pulse.
+We consider a one-dimensional domain two metres long and three initial pressure profiles. The first is a sum of five standing-wave modes. The other two are a smooth Gaussian and a non-smooth triangular pulse, both centred in the domain. For each experiment, we generate recordings at ten sensors over two seconds, with 41 sampling instants. We add Gaussian noise at a signal-to-noise ratio of 30 decibels. The sound speed and attenuation parameters are common to the three experiments.
 
-### Slide 43 — Quantitative comparison
+### Slide 43 — Compared methods
 
-The table reports full-field error and time per training epoch. For standing waves, the tested PINN has the lowest field error. For the Gaussian and triangular profiles, PSTD-DPNN has the lowest error in this comparison. Epoch time is a useful cost indicator, but it does not by itself establish total training time or performance across other configurations.
+We compare three inverse methods. Both differentiable physics networks use a SIREN to represent the initial field, with three hidden layers of 32 units and 2,211 trainable parameters including the two attenuation parameters. One uses the PSTD modal propagator with 40 spatial nodes; the other uses second-order FDTD with 41 nodes. The PINN represents the full space-time field with four hidden layers of 128 units, giving 50,051 trainable parameters including the physical parameters. Its equation residual is evaluated at 300 collocation points per epoch. Each method is trained for 350 Adam epochs on CPU.
 
-### Slide 44 — Parameter recovery
+### Slide 44 — Quantitative comparison
 
-Field reconstruction and parameter identification are different objectives. In these tests the localized profiles give small errors for both attenuation parameters, while gamma is much harder to identify for standing waves. The initial profile and its excited modes affect the information available to estimate the parameters.
+The table reports full-field error and time per training epoch. For standing waves, the tested PINN has the lowest field error, but its network represents the entire space-time field and has substantially more parameters. In that case its measured epoch takes 95.1 milliseconds, compared with 12.5 for PSTD-DPNN. For the Gaussian and triangular profiles, PSTD-DPNN has the lowest error in this comparison. These timings and rankings apply to the tested configurations.
 
-### Slide 45 — Multimodal standing waves
+### Slide 45 — Parameter recovery
+
+Field reconstruction and parameter identification are different objectives. In these tests the localized profiles give small errors for both attenuation parameters, while gamma is much harder to identify for standing waves. Modal damping depends on the combination gamma plus nu times the squared wavenumber. Limited or unevenly observed modes can make the contributions difficult to separate. This is a plausible explanation for the standing-wave result, rather than a cause established by the experiment alone.
+
+### Slide 46 — Multimodal standing waves
 
 On the left, the initial-profile reconstructions are compared with the reference and the sensor positions. On the right, the first panel is the reference field and the remaining panels show the absolute errors of the three methods. In this example the PINN has the lowest field error, 2.80 percent; PSTD-DPNN gives 6.21 percent with a shorter measured epoch time.
 
-### Slide 46 — Smooth Gaussian pulse
+### Slide 47 — Smooth Gaussian pulse
 
 For the Gaussian profile, the left plot compares the initial reconstructions and the right panels show the reference field and errors. PSTD-DPNN gives a field error of 1.68 percent, and the reported gamma and nu errors are 3.5 and 2.0 percent. The tested PINN gives 5.73 percent field error.
 
-### Slide 47 — Non-smooth triangular pulse
+### Slide 48 — Non-smooth triangular pulse
 
 Finally, the triangular profile tests a less regular initial condition. In this experiment PSTD-DPNN gives a 3.09 percent field error; FDTD-DPNN and the PINN give 14.67 and 28.20 percent. The results demonstrate differences for this particular benchmark, rather than a general ranking for every non-smooth problem.
 
