@@ -52,3 +52,14 @@ submission_pdfs_final/
 latex/Thesis_clean.pdf
 latex/Thesis_highlighted.pdf
 latex/tmp/
+
+# Local checkout and generated presentation artifacts
+/WASAbi/
+/dpnn_preview/
+/defence_presentation_update/main.pdf
+/defence_presentation_update/main_previous.pdf
+/defence_presentation_update/*.bcf
+/defence_presentation_update/*.run.xml
+/defence_presentation_update/render/
+/defence_presentation_update/render_check/
+/defence_presentation_update/title_render/
