@@ -2701,7 +2701,7 @@ Consider a domain $\Omega$ decomposed into $2$ subdomains $\Omega_1,\Omega_2$ ov
     \vspace{3mm}
     \begin{block}{}
         \centering\small
-        Lossless ARD-PSTD in a stepped room, partitioned into three rectangular subdomains. The dashed red lines are virtual interfaces; the pressure field remains continuous at the displayed times.
+        Lossless ARD-PSTD in a stepped room, partitioned into three rectangular subdomains. The wavefronts clearly cross the virtual interfaces without visible spurious reflections.
     \end{block}
 
 \end{frame}
@@ -2713,7 +2713,7 @@ Consider a domain $\Omega$ decomposed into $2$ subdomains $\Omega_1,\Omega_2$ ov
     \vspace{2mm}
     \begin{block}{}
         \centering\small
-        Below 200 Hz, coarse ARD-PSTD, fine FDTD, and fine TD-FEM agree closely on the modal peaks in the stepped room. Above 200 Hz, the coarse low-order solvers show increasing dispersion. This is a cross-solver consistency check, not an absolute accuracy validation.
+        Below 200 Hz, coarse ARD-PSTD, fine FDTD, and fine TD-FEM agree closely on the modal peaks in the stepped room.
     \end{block}
 \end{frame}
 
@@ -2724,7 +2724,7 @@ Consider a domain $\Omega$ decomposed into $2$ subdomains $\Omega_1,\Omega_2$ ov
         \includegraphics[width=0.22\textwidth]{images/damp_low_400.png} &
         \includegraphics[width=0.22\textwidth]{images/damp_real_400.png} &
         \includegraphics[width=0.22\textwidth]{images/damp_high_400.png} \\
-        {\scriptsize $\nu=0$} & {\scriptsize low} & {\scriptsize nominal} & {\scriptsize high}
+        {\scriptsize $\nu=0$} & {\scriptsize $\nu=2.4\times10^{-6}$} & {\scriptsize $\nu=1.2\times10^{-5}$} & {\scriptsize $\nu=5.9\times10^{-5}$}
     \end{tabular}
 
     \vspace{3mm}
@@ -2799,14 +2799,15 @@ Consider a domain $\Omega$ decomposed into $2$ subdomains $\Omega_1,\Omega_2$ ov
 
         % Physical parameters
         \node[box, below=1.5cm of siren] (params) {
-            $\tilde\gamma,\tilde\nu$
+            $\xi_\gamma,\xi_\nu$
         };
 
         \node[right=0.8cm of params] (mapping) {
             $\displaystyle
-            \gamma=|\tilde\gamma|,
-            \quad
-            \nu=|\tilde\nu|
+            \begin{gathered}
+            \gamma=\gamma_{\mathrm{ref}}e^{\xi_\gamma},\\
+            \nu=\nu_{\mathrm{ref}}e^{\xi_\nu}
+            \end{gathered}
             $
         };
 
@@ -2875,21 +2876,19 @@ Consider a domain $\Omega$ decomposed into $2$ subdomains $\Omega_1,\Omega_2$ ov
 
     \begin{itemize}
         \item \textbf{Unknown initial condition:} represented continuously by SIREN
-        \item \textbf{Unknown damping coefficients:} $\gamma$ and $\nu$ are trainable variables
+        \item \textbf{Unknown damping coefficients:} unconstrained $\xi_\gamma,\xi_\nu$ give strictly positive $\gamma,\nu$
         \item \textbf{Physics layer:} differentiable PSTD solver strongly enforces the wave equation
         \item \textbf{Inverse problem:} sparse sensor data $u_{\mathrm{obs}}(x_i,t)$ drive the joint optimization
     \end{itemize}
 
 \end{frame}
 
-\begin{frame}{3. Differentiable Physics Neural Network: Objective Function and Differentiable Solver}
+\begin{frame}{3. Differentiable Physics Neural Network: Data-fitting Objective and Differentiable Solver}
 
     \note{
-    The DPNN is trained by minimizing a composite loss.
-    The first term enforces agreement with the sparse noisy measurements.
-    The second promotes sparsity of the reconstructed initial condition.
-    The third penalizes high-frequency components according to the physical
-    viscoelastic damping.
+    The DPNN is trained by matching sparse noisy sensor measurements.
+    The physical dynamics are embedded in the differentiable numerical solver,
+    so the proposed objective contains no external regularization term.
 
     For the forward model, we use the homogeneous PSTD solver.
     Since there is no time-dependent forcing, the exact modal solution at each
@@ -2903,37 +2902,21 @@ Consider a domain $\Omega$ decomposed into $2$ subdomains $\Omega_1,\Omega_2$ ov
     % =========================================================
 
     \centering
-    \textbf{Composite objective function}
+    \textbf{Data-fitting objective}
 
     \vspace{-5mm}
 
     \small
     \begin{equation*}
-    \mathcal{L}
+    \mathcal{L}(\Theta,\xi_\gamma,\xi_\nu)
     =
-    \underbrace{
-    \lambda_{\mathrm{data}}
-    \frac{1}{N_{\mathrm{sensors}}}
-    \sum_{i=1}^{N_{\mathrm{sensors}}}
-    \left\|
-    u_{\mathrm{pred}}(x_i,t)
+    \frac{1}{S N_t}
+    \sum_{s=1}^{S}\sum_{n=0}^{N_t-1}
+    \left|
+    u_{\mathrm{pred}}(x_s,t_n;\Theta,\xi_\gamma,\xi_\nu)
     -
-    u_{\mathrm{obs}}(x_i,t)
-    \right\|_2^2
-    }_{\substack{\text{Match measurements}}}
-    +
-    \underbrace{
-    \lambda_{\mathrm{sp}}
-    \left\|u_0(x;\Theta)\right\|_1
-    }_{\substack{\text{Sparsity}}}
-    +
-    \underbrace{
-    \lambda_{\mathrm{smooth}}\,
-    \nu
-    \left\|
-    \partial_x u_0(x;\Theta)
-    \right\|_2^2
-    }_{\substack{\text{Smoothness}}}
+    u_{\mathrm{obs}}(x_s,t_n)
+    \right|^2
     \end{equation*}
 
     \vspace{0mm}
