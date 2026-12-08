@@ -48,11 +48,36 @@
 % Adjust itemize/enumerate spacing
 \setlist{label=\textbullet, topsep=4pt, itemsep=4pt, partopsep=4pt, parsep=4pt}
 
-% Configure frame numbering with total count
-\setbeamertemplate{frame numbering}{%
-  \hspace*{1em}%
-  \color{black}%
-  \insertframenumber\,/\,\inserttotalframenumber%
+% Linked section footer.
+\newcommand{\currentnavsection}{0}
+\newcommand{\navsectionlink}[3]{%
+  \ifnum\currentnavsection=#1\relax
+    \hyperlink{nav-#2}{\colorbox{black}{%
+      \makebox[0.128\paperwidth]{\rule[-1.2mm]{0pt}{4mm}\color{white}\bfseries #3}}}%
+  \else
+    \hyperlink{nav-#2}{\makebox[0.128\paperwidth]{\color{black!72}#3}}%
+  \fi
+}
+\setbeamertemplate{footline}{%
+  \leavevmode
+  \begingroup
+  \setlength{\fboxsep}{0pt}%
+  \color{black!25}\hrule height 0.3pt\relax
+  \hbox to \paperwidth{%
+    \scriptsize\sffamily
+    \rule[-1.2mm]{0pt}{4mm}%
+    \navsectionlink{1}{acoustics}{Acoustics}%
+    \navsectionlink{2}{simulation}{Simulation}%
+    \navsectionlink{3}{model}{Wave model}%
+    \navsectionlink{4}{solvers}{Numerics}%
+    \navsectionlink{5}{decomposition}{Decomposition}%
+    \navsectionlink{6}{inversion}{Inversion}%
+    \navsectionlink{7}{conclusions}{Conclusions}%
+    \hfill
+    \color{black}\insertframenumber\,/\,\inserttotalframenumber
+    \hspace{2mm}%
+  }%
+  \endgroup
 }
 
 \tikzset{
@@ -107,7 +132,12 @@
           yshift=-1.55cm,
           align=left
         ] at (current page.north west) {%
-          {\sffamily\LARGE\bfseries\color{black}Domain Decomposition and\\Differentiable Physics\\for the Viscoelastic Wave Equation}\\[0.55em]
+          \parbox[t]{0.65\paperwidth}{%
+              \raggedright\sffamily\LARGE\bfseries\color{black}%
+              Domain Decomposition and\\
+              Differentiable Physics\\
+              for the Viscoelastic Wave Equation\par
+          }\\[0.55em]
           {\sffamily\large\color{black}PhD Defence -- 39th cycle}\\[0.25em]
           {\sffamily\normalsize\color{black}PhD Program in Mathematical Models and Methods in Engineering}\\[1.1em]
           {\sffamily\large\color{black}\insertauthor}\\[0.25em]
@@ -117,7 +147,8 @@
 \end{frame}
 
 % Overview
-\begin{frame}[plain,noframenumbering]
+\renewcommand{\currentnavsection}{1}
+\begin{frame}[plain,noframenumbering,label=nav-acoustics]
 
     %\vspace{-1cm}
     \begin{center}
@@ -202,6 +233,91 @@
 
     \begin{center}
         \textit{The wave describes how pressure and particle density vary through the medium}
+    \end{center}
+
+\end{frame}
+
+%------------------------------------------------------------------------------
+% Sound field
+%------------------------------------------------------------------------------
+\begin{frame}{What is the Sound Field?}
+
+    \note{
+    The sound field describes the acoustic disturbance throughout the
+    environment. Rather than following individual particles, we describe
+    quantities such as pressure at every position and time.
+    }
+
+    \begin{center}
+        \textbf{The sound field describes the state of the acoustic pressure in space and time}
+    \end{center}
+
+    \vspace{2mm}
+
+    \begin{columns}[c]
+
+        % -------------------------------------------------
+        % Spatial view
+        % -------------------------------------------------
+        \begin{column}{0.44\textwidth}
+            \centering
+
+            \fbox{%
+                \parbox[c][4.8cm][c]{0.9\linewidth}{%
+                    \centering
+
+                    \textbf{\Large In space}
+
+                    \vspace{2mm}
+
+                    \includegraphics[width=0.75\linewidth]
+                    {images/cad-2.png}
+
+                    \vspace{1mm}
+
+                    \small
+                    The sound field tells us how the
+                    \textbf{acoustic pressure varies from
+                    one location to another}
+                }%
+            }
+
+        \end{column}
+
+        % -------------------------------------------------
+        % Time evolution
+        % -------------------------------------------------
+        \begin{column}{0.44\textwidth}
+            \centering
+
+            \fbox{%
+                \parbox[c][4.8cm][c]{0.9\linewidth}{%
+                    \centering
+
+                    \textbf{\Large In time}
+
+                    \vspace{4mm}
+
+                    \includegraphics[width=0.85\linewidth]
+                    {images/sound_wave.png}
+
+                    \vspace{3mm}
+
+                    \small
+                    It also describes how the acoustic
+                    disturbance \textbf{changes over time}
+                }%
+            }
+
+        \end{column}
+
+    \end{columns}
+
+    \vspace{2mm}
+
+    \begin{center}
+    \small
+        \textit{In a mathematical model, the sound field is represented by a function such as \(u(x,t)\)}
     \end{center}
 
 \end{frame}
@@ -310,91 +426,6 @@
         \end{column}
 
     \end{columns}
-
-\end{frame}
-
-%------------------------------------------------------------------------------
-% Sound field
-%------------------------------------------------------------------------------
-\begin{frame}{What is the Sound Field?}
-
-    \note{
-    The sound field describes the acoustic disturbance throughout the
-    environment. Rather than following individual particles, we describe
-    quantities such as pressure at every position and time.
-    }
-
-    \begin{center}
-        \textbf{The sound field describes the state of the acoustic pressure in space and time}
-    \end{center}
-
-    \vspace{2mm}
-
-    \begin{columns}[c]
-
-        % -------------------------------------------------
-        % Spatial view
-        % -------------------------------------------------
-        \begin{column}{0.44\textwidth}
-            \centering
-
-            \fbox{%
-                \parbox[c][4.8cm][c]{0.9\linewidth}{%
-                    \centering
-
-                    \textbf{\Large In space}
-
-                    \vspace{2mm}
-
-                    \includegraphics[width=0.75\linewidth]
-                    {images/cad-2.png}
-
-                    \vspace{1mm}
-
-                    \small
-                    The sound field tells us how the
-                    \textbf{acoustic pressure varies from
-                    one location to another}
-                }%
-            }
-
-        \end{column}
-
-        % -------------------------------------------------
-        % Time evolution
-        % -------------------------------------------------
-        \begin{column}{0.44\textwidth}
-            \centering
-
-            \fbox{%
-                \parbox[c][4.8cm][c]{0.9\linewidth}{%
-                    \centering
-
-                    \textbf{\Large In time}
-
-                    \vspace{4mm}
-
-                    \includegraphics[width=0.85\linewidth]
-                    {images/sound_wave.png}
-
-                    \vspace{3mm}
-
-                    \small
-                    It also describes how the acoustic
-                    disturbance \textbf{changes over time}
-                }%
-            }
-
-        \end{column}
-
-    \end{columns}
-
-    \vspace{2mm}
-
-    \begin{center}
-    \small
-        \textit{In a mathematical model, the sound field is represented by a function such as \(u(x,t)\)}
-    \end{center}
 
 \end{frame}
 
@@ -994,7 +1025,8 @@
 \end{frame}
 
 % Overview
-\begin{frame}[plain,noframenumbering]
+\renewcommand{\currentnavsection}{2}
+\begin{frame}[plain,noframenumbering,label=nav-simulation]
 
     %\vspace{-1cm}
     \begin{center}
@@ -1162,7 +1194,7 @@
             \vspace{-1mm}
 
             \begin{itemize}
-                \item We \textbf{discretize the mathematical model} describing \textbf{wave propagation}
+                \item We discretize the \textbf{wave equation}, the mathematical model describing wave propagation
 
                 \item This allows us to capture phenomena such as \textbf{diffraction and interference}
             \end{itemize}
@@ -1185,9 +1217,9 @@
             \vspace{-1mm}
 
             \begin{itemize}
-                \item We make a further simplification: \textbf{the wavefronts are planar}
+                \item The \textbf{eikonal equation} describes wavefront travel times in the high-frequency limit
 
-                \item We track the \textbf{rays}, i.e., the \textbf{propagation direction} of the wavefronts
+                \item We trace \textbf{rays} normal to the wavefronts
             \end{itemize}
 
         \end{column}
@@ -1267,7 +1299,8 @@
 
 
 % Topics index
-\begin{frame}[plain,noframenumbering]
+\renewcommand{\currentnavsection}{3}
+\begin{frame}[plain,noframenumbering,label=nav-model]
 
     %\vspace{-1cm}
     \begin{center}
@@ -1475,7 +1508,8 @@
 \end{frame}
 
 % Topics index
-\begin{frame}[plain,noframenumbering]
+\renewcommand{\currentnavsection}{4}
+\begin{frame}[plain,noframenumbering,label=nav-solvers]
 
     %\vspace{-1cm}
     \begin{center}
@@ -2131,7 +2165,8 @@
 \end{frame}
 
 % Topics index
-\begin{frame}[plain,noframenumbering]
+\renewcommand{\currentnavsection}{5}
+\begin{frame}[plain,noframenumbering,label=nav-decomposition]
 
     %\vspace{-1cm}
     \begin{center}
@@ -2219,7 +2254,7 @@
             \fbox{%
                 \parbox[c][2.5cm][c]{0.9\linewidth}{%
                     \centering
-                    \textbf{Smaller problems}
+                    \textcolor{green!40!black}{\textbf{Smaller problems}}
 
                     \vspace{2mm}
 
@@ -2235,7 +2270,7 @@
             \fbox{%
                 \parbox[c][2.5cm][c]{0.9\linewidth}{%
                     \centering
-                    \textbf{Parallelism}
+                    \textcolor{green!40!black}{\textbf{Parallelism}}
 
                     \vspace{2mm}
 
@@ -2251,14 +2286,13 @@
             \fbox{%
                 \parbox[c][2.5cm][c]{0.9\linewidth}{%
                     \centering
-                    \textbf{Lower cost}
+                    \textcolor{red!75!black}{\textbf{Interface coupling}}
 
                     \vspace{2mm}
 
                     \small
-                    Decomposition can make
-                    large simulations more
-                    \textbf{efficient}
+                    Subdomains must exchange
+                    information across interfaces
                 }%
             }
         \end{column}
@@ -2570,7 +2604,7 @@ Consider a domain $\Omega$ decomposed into $2$ subdomains $\Omega_1,\Omega_2$ ov
     =
     \underbrace{c^2[u]\delta_\Gamma'
     +
-    \nu[\dot u]\delta_\Gamma'}_{\Large \textbf{We treat this as a correction term}}
+    \nu[\dot u]\delta_\Gamma'}_{\text{\large\bfseries Correction terms}}
     \end{equation*}
 
 \end{frame}
@@ -2738,7 +2772,8 @@ Consider a domain $\Omega$ decomposed into $2$ subdomains $\Omega_1,\Omega_2$ ov
 \end{frame}
 
 % Topics index
-\begin{frame}[plain,noframenumbering]
+\renewcommand{\currentnavsection}{6}
+\begin{frame}[plain,noframenumbering,label=nav-inversion]
 
     %\vspace{-1cm}
     \begin{center}
@@ -3185,6 +3220,31 @@ Consider a domain $\Omega$ decomposed into $2$ subdomains $\Omega_1,\Omega_2$ ov
         \centering\small
         PSTD-DPNN gives \textbf{3.09\% field error} and estimates both attenuation parameters within \textbf{5\%} in this test. FDTD-DPNN and the tested PINN baseline show 14.67\% and 28.20\% field error, respectively.
     \end{block}
+\end{frame}
+
+\renewcommand{\currentnavsection}{7}
+\begin{frame}[plain,noframenumbering,label=nav-conclusions]
+    \begin{center}
+        \sffamily\huge\bfseries\color{black} 7 - Conclusion and Future Work
+    \end{center}
+\end{frame}
+
+\begin{frame}{Conclusions and original contributions}
+    \small
+    \begin{itemize}
+        \item \textbf{PSTD.} Extended the method to the damped wave equation and derived exact time evolution for the retained modes with piecewise constant forcing.
+        \item \textbf{OSWR.} Formulated the method for the damped wave equation and derived a convergence factor to select Robin parameters. Optimization accelerated convergence in the tested cases.
+        \item \textbf{ARD.} Derived the interface correction for the damped wave equation via distributional Laplacian decomposition. This formulation provides a basis for extending ARD to other partial differential equations. In the three-subdomain room, modal peaks agreed with those from monolithic solvers below 200 Hz.
+        \item \textbf{DPNN.} Embedded PSTD in a neural network to reconstruct the initial field and estimate damping jointly. PSTD-DPNN gave the lowest field error for the two localized pulses. The PINN gave the lowest error for standing waves.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Future work}
+    \begin{itemize}
+        \item \textbf{OSWR.} Seek analytical formulas relating the optimal Robin parameters $q$ and $r$ to the physical and geometric parameters, using equioscillation and asymptotic analysis.
+        \item \textbf{ARD.} Test higher-order integration of the interface correction and analyse stability of the full split update. Quantify the error introduced by staircasing curved walls across frequencies and angles of incidence.
+        \item \textbf{DPNN.} Test joint field and damping recovery in three dimensions with PSTD, then also test it with a differentiable ARD solver for arbitrarily shaped rooms.
+    \end{itemize}
 \end{frame}
 
 \begin{frame}[plain,noframenumbering]{Ending}
