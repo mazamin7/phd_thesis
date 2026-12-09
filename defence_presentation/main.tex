@@ -21,7 +21,7 @@
 %\usepackage{beamerthememetropolis-local}
 \usepackage{booktabs}
 \usepackage{cancel}
-\usepackage{}
+\usepackage{array}
 
 \tikzset{
 	subdom/.style args={#1}{
@@ -3162,95 +3162,29 @@
 		\end{block}
 	\end{frame}
 	
-	\begin{frame}{3. DPNN benchmark: multimodal standing waves}
+	\begin{frame}{3. DPNN benchmark: qualitative comparison}
 		\pgfsetblendmode{multiply}
 		\centering
-		\begin{columns}[c,onlytextwidth]
-			\begin{column}{0.38\textwidth}
-				\centering
-				\includegraphics[width=\textwidth]{images/0_StandingWaves_u0_recon.pdf}
-				\vspace{1mm}
-				{\scriptsize Reconstruction of $u_0(x)$}
-			\end{column}
-			\begin{column}{0.58\textwidth}
-				\centering
-				\includegraphics[width=\textwidth]{images/0_StandingWaves_spacetime.png}
-				\vspace{1mm}
-				{\scriptsize Reference field and absolute errors}
-			\end{column}
-		\end{columns}
-		
-		\vspace{2mm}
-		\begin{block}{}
-			\centering
-			\small
-			For multimodal standing waves, the tested PINN gives the lowest field error (\textbf{2.80\%}). PSTD-DPNN and FDTD-DPNN give 6.21\% and 7.90\%, while PSTD-DPNN takes \textbf{12.5 ms/epoch} versus 95.1 ms/epoch for the PINN.
-		\end{block}
-	\end{frame}
-	
-	\begin{frame}{3. DPNN benchmark: smooth Gaussian pulse}
-		\pgfsetblendmode{multiply}
-		
-		\centering
-		
-		\vspace{0mm}
-		
-		\begin{columns}[c,onlytextwidth]
-			
-			% Initial condition
-			\begin{column}{0.38\textwidth}
-				\centering
-				\includegraphics[
-				width=\textwidth
-				]{images/1_Smooth_u0_recon.pdf}
-				
-				\vspace{1mm}
-				{\scriptsize Reconstruction of $u_0(x)$}
-			\end{column}
-			
-			% Spacetime
-			\begin{column}{0.58\textwidth}
-				\centering
-				\includegraphics[width=\textwidth]{images/1_Smooth_spacetime.png}
-				
-				\vspace{1mm}
-				{\scriptsize Reference field and absolute errors}
-			\end{column}
-			
-		\end{columns}
-		
-		\vspace{4mm}
-		
-		\begin{block}{}
-			\centering
-			\small
-			For the smooth pulse, PSTD-DPNN gives \textbf{1.68\% field error} and recovers $\gamma$ and $\nu$ within 3.5\% and 2.0\%. The tested PINN gives 5.73\% field error and costs 93.1 ms/epoch, versus \textbf{12.1 ms/epoch} for PSTD-DPNN.
-		\end{block}
-		
-	\end{frame}
-	
-	\begin{frame}{3. DPNN benchmark: non-smooth triangular pulse}
-		\pgfsetblendmode{multiply}
-		\centering
-		\begin{columns}[c,onlytextwidth]
-			\begin{column}{0.38\textwidth}
-				\centering
-				\includegraphics[width=\textwidth]{images/2_Triangle_u0_recon.pdf}
-				\vspace{1mm}
-				{\scriptsize Reconstruction of $u_0(x)$}
-			\end{column}
-			\begin{column}{0.58\textwidth}
-				\centering
-				\includegraphics[width=\textwidth]{images/2_Triangle_spacetime.png}
-				\vspace{1mm}
-				{\scriptsize Reference field and absolute errors}
-			\end{column}
-		\end{columns}
-		\vspace{4mm}
-		\begin{block}{}
-			\centering\small
-			PSTD-DPNN gives \textbf{3.09\% field error} and estimates both attenuation parameters within \textbf{5\%} in this test. FDTD-DPNN and the tested PINN baseline show 14.67\% and 28.20\% field error, respectively.
-		\end{block}
+		\setlength{\tabcolsep}{2pt}
+		\renewcommand{\arraystretch}{1.0}
+		\begin{tabular}{@{}>{\raggedright\arraybackslash}m{0.16\textwidth}
+				>{\centering\arraybackslash}m{0.28\textwidth}
+				>{\centering\arraybackslash}m{0.53\textwidth}@{}}
+			& \scriptsize Reconstruction of $u_0(x)$
+			& \scriptsize Reference field and absolute errors \\[1mm]
+			\scriptsize\textbf{Standing waves}
+			& \includegraphics[width=\linewidth,height=0.22\textheight,keepaspectratio]{images/0_StandingWaves_u0_recon.pdf}
+			& \includegraphics[width=\linewidth,height=0.22\textheight,keepaspectratio]{images/0_StandingWaves_spacetime.png}
+			\\[1mm]
+			\scriptsize\textbf{Gaussian pulse}
+			& \includegraphics[width=\linewidth,height=0.22\textheight,keepaspectratio]{images/1_Smooth_u0_recon.pdf}
+			& \includegraphics[width=\linewidth,height=0.22\textheight,keepaspectratio]{images/1_Smooth_spacetime.png}
+			\\[1mm]
+			\scriptsize\textbf{Triangular pulse}
+			& \includegraphics[width=\linewidth,height=0.22\textheight,keepaspectratio]{images/2_Triangle_u0_recon.pdf}
+			& \includegraphics[width=\linewidth,height=0.22\textheight,keepaspectratio]{images/2_Triangle_spacetime.png}
+			\\
+		\end{tabular}
 	\end{frame}
 	
 	\renewcommand{\currentnavsection}{7}
