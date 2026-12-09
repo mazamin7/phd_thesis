@@ -173,7 +173,7 @@
 			\textbf{Sound is a disturbance that propagates through a medium}
 		\end{center}
 		
-		\vspace{5mm}
+		\vspace{2mm}
 		
 		\begin{columns}[c]
 			
@@ -230,7 +230,7 @@
 			
 		\end{columns}
 		
-		\vspace{5mm}
+		\vspace{2mm}
 		
 		\begin{center}
 			\textit{The wave describes how pressure and particle density vary through the medium}
@@ -722,24 +722,24 @@
 			\textbf{Applications of acoustic simulation:}
 		\end{center}
 		
-		\vspace{3mm}
+		\vspace{0mm}
 		
 		\begin{columns}[c]
 			
 			\begin{column}{0.30\textwidth}
 				\centering
 				\fbox{%
-					\parbox[c][3.5cm][c]{0.9\linewidth}{%
+					\parbox[c][3.2cm][c]{0.9\linewidth}{%
 						\centering
 						\textbf{Acoustic Design}
 						
-						\vspace{2mm}
+						\vspace{1mm}
 						
 						\small
 						Designing room geometry and
 						acoustic treatments
 						
-						\vspace{7mm}
+						\vspace{3mm}
 						
 						\textcolor{red}{\textit{\footnotesize Optimization problem}}
 					}%
@@ -749,17 +749,17 @@
 			\begin{column}{0.30\textwidth}
 				\centering
 				\fbox{%
-					\parbox[c][3.5cm][c]{0.9\linewidth}{%
+					\parbox[c][3.2cm][c]{0.9\linewidth}{%
 						\centering
 						\textbf{Acoustic Virtual Reality}
 						
-						\vspace{2mm}
+						\vspace{1mm}
 						
 						\small
 						Experiencing dynamic
 						virtual environments
 						
-						\vspace{6mm}
+						\vspace{3mm}
 						
 						\textcolor{blue}{\textit{\footnotesize Direct problem}}
 					}%
@@ -769,17 +769,17 @@
 			\begin{column}{0.30\textwidth}
 				\centering
 				\fbox{%
-					\parbox[c][3.5cm][c]{0.9\linewidth}{%
+					\parbox[c][3.2cm][c]{0.9\linewidth}{%
 						\centering
 						\textbf{Sound Field Reconstruction}
 						
-						\vspace{2mm}
+						\vspace{1mm}
 						
 						\small
 						Reconstructing the acoustic field
 						from measurements
 						
-						\vspace{2mm}
+						\vspace{1mm}
 						
 						\textcolor{orange}{\textit{\footnotesize Inverse problem}}
 					}%
@@ -788,7 +788,7 @@
 			
 		\end{columns}
 		
-		\vspace{2mm}
+		\vspace{1mm}
 		
 		\begin{center}
 			\begin{tikzpicture}[>=Stealth]
@@ -803,9 +803,9 @@
 				{Repeated simulations};
 				
 				\draw[->, line width=2.5pt]
-				(4.15,-0.5) -- (4.15,-1.15);
+				(4.15,-0.5) -- (4.15,-0.9);
 				
-				\node at (4.15,-1.45) [font=\large\bfseries]
+				\node at (4.15,-1.15) [font=\large\bfseries]
 				{Need for efficient simulation methods};
 				
 			\end{tikzpicture}
@@ -1190,7 +1190,7 @@
 				\vspace{3mm}
 				
 				\centering
-				\includegraphics[height=2.5cm]{images/wave_based.png}
+				\includegraphics[height=2.3cm]{images/wave_based.png}
 				
 				\vspace{-1mm}
 				
@@ -1213,7 +1213,7 @@
 				\vspace{3mm}
 				
 				\centering
-				\includegraphics[height=2.5cm]{images/ray_based.png}
+				\includegraphics[height=2.3cm]{images/ray_based.png}
 				
 				\vspace{-1mm}
 				
@@ -1238,7 +1238,7 @@
 			\textbf{Different applications require different compromises between accuracy and computational cost}
 		\end{center}
 		
-		\vspace{7mm}
+		\vspace{4mm}
 		
 		\begin{columns}[c]
 			
@@ -1289,7 +1289,7 @@
 			
 		\end{columns}
 		
-		\vspace{9mm}
+		\vspace{5mm}
 		
 		\begin{center}
 			\Large
@@ -1645,27 +1645,28 @@
 					&\approx
 					\frac{u_i^{n+1}-u_i^{n-1}}
 					{2\Delta t}
-					\\[4mm]
+					\\[1mm]
 					u_{tt}
 					&\approx
 					\frac{u_i^{n+1}-2u_i^n+u_i^{n-1}}
 					{\Delta t^2}
-					\\[4mm]
+					\\[1mm]
 					u_{xx}
 					&\approx
 					\frac{u_{i+1}^n-2u_i^n+u_{i-1}^n}
 					{\Delta x^2}
-					\\[4mm]
+					\\[1mm]
 					u_{txx}
 					&\approx
 					\frac{1}{2\Delta t}
-					\left[
+					\bigg[
 					\frac{u_{i+1}^{n+1}-2u_i^{n+1}+u_{i-1}^{n+1}}
 					{\Delta x^2}
-					-
-					\frac{u_{i+1}^{n-1}-2u_i^{n-1}+u_{i-1}^{n-1}}
+                    \\[-1mm]
+                    &\qquad -
+                    \frac{u_{i+1}^{n-1}-2u_i^{n-1}+u_{i-1}^{n-1}}
 					{\Delta x^2}
-					\right]
+					\bigg]
 				\end{align*}
 				
 			\end{column}
@@ -1734,7 +1735,7 @@
 		
 		\textbf{Prerequisites}: \textbf{Rectangle} domain with \textbf{Neumann} boundary conditions
 		
-		\vspace{2mm}
+		\vspace{0mm}
 		
 		\begin{columns}[c]
 			
@@ -1745,7 +1746,7 @@
 				\centering
 				
 				\fbox{%
-					\parbox[c][5cm][c]{0.9\linewidth}{%
+					\parbox[c][4.65cm][c]{0.9\linewidth}{%
 						\centering
 						
 						\textbf{\Large Cosine decomposition}
@@ -1764,7 +1765,7 @@
 						\small
 						The sound field is represented as a \textbf{sum of cosine modes}
 						
-						\vspace{3mm}
+						\vspace{1mm}
 						
 						The modal coefficients \(U_m\) are obtained using the \textbf{DCT}
 					}%
@@ -1779,7 +1780,7 @@
 				\centering
 				
 				\fbox{%
-					\parbox[c][5cm][c]{0.9\linewidth}{%
+					\parbox[c][4.65cm][c]{0.9\linewidth}{%
 						\centering
 						
 						\textbf{\Large Spectral derivatives}
@@ -1800,7 +1801,7 @@
 						\small
 						The DCT \textbf{diagonalizes the Laplacian}
 						
-						\vspace{2mm}
+						\vspace{0mm}
 						
 						We only need to perform a \textbf{multiplication in the Fourier domain}
 					}%
@@ -1810,7 +1811,7 @@
 			
 		\end{columns}
 		
-		\vspace{0mm}
+		\vspace{-2mm}
 		
 		\begin{center}
 			\[
@@ -1836,87 +1837,38 @@
 			obtained from Duhamel's formula.
 		}
 		
-		\begin{center}
-			\textbf{Each modal equation can be integrated exactly in time}
-		\end{center}
-		
-		\vspace{-2mm}
-		
-		% Modal equation
-		\begin{center}
-			\fbox{%
-				\parbox[c][2cm][c]{0.75\linewidth}{%
-					\centering
-					
-					\vspace{-2mm}
-					
-					\[
-					U_m''
-					+
-					(\gamma-\nu\lambda_m)U_m'
-					-
-					c^2\lambda_m U_m
-					=
-					F_m(t)
-					\]
-					
-					\small
-					Independent ODE for each cosine mode
-				}%
-			}
-		\end{center}
-		
-		\vspace{0mm}
-		
 		\centering
-		
-		\fbox{%
-			\parbox[c][3.7cm][c]{0.9\linewidth}{%
-				\centering
-				
-				\textbf{\Large Duhamel formula}
-				
-				\vspace{-2mm}
-				
-				\[
-				\mathbf Z_m(t_{n+1})
-				=
-				e^{A_m\Delta t}
-				\mathbf Z_m(t_n)
-				+
-				\int_0^{\Delta t}
-				e^{A_m(\Delta t-\tau)}
-				\mathbf W_m(\tau)\,d\tau
-				\]
-				
-				\vspace{2mm}
-				
-				\small
-				Gives the \textbf{exact}
-				time-stepping scheme
-			}%
-		}
-		
-		\vspace{5mm}
-		
-		\begin{center}
-			\[
-			\boxed{
-				\text{Modal ODE}
-				\quad\xrightarrow{\text{Duhamel}}\quad
-				\text{exact time evolution}
-			}
-			\]
-		\end{center}
-		
-	\end{frame}
+        \setlength{\parskip}{0pt}
+        \setlength{\abovedisplayskip}{3pt}
+        \setlength{\belowdisplayskip}{3pt}
+        \textbf{Each modal equation can be integrated exactly in time}\par
+        \vspace{2mm}
+        \fbox{\parbox[c][1.6cm][c]{0.82\linewidth}{\centering
+            \[
+            U_m''+(\gamma-\nu\lambda_m)U_m'-c^2\lambda_m U_m=F_m(t)
+            \]
+            \small Independent ODE for each cosine mode
+        }}\par
+        \vspace{2mm}
+        \fbox{\parbox[c][2.5cm][c]{0.90\linewidth}{\centering
+            \textbf{\large Duhamel formula}
+            \[
+            \mathbf Z_m(t_{n+1})=e^{A_m\Delta t}\mathbf Z_m(t_n)
+            +\int_0^{\Delta t}e^{A_m(\Delta t-\tau)}\mathbf W_m(\tau)\,d\tau
+            \]
+            \small Gives the \textbf{exact} time-stepping scheme
+        }}\par
+        \vspace{2mm}
+        $\boxed{\text{Modal ODE}\quad\xrightarrow{\text{Duhamel}}\quad
+        \text{exact time evolution}}$
+    \end{frame}
 	
 	%------------------------------------------------------------------------------
 	% FDTD vs PSTD
 	%------------------------------------------------------------------------------
 	\begin{frame}{FDTD vs PSTD: Spatial Accuracy}
 		
-		\vspace{3mm}
+		\vspace{1mm}
 		
 		\begin{columns}[c]
 			
@@ -1925,7 +1877,7 @@
 				
 				\textbf{\Large FDTD}
 				
-				\vspace{4mm}
+				\vspace{2mm}
 				
 				\fbox{%
 					\parbox[c][4.5cm][c]{0.9\linewidth}{%
@@ -1944,7 +1896,7 @@
 						\small
 						The approximation error decreases \textbf{algebraically} as the grid is refined
 						
-						\vspace{3mm}
+						\vspace{1mm}
 						
 						Local finite-difference stencil
 					}%
@@ -1962,7 +1914,7 @@
 				
 				\textbf{\Large PSTD}
 				
-				\vspace{4mm}
+				\vspace{2mm}
 				
 				\fbox{%
 					\parbox[c][4.5cm][c]{0.9\linewidth}{%
@@ -1981,7 +1933,7 @@
 						\small
 						The approximation error decreases \textbf{exponentially} as the grid is refined
 						
-						\vspace{3mm}
+						\vspace{1mm}
 						
 						Global spectral representation
 					}%
@@ -2004,7 +1956,7 @@
 	%------------------------------------------------------------------------------
 	\begin{frame}{FDTD vs PSTD: Temporal Accuracy}
 		
-		\vspace{3mm}
+		\vspace{1mm}
 		
 		\begin{columns}[c]
 			
@@ -2016,7 +1968,7 @@
 				
 				\textbf{\Large FDTD}
 				
-				\vspace{4mm}
+				\vspace{2mm}
 				
 				\fbox{%
 					\parbox[c][4.5cm][c]{0.9\linewidth}{%
@@ -2036,7 +1988,7 @@
 						Time derivatives are approximated using
 						\textbf{finite differences}
 						
-						\vspace{3mm}
+						\vspace{1mm}
 						
 						The temporal discretization introduces
 						\textbf{approximation error}
@@ -2058,7 +2010,7 @@
 				
 				\textbf{\Large PSTD}
 				
-				\vspace{4mm}
+				\vspace{2mm}
 				
 				\fbox{%
 					\parbox[c][4.5cm][c]{0.9\linewidth}{%
@@ -2082,7 +2034,7 @@
 						The homogeneous modal dynamics are
 						\textbf{integrated exactly in time}
 						
-						\vspace{3mm}
+						\vspace{1mm}
 						
 						For a non-constant force, the forcing is
 						\textbf{approximated over each time step}
@@ -2093,7 +2045,7 @@
 			
 		\end{columns}
 		
-		\vspace{5mm}
+		\vspace{1mm}
 		
 		\begin{center}
 			\textit{PSTD introduces no temporal discretization error in the
@@ -2400,7 +2352,7 @@
 		How to transfer data across subdomains? $\rightarrow$ \textbf{Transmission Conditions}
 		
 		\begin{center}
-			\begin{tikzpicture}[scale=0.7, every node/.style={transform shape}]
+			\begin{tikzpicture}[scale=0.65, every node/.style={transform shape}]
 				% Left subdomain (Omega_1) - Drawn as a U-shape open on the right
 				\draw[red!80, very thick] (0,1.6) -- (-5,1.6) -- (-5,-1.6) -- (0,-1.6);
 				
@@ -2462,6 +2414,12 @@
 	\end{frame}
 	
 	\begin{frame}{1. Optimized Schwarz Waveform Relaxation Method: Convergence Factor}
+        \small
+        \setlength{\parskip}{0pt}
+        \setlength{\abovedisplayskip}{4pt}
+        \setlength{\belowdisplayskip}{4pt}
+        \setlength{\abovedisplayshortskip}{4pt}
+        \setlength{\belowdisplayshortskip}{4pt}
 		Transforming to the \textbf{Laplace domain} ($t \rightleftharpoons s$) yields
 		\begin{equation*}
 			\partial_{xx} \widehat{u} = - \kappa^2(s) \widehat{u}
@@ -2499,7 +2457,7 @@
 	
 	\begin{frame}{1. Optimized Schwarz Waveform Relaxation Method: Numerical Results}
 		\centering
-		\includegraphics[width=0.8\textwidth]{images/swr_nu_sweep.png}
+		\includegraphics[width=0.8\textwidth,height=0.72\textheight,keepaspectratio]{images/swr_nu_sweep.png}
 	\end{frame}
 	
 	%------------------------------------------------------------------------------
@@ -2543,7 +2501,7 @@
 			\begin{column}{0.45\textwidth}
 				\centering
 				
-				\vspace{5mm}
+				\vspace{1mm}
 				
 				\textbf{\Large How does ARD work?}
 				
@@ -2558,7 +2516,7 @@
 				
 				\vspace{0mm}
 				
-				\includegraphics[width=0.9\linewidth]
+				\includegraphics[width=0.85\linewidth]
 				{images/ard_preprocessing.png}
 				
 			\end{column}
@@ -2836,7 +2794,7 @@
 			>=Stealth,
 			thick,
 			transform shape,
-			scale=0.7,
+			scale=0.66,
 			every node/.style={align=center},
 			box/.style={
 				draw,
@@ -2941,9 +2899,9 @@
 			
 		\end{tikzpicture}
 		
-		\vspace{-7mm}
+		\vspace{-5mm}
 		
-		\begin{itemize}
+		\begin{itemize}[itemsep=2pt,topsep=2pt,parsep=0pt,partopsep=0pt]
 			\item \textbf{Unknown initial condition:} represented continuously by SIREN
 			\item \textbf{Unknown damping coefficients:} unconstrained $\xi_\gamma,\xi_\nu$ give strictly positive $\gamma,\nu$
 			\item \textbf{Physics layer:} differentiable PSTD solver strongly enforces the wave equation
@@ -3118,6 +3076,7 @@
 	
 	\begin{frame}{3. DPNN benchmark: quantitative comparison}
 		\centering
+        \setlength{\parskip}{0pt}
 		\small
 		\begin{tabular}{llrr}
 			\toprule
@@ -3137,7 +3096,7 @@
 			\bottomrule
 		\end{tabular}
 		
-		\vspace{2mm}
+		\vspace{1mm}
 		\footnotesize
 		The \textbf{PINN is most accurate for standing waves}, but represents the full space-time field with \textbf{50,051 parameters} and takes 95.1 ms/epoch. PSTD-DPNN represents only the initial field (2,211 parameters) and takes 12.5 ms/epoch. It has the lowest error for the two localized profiles.
 	\end{frame}
@@ -3162,30 +3121,15 @@
 		\end{block}
 	\end{frame}
 	
-	\begin{frame}{3. DPNN benchmark: qualitative comparison}
-		\pgfsetblendmode{multiply}
-		\centering
-		\setlength{\tabcolsep}{2pt}
-		\renewcommand{\arraystretch}{1.0}
-		\begin{tabular}{@{}>{\raggedright\arraybackslash}m{0.16\textwidth}
-				>{\centering\arraybackslash}m{0.28\textwidth}
-				>{\centering\arraybackslash}m{0.53\textwidth}@{}}
-			& \scriptsize Reconstruction of $u_0(x)$
-			& \scriptsize Reference field and absolute errors \\[1mm]
-			\scriptsize\textbf{Standing waves}
-			& \includegraphics[width=\linewidth,height=0.22\textheight,keepaspectratio]{images/0_StandingWaves_u0_recon.pdf}
-			& \includegraphics[width=\linewidth,height=0.22\textheight,keepaspectratio]{images/0_StandingWaves_spacetime.png}
-			\\[1mm]
-			\scriptsize\textbf{Gaussian pulse}
-			& \includegraphics[width=\linewidth,height=0.22\textheight,keepaspectratio]{images/1_Smooth_u0_recon.pdf}
-			& \includegraphics[width=\linewidth,height=0.22\textheight,keepaspectratio]{images/1_Smooth_spacetime.png}
-			\\[1mm]
-			\scriptsize\textbf{Triangular pulse}
-			& \includegraphics[width=\linewidth,height=0.22\textheight,keepaspectratio]{images/2_Triangle_u0_recon.pdf}
-			& \includegraphics[width=\linewidth,height=0.22\textheight,keepaspectratio]{images/2_Triangle_spacetime.png}
-			\\
-		\end{tabular}
-	\end{frame}
+\begin{frame}{3. DPNN benchmark: qualitative comparison}
+	\pgfsetblendmode{multiply}
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        height=0.86\textheight,
+        keepaspectratio
+    ]{images/dpnn_spacetime_triangular.png}
+\end{frame}
 	
 	\renewcommand{\currentnavsection}{7}
 	\begin{frame}[plain,noframenumbering,label=nav-conclusions]
