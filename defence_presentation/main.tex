@@ -24,17 +24,17 @@
 \usepackage{}
 
 \tikzset{
-  subdom/.style args={#1}{
-    draw,
-    thick,
-    minimum height=0.6cm,
-    fill=#1
-  },
-  overlap/.style={fill=gray!30},
-  mybrace/.style={
-    decorate,
-    decoration={brace,mirror,amplitude=5pt}
-  }
+	subdom/.style args={#1}{
+		draw,
+		thick,
+		minimum height=0.6cm,
+		fill=#1
+	},
+	overlap/.style={fill=gray!30},
+	mybrace/.style={
+		decorate,
+		decoration={brace,mirror,amplitude=5pt}
+	}
 }
 
 \usetikzlibrary{positioning,arrows.meta}
@@ -51,52 +51,53 @@
 % Linked section footer.
 \newcommand{\currentnavsection}{0}
 \newcommand{\navsectionlink}[3]{%
-  \ifnum\currentnavsection=#1\relax
-    \hyperlink{nav-#2}{\colorbox{black}{%
-      \makebox[0.128\paperwidth]{\rule[-1.2mm]{0pt}{4mm}\color{white}\bfseries #3}}}%
-  \else
-    \hyperlink{nav-#2}{\makebox[0.128\paperwidth]{\color{black!72}#3}}%
-  \fi
+	\ifnum\currentnavsection=#1\relax
+	\hyperlink{nav-#2}{\colorbox{black}{%
+			\makebox[0.128\paperwidth]{\rule[-1.2mm]{0pt}{4mm}\color{white}\bfseries #3}}}%
+	\else
+	\hyperlink{nav-#2}{\makebox[0.128\paperwidth]{\color{black!72}#3}}%
+	\fi
 }
 \setbeamertemplate{footline}{%
-  \leavevmode
-  \begingroup
-  \setlength{\fboxsep}{0pt}%
-  \color{black!25}\hrule height 0.3pt\relax
-  \hbox to \paperwidth{%
-    \scriptsize\sffamily
-    \rule[-1.2mm]{0pt}{4mm}%
-    \navsectionlink{1}{acoustics}{Acoustics}%
-    \navsectionlink{2}{simulation}{Simulation}%
-    \navsectionlink{3}{model}{Wave model}%
-    \navsectionlink{4}{solvers}{Numerics}%
-    \navsectionlink{5}{decomposition}{Decomposition}%
-    \navsectionlink{6}{inversion}{Inversion}%
-    \navsectionlink{7}{conclusions}{Conclusions}%
-    \hfill
-    \color{black}\insertframenumber\,/\,\inserttotalframenumber
-    \hspace{2mm}%
-  }%
-  \endgroup
+	\leavevmode
+	\begingroup
+	\pgfsetblendmode{normal}%
+	\setlength{\fboxsep}{0pt}%
+	\color{black!25}\hrule height 0.3pt\relax
+	\hbox to \paperwidth{%
+		\scriptsize\sffamily
+		\rule[-1.2mm]{0pt}{4mm}%
+		\navsectionlink{1}{acoustics}{Acoustics}%
+		\navsectionlink{2}{simulation}{Simulation}%
+		\navsectionlink{3}{model}{Wave model}%
+		\navsectionlink{4}{solvers}{Numerics}%
+		\navsectionlink{5}{decomposition}{Decomposition}%
+		\navsectionlink{6}{inversion}{Inversion}%
+		\navsectionlink{7}{conclusions}{Conclusions}%
+		\hfill
+		\color{black}\insertframenumber\,/\,\inserttotalframenumber
+		\hspace{2mm}%
+	}%
+	\endgroup
 }
 
 \tikzset{
-  subdom/.style args={#1}{
-    draw,
-    thick,
-    minimum height=0.6cm,
-    fill=#1
-  },
-  overlap/.style={fill=gray!30},
-  mybrace/.style={
-    decorate,
-    decoration={brace,mirror,amplitude=5pt}
-  }
+	subdom/.style args={#1}{
+		draw,
+		thick,
+		minimum height=0.6cm,
+		fill=#1
+	},
+	overlap/.style={fill=gray!30},
+	mybrace/.style={
+		decorate,
+		decoration={brace,mirror,amplitude=5pt}
+	}
 }
 
 \makeatletter
 \newcommand\MediumHuge{%
-  \@setfontsize\MediumHuge{20}{22}%
+	\@setfontsize\MediumHuge{20}{22}%
 }
 \makeatother
 
@@ -108,3156 +109,3186 @@
 
 
 \begin{document}
-
-% Title slide
-\begin{frame}[plain,noframenumbering]
-    \metroset{progressbar=none} % Disable elements for title slide
-    \begin{tikzpicture}[remember picture,overlay]
-        % Black left sidebar
-        \fill[black] (current page.south west) rectangle ([xshift=4cm]current page.north west);
-        
-        % Three vertically centered logos
-        \node (dd29) at ([xshift=2cm,yshift=-0.5\paperheight]current page.north west) 
-            {\includegraphics[width=2.5cm]{images/m3i_logo.png}};
-        \node (polimi) [above=0.5cm of dd29]
-            {\includegraphics[width=3cm]{images/polimi_logo.png}};
-        \node (mox) [below=0.5cm of dd29]
-            {\includegraphics[width=3cm]{images/mox_logo.png}};
-        
-        % Title text in white area
-        \node[
-          anchor=north west,
-          text width=0.65\paperwidth,
-          xshift=4.45cm,
-          yshift=-1.55cm,
-          align=left
-        ] at (current page.north west) {%
-          \parbox[t]{0.65\paperwidth}{%
-              \raggedright\sffamily\LARGE\bfseries\color{black}%
-              Domain Decomposition and\\
-              Differentiable Physics\\
-              for the Viscoelastic Wave Equation\par
-          }\\[0.55em]
-          {\sffamily\large\color{black}PhD Defence -- 39th cycle}\\[0.25em]
-          {\sffamily\normalsize\color{black}PhD Program in Mathematical Models and Methods in Engineering}\\[1.1em]
-          {\sffamily\large\color{black}\insertauthor}\\[0.25em]
-          {\sffamily\normalsize\color{black}Supervised by I. Mazzieri, G. Ciaramella and F. Antonacci}
-        };
-    \end{tikzpicture}
-\end{frame}
-
-% Overview
-\renewcommand{\currentnavsection}{1}
-\begin{frame}[plain,noframenumbering,label=nav-acoustics]
-
-    %\vspace{-1cm}
-    \begin{center}
-        \sffamily\huge\bfseries\color{black} 1 - Acoustics and Applications
-    \end{center}
-    
-    \vspace{1cm}
-    \begin{center}
-        \includegraphics[width=0.8\textwidth]{images/acoustic_design.png}
-    \end{center}
-    
-\end{frame}
-
-\begin{frame}{What is Sound?}
-
-    \note{Sound is produced by the motion of particles in a medium. 
-    When a source vibrates, it causes neighbouring particles to move,
-    creating a disturbance that propagates through the medium.}
-
-    \begin{center}
-        \textbf{Sound is a disturbance that propagates through a medium}
-    \end{center}
-
-    \vspace{5mm}
-
-    \begin{columns}[c]
-
-        % Particle view
-        \begin{column}{0.45\textwidth}
-            \centering
-
-            \fbox{%
-                \parbox[c][4.5cm][c]{0.9\linewidth}{%
-                    \centering
-
-                    \textbf{\Large Particles}
-
-                    \vspace{4mm}
-
-                    \includegraphics[width=0.8\linewidth]
-                    {images/sound_particle.png}
-
-                    \vspace{3mm}
-
-                    \small
-                    The particles of the medium
-                    \textbf{oscillate} as the sound propagates
-                }%
-            }
-
-        \end{column}
-
-        % Wave view
-        \begin{column}{0.45\textwidth}
-            \centering
-
-            \fbox{%
-                \parbox[c][4.5cm][c]{0.9\linewidth}{%
-                    \centering
-
-                    \textbf{\Large Wave}
-
-                    \vspace{4mm}
-
-                    \includegraphics[width=0.8\linewidth]
-                    {images/sound_wave.png}
-
-                    \vspace{3mm}
-
-                    \small
-                    Instead of tracking every particle,
-                    we describe the disturbance as a
-                    \textbf{wave}
-                }%
-            }
-
-        \end{column}
-
-    \end{columns}
-
-    \vspace{5mm}
-
-    \begin{center}
-        \textit{The wave describes how pressure and particle density vary through the medium}
-    \end{center}
-
-\end{frame}
-
-%------------------------------------------------------------------------------
-% Sound field
-%------------------------------------------------------------------------------
-\begin{frame}{What is the Sound Field?}
-
-    \note{
-    The sound field describes the acoustic disturbance throughout the
-    environment. Rather than following individual particles, we describe
-    quantities such as pressure at every position and time.
-    }
-
-    \begin{center}
-        \textbf{The sound field describes the state of the acoustic pressure in space and time}
-    \end{center}
-
-    \vspace{2mm}
-
-    \begin{columns}[c]
-
-        % -------------------------------------------------
-        % Spatial view
-        % -------------------------------------------------
-        \begin{column}{0.44\textwidth}
-            \centering
-
-            \fbox{%
-                \parbox[c][4.8cm][c]{0.9\linewidth}{%
-                    \centering
-
-                    \textbf{\Large In space}
-
-                    \vspace{2mm}
-
-                    \includegraphics[width=0.75\linewidth]
-                    {images/cad-2.png}
-
-                    \vspace{1mm}
-
-                    \small
-                    The sound field tells us how the
-                    \textbf{acoustic pressure varies from
-                    one location to another}
-                }%
-            }
-
-        \end{column}
-
-        % -------------------------------------------------
-        % Time evolution
-        % -------------------------------------------------
-        \begin{column}{0.44\textwidth}
-            \centering
-
-            \fbox{%
-                \parbox[c][4.8cm][c]{0.9\linewidth}{%
-                    \centering
-
-                    \textbf{\Large In time}
-
-                    \vspace{4mm}
-
-                    \includegraphics[width=0.85\linewidth]
-                    {images/sound_wave.png}
-
-                    \vspace{3mm}
-
-                    \small
-                    It also describes how the acoustic
-                    disturbance \textbf{changes over time}
-                }%
-            }
-
-        \end{column}
-
-    \end{columns}
-
-    \vspace{2mm}
-
-    \begin{center}
-    \small
-        \textit{In a mathematical model, the sound field is represented by a function such as \(u(x,t)\)}
-    \end{center}
-
-\end{frame}
-
-%------------------------------------------------------------------------------
-% Acoustic problem
-%------------------------------------------------------------------------------
-\begin{frame}{An Acoustic Problem}
-
-    \note{
-    An acoustic problem is defined by three main ingredients:
-    the source that generates the sound, the environment in which
-    the sound propagates, and the resulting sound field, which can
-    be observed at a receiver.
-    }
-
-    \vspace{-2mm}
-
-    \begin{center}
-        \textbf{Three ingredients define an acoustic problem}
-    \end{center}
-
-    \vspace{2mm}
-
-    \begin{columns}[c]
-
-        % -------------------------------------------------
-        % Sound source
-        % -------------------------------------------------
-        \begin{column}{0.30\textwidth}
-            \centering
-
-            \fbox{%
-                \parbox[t][4.8cm][t]{0.9\linewidth}{%
-                    \vspace{4mm}
-                    \centering
-
-                    \textbf{\Large Sound Source}
-
-                    \vspace{4mm}
-
-                    \includegraphics[height=14mm]
-                    {images/volume.png}
-
-                    \vspace{3mm}
-
-                    \small
-                    Generates the acoustic disturbance
-                }%
-            }
-
-        \end{column}
-
-        % -------------------------------------------------
-        % Environment
-        % -------------------------------------------------
-        \begin{column}{0.30\textwidth}
-            \centering
-
-            \fbox{%
-                \parbox[t][4.8cm][t]{0.9\linewidth}{%
-                    \vspace{4mm}
-                    \centering
-
-                    \textbf{\Large Environment}
-
-                    \vspace{4mm}
-
-                    \includegraphics[height=14mm]
-                    {images/room.png}
-
-                    \vspace{3mm}
-
-                    \small
-                    The medium in which sound propagates and its boundaries
-                }%
-            }
-
-        \end{column}
-
-        % -------------------------------------------------
-        % Receiver
-        % -------------------------------------------------
-        \begin{column}{0.30\textwidth}
-            \centering
-
-            \fbox{%
-                \parbox[t][4.8cm][t]{0.9\linewidth}{%
-                    \vspace{4mm}
-                    \centering
-
-                    \textbf{\Large Receiver}
-
-                    \vspace{4mm}
-
-                    \includegraphics[height=14mm]
-                    {images/microphone.png}
-
-                    \vspace{3mm}
-
-                    \small
-                    Measures the sound pressure
-                }%
-            }
-
-        \end{column}
-
-    \end{columns}
-
-\end{frame}
-
-%------------------------------------------------------------------------------
-% Direct and inverse problems
-%------------------------------------------------------------------------------
-\begin{frame}{Direct, Inverse, and Optimization Problems}
-
-    \note{
-    Acoustic problems can be formulated in three complementary ways.
-    In the direct problem, the system is known and we predict the acoustic response.
-    In the inverse problem, measurements are used to infer unknown properties of
-    an existing system. In the design problem, instead, we specify a desired
-    acoustic response and search for a system that achieves it.
-    }
-
-    \begin{columns}[c]
-
-        % -------------------------------------------------
-        % Direct problem
-        % -------------------------------------------------
-        \begin{column}{0.33\textwidth}
-            \centering
-            \fbox{%
-                \parbox[t][5.5cm][t]{0.9\linewidth}{%
-                    \vspace{5mm}
-                    \centering
-                    \textcolor{blue}{\textbf{\Large Direct Problem}}
-                    \vspace{6mm}
-
-                    \boxed{\text{Source + Environment}}
-
-                    \vspace{2mm}
-
-                    {\Large $\downarrow$}
-
-                    \vspace{2mm}
-
-                    \boxed{\text{Sound Field}}
-
-                    \vspace{3mm}
-
-                    \small
-                    Predict the acoustic response
-                    when the system is known
-                }%
-            }
-        \end{column}
-
-        % -------------------------------------------------
-        % Inverse problem
-        % -------------------------------------------------
-        \begin{column}{0.33\textwidth}
-            \centering
-            \fbox{%
-                \parbox[t][5.5cm][t]{0.9\linewidth}{%
-                    \vspace{5mm}
-                    \centering
-                    \textcolor{orange}{\textbf{\Large Inverse Problem}}
-                    \vspace{6mm}
-
-                    \boxed{\text{Measurements}}
-
-                    \vspace{2mm}
-
-                    {\Large $\downarrow$}
-
-                    \vspace{2mm}
-
-                    \boxed{\text{Source / Environment}}
-
-                    \vspace{3mm}
-
-                    \small
-                    Infer unknown properties of an
-                    existing system
-                }%
-            }
-        \end{column}
-
-        % -------------------------------------------------
-        % Design problem
-        % -------------------------------------------------
-        \begin{column}{0.33\textwidth}
-            \centering
-            \fbox{%
-                \parbox[t][5.5cm][t]{0.9\linewidth}{%
-                    \vspace{2mm}
-                    \centering
-                    \textcolor{red}{\textbf{\Large Optimization Problem}}
-
-                    \vspace{3mm}
-
-                    \boxed{\text{Desired Response}}
-
-                    \vspace{2mm}
-
-                    {\Large $\downarrow$}
-
-                    \vspace{2mm}
-
-                    \boxed{\text{Source / Environment}}
-
-                    \vspace{3mm}
-
-                    \small
-                    Find a system that achieves
-                    a desired acoustic response
-                }%
-            }
-        \end{column}
-
-    \end{columns}
-
-\end{frame}
-
-%------------------------------------------------------------------------------
-% Thesis focus
-%------------------------------------------------------------------------------
-\begin{frame}{Solution of Direct Problems}
-
-    \note{The focus of my work is acoustic simulation. Acoustic simulation predicts the sound field generated by a source in a given environment.}
-
-    \begin{center}
-        \textbf{To solve the direct problem, we perform an acoustic simulation}
-    \end{center}
-
-    \begin{center}
-    \begin{tikzpicture}[
-        >=Stealth,
-        thick
-    ]
-
-        % Room / Environment
-        \node[
-            draw,
-            minimum width=3.0cm,
-            minimum height=2.4cm,
-            align=center
-        ] (env) at (0,0) {
-            \includegraphics[height=9mm]{images/room.png}\\[2mm]
-            Room / Environment
-        };
-
-        % Sound Source
-        \node[
-            draw,
-            minimum width=3.0cm,
-            minimum height=2.4cm,
-            align=center
-        ] (source) at (0,3.6) {
-            \includegraphics[height=9mm]{images/volume.png}\\[2mm]
-            Sound Source
-        };
-
-        % Acoustic Simulation
-        \node[
-            draw,
-            minimum width=3.0cm,
-            minimum height=2.4cm,
-            align=center
-        ] (sim) at (4.5,1.8) {
-            \includegraphics[height=9mm]{images/binary.png}\\[2mm]
-            Acoustic\\
-            Simulation
-        };
-
-        % Sound Field -- intentionally larger
-        \node[
-            draw,
-            minimum width=4.2cm,
-            minimum height=3.2cm,
-            align=center
-        ] (field) at (9,1.8) {
-            \includegraphics[height=25mm]{images/cad-2.png}\\[2mm]
-            Sound Field
-        };
-
-        % Arrows
-        \draw[->] (env.east) -- (sim.south west);
-        \draw[->] (source.east) -- (sim.north west);
-        \draw[->] (sim.east) -- (field.west);
-
-    \end{tikzpicture}
-    \end{center}
-
-\end{frame}
-
-%------------------------------------------------------------------------------
-% Inverse problem: iterative solution
-%------------------------------------------------------------------------------
-\begin{frame}{Solution of Inverse and Optimization Problems}
-
-    \note{
-    Both inverse problems and design optimization can be solved through the
-    same simulation-based workflow. We start from a guess of the unknown
-    parameters, simulate the acoustic response, and compare it with a reference.
-    In an inverse problem, the reference is measured data. In an optimization
-    problem, it is a desired acoustic response. The mismatch is used to update
-    the parameters and the process is repeated.
-    }
-
-    \begin{center}
-        \textbf{
-        Simulate, compare, and iteratively refine the unknown/design parameters
-        }
-    \end{center}
-
-    \vspace{5mm}
-
-    \centering
-    \begin{tikzpicture}[
-        >=Stealth,
-        thick,
-        every node/.style={align=center}
-    ]
-
-        % Guess / design
-        \node[
-            draw,
-            minimum width=3.0cm,
-            minimum height=1.3cm
-        ] (guess) at (0,0) {
-            \textbf{Guess}\\
-            \small
-            Source / Environment
-        };
-
-        % Simulation
-        \node[
-            draw,
-            minimum width=3.0cm,
-            minimum height=1.3cm
-        ] (sim) at (4.2,0) {
-            \textbf{Acoustic}\\
-            \textbf{Simulation}
-        };
-
-        % Simulated response
-        \node[
-            draw,
-            minimum width=3.0cm,
-            minimum height=1.3cm
-        ] (pred) at (8.4,0) {
-            \textbf{Simulated}\\
-            \textbf{Response}
-        };
-
-        % Reference
-        \node[
-            draw,
-            minimum width=3.0cm,
-            minimum height=1.3cm
-        ] (ref) at (8.4,-2.8) {
-            \textbf{Reference}\\
-            \small
-            Measured / Desired
-        };
-
-        % Update
-        \node[
-            draw,
-            minimum width=3.0cm,
-            minimum height=1.3cm
-        ] (update) at (4.2,-2.8) {
-            \textbf{Update}\\
-            \small
-            Parameters
-        };
-
-        % Forward arrows
-        \draw[->] (guess) -- (sim);
-        \draw[->] (sim) -- (pred);
-
-        % Comparison
-        \draw[<->] (pred) -- node[right, xshift=2mm, font=\scriptsize]
-            {mismatch} (ref);
-
-        % Update loop
-        \draw[->] (ref) -- (update);
-        \draw[->] (update) -- (guess);
-
-    \end{tikzpicture}
-
-\end{frame}
-
-%------------------------------------------------------------------------------
-% Motivation
-%------------------------------------------------------------------------------
-\begin{frame}{Applications and Requirements}
-
-    \begin{center}
-        \textbf{Applications of acoustic simulation:}
-    \end{center}
-
-    \vspace{3mm}
-
-    \begin{columns}[c]
-
-        \begin{column}{0.30\textwidth}
-            \centering
-            \fbox{%
-                \parbox[c][3.5cm][c]{0.9\linewidth}{%
-                    \centering
-                    \textbf{Acoustic Design}
-
-                    \vspace{2mm}
-
-                    \small
-                    Designing room geometry and
-                    acoustic treatments
-
-                    \vspace{7mm}
-
-                    \textcolor{red}{\textit{\footnotesize Optimization problem}}
-                }%
-            }
-        \end{column}
-
-        \begin{column}{0.30\textwidth}
-            \centering
-            \fbox{%
-                \parbox[c][3.5cm][c]{0.9\linewidth}{%
-                    \centering
-                    \textbf{Acoustic Virtual Reality}
-
-                    \vspace{2mm}
-
-                    \small
-                    Experiencing dynamic
-                    virtual environments
-
-                    \vspace{6mm}
-
-                    \textcolor{blue}{\textit{\footnotesize Direct problem}}
-                }%
-            }
-        \end{column}
-
-        \begin{column}{0.30\textwidth}
-            \centering
-            \fbox{%
-                \parbox[c][3.5cm][c]{0.9\linewidth}{%
-                    \centering
-                    \textbf{Sound Field Reconstruction}
-
-                    \vspace{2mm}
-
-                    \small
-                    Reconstructing the acoustic field
-                    from measurements
-
-                    \vspace{2mm}
-
-                    \textcolor{orange}{\textit{\footnotesize Inverse problem}}
-                }%
-            }
-        \end{column}
-
-    \end{columns}
-
-    \vspace{2mm}
-
-    \begin{center}
-    \begin{tikzpicture}[>=Stealth]
-
-        \node (accurate) at (0.8,0) [font=\large\bfseries]
-            {Accurate wave simulation};
-
-        \node (plus) at (4.15,0) [font=\Huge\bfseries]
-            {$+$};
-
-        \node (repeated) at (7.3,0) [font=\large\bfseries]
-            {Repeated simulations};
-
-        \draw[->, line width=2.5pt]
-            (4.15,-0.5) -- (4.15,-1.15);
-
-        \node at (4.15,-1.45) [font=\large\bfseries]
-            {Need for efficient simulation methods};
-
-    \end{tikzpicture}
-    \end{center}
-
-\end{frame}
-
-%------------------------------------------------------------------------------
-% Acoustic Design
-%------------------------------------------------------------------------------
-\begin{frame}{Acoustic Design}
-\vspace{-3mm}
-
-    \begin{center}
-        \textbf{Examples of goals:}
-    \end{center}
-\begin{columns}[c]
-
-    \begin{column}{0.31\textwidth}
-        \centering
-        \fbox{%
-            \parbox[c][1.8cm][c]{0.9\linewidth}{%
-                \centering
-                \textbf{Speech intelligibility}
-
-                \vspace{2mm}
-
-                \small
-                Reduce \textbf{reverberation}
-            }%
-        }
-    \end{column}
-
-    \begin{column}{0.31\textwidth}
-        \centering
-        \fbox{%
-            \parbox[c][1.8cm][c]{0.9\linewidth}{%
-                \centering
-                \textbf{Concert hall quality}
-
-                \vspace{2mm}
-
-                \small
-                Improve the \textbf{acoustic quality}
-            }%
-        }
-    \end{column}
-
-    \begin{column}{0.31\textwidth}
-        \centering
-        \fbox{%
-            \parbox[c][1.8cm][c]{0.9\linewidth}{%
-                \centering
-                \textbf{Multipurpose halls}
-
-                \vspace{2mm}
-
-                \small
-                Adaptable acoustic properties
-            }%
-        }
-    \end{column}
-
-\end{columns}
-
-\vspace{2mm}
-
-\begin{center}
-    \textbf{Possible interventions:}
-\end{center}
-
-\vspace{0cm}
-
-\begin{columns}[c]
-
-    \begin{column}{0.31\textwidth}
-        \centering
-        \fbox{%
-            \parbox[c][3cm][c]{0.9\linewidth}{%
-                \centering
-                \textbf{Panel absorbers}
-
-                \vspace{3mm}
-
-                \includegraphics[height=22mm]{images/panel_absorber.png}
-            }%
-        }
-    \end{column}
-
-    \begin{column}{0.31\textwidth}
-        \centering
-        \fbox{%
-            \parbox[c][3cm][c]{0.9\linewidth}{%
-                \centering
-                \textbf{Diffusers}
-
-                \vspace{3mm}
-
-                \includegraphics[height=22mm]{images/diffusers.png}
-            }%
-        }
-    \end{column}
-
-    \begin{column}{0.31\textwidth}
-        \centering
-        \fbox{%
-            \parbox[c][3cm][c]{0.9\linewidth}{%
-                \centering
-                \textbf{Bass traps}
-
-                \vspace{3mm}
-
-                \rotatebox{-90}{%
-                    \includegraphics[height=22mm]{images/bass_traps.png}%
-                }
-            }%
-        }
-    \end{column}
-
-\end{columns}
-\end{frame}
-
-%------------------------------------------------------------------------------
-% Acoustic Virtual Reality
-%------------------------------------------------------------------------------
-\begin{frame}{Acoustic Virtual Reality}
-
-    \begin{columns}[c]
-
-        \begin{column}{0.48\textwidth}
-
-            \includegraphics[height=25mm]{images/avr.png}
-
-            \includegraphics[height=35mm]{images/avr_classroom.jpg}
-
-        \end{column}
-
-        \begin{column}{0.48\textwidth}
-
-            \textbf{Idea:} the user experiences the acoustics of a virtual environment
-
-            \vspace{4mm}
-
-            \begin{itemize}
-                \item The user can \textbf{move through the environment}
-                
-                \item The room or its acoustic properties can \textbf{change}, the sound sources can \textbf{move}
-                
-                \item The acoustic response must be \textbf{updated continuously}
-            \end{itemize}
-
-        \end{column}
-
-    \end{columns}
-
-\end{frame}
-
-
-%------------------------------------------------------------------------------
-% Sound Field Reconstruction
-%------------------------------------------------------------------------------
-\begin{frame}{Sound Field Reconstruction}
-
-    \begin{columns}[c]
-
-        \begin{column}{0.52\textwidth}
-            \centering
-
-            \begin{tikzpicture}[scale=1.2]
-                % Room
-                \draw[thick] (0,0) rectangle (5,3);
-            
-                % Source
-                \fill[blue] (0.7,1.5) circle (0.05);
-            
-                % Sensors
-                \foreach \x/\y in {
-                    2.0/0.5,
-                    3.0/1.0,
-                    2.4/2.2,
-                    4.2/2.4,
-                    4.3/0.7}
-                {
-                    \fill (\x,\y) circle (0.07);
-                }
-            
-                % Wavefronts -- clipped to the room
-                \begin{scope}
-                    \clip (0,0) rectangle (5,3);
-            
-                    \foreach \r in {0.45,0.85,1.25,1.65,2.05,2.45,2.85,3.25}
-                    {
-                        \draw[dashed] (0.7,1.5) circle (\r);
-                    }
-                \end{scope}
-            \end{tikzpicture}
-
-        \end{column}
-
-        \begin{column}{0.43\textwidth}
-
-            \textbf{Goal:} reconstruct the acoustic field from measurements
-
-            \vspace{4mm}
-
-            \begin{itemize}
-                \item Measure the sound at a \textbf{limited number of locations}
-                
-                \item Use these measurements to estimate the \textbf{complete sound field}
-                
-                \item The measurements are \textbf{noisy}
-            \end{itemize}
-
-        \end{column}
-
-    \end{columns}
-
-\end{frame}
-
-% Overview
-\renewcommand{\currentnavsection}{2}
-\begin{frame}[plain,noframenumbering,label=nav-simulation]
-
-    %\vspace{-1cm}
-    \begin{center}
-        \sffamily\huge\bfseries\color{black} 2 - Acoustic Simulation Methods
-    \end{center}
-    
-    %\vspace{1cm}
-    \begin{center}
-        \includegraphics[width=0.8\textwidth]{images/full-acoustic-ray-tracing-simulation.png}
-    \end{center}
-    
-\end{frame}
-
-%------------------------------------------------------------------------------
-% Two approaches
-%------------------------------------------------------------------------------
-\begin{frame}{Two Approaches to Acoustic Simulation}
-
-    \note{The acoustic response of an environment can be studied either physically or computationally.}
-
-    \vspace{0mm}
-
-    \begin{columns}[t]
-
-        \begin{column}{0.45\textwidth}
-            \centering
-
-                    \textbf{\Large Scale Models}
-
-                    \vspace{3mm}
-
-                    \includegraphics[height=28mm]{images/scale_model.png}
-
-                    \vspace{3mm}
-
-                    \small
-                    \begin{itemize}
-                        \item Build a physical model of the environment and measure its acoustic response
-                        \item The physics is naturally enforced
-                    \end{itemize}
-
-        \end{column}
-
-        \begin{column}{0.45\textwidth}
-            \centering
-
-                    \textbf{\Large Computational Acoustics}
-
-                    \vspace{1mm}
-
-                    \includegraphics[height=28mm]{images/cad-2.png}
-
-                    \vspace{1mm}
-
-                    \small
-                    \begin{itemize}
-                        \item Represent the environment in a computer and calculate its acoustic response
-                        \item The physics is reproduced numerically
-                    \end{itemize}
-
-        \end{column}
-
-    \end{columns}
-
-\end{frame}
-
-%------------------------------------------------------------------------------
-% Scale models
-%------------------------------------------------------------------------------
-\begin{frame}{Scale Models}
-
-    \vspace{2mm}
-    % First row: image + main characteristics
-    \begin{columns}[c]
-
-        \begin{column}{0.48\textwidth}
-            \centering
-            \includegraphics[width=0.8\linewidth]
-            {images/scale_model_2.jpg}
-        \end{column}
-
-        \begin{column}{0.48\textwidth}
-
-            \textbf{How do they work?}
-
-            \vspace{2mm}
-
-            \begin{itemize}
-                \item Room geometry and acoustic properties are \textbf{scaled consistently}
-                
-                \item Measurements are performed on the \textbf{physical model}
-            \end{itemize}
-
-        \end{column}
-
-    \end{columns}
-
-    \vspace{8mm}
-
-    % Second row: pros + cons
-    \begin{columns}[t]
-
-        \begin{column}{0.48\textwidth}
-
-            \fbox{%
-                \parbox[c][2.5cm][c]{0.9\linewidth}{%
-                    \centering
-
-                    \textcolor{green}{\textbf{Pros}}
-
-                    \vspace{2mm}
-
-                    \small
-                    Can reproduce \\ \textbf{complex acoustic phenomena}
-                }%
-            }
-
-        \end{column}
-
-        \begin{column}{0.48\textwidth}
-
-            \fbox{%
-                \parbox[c][2.5cm][c]{0.9\linewidth}{%
-                    \centering
-
-                    \textcolor{red}{\textbf{Cons}}
-
-                    \vspace{2mm}
-
-                    \small
-                    Building a new physical model is
-                    \textbf{expensive and inflexible}\\
-                    when geometry or materials change
-                }%
-            }
-
-        \end{column}
-
-    \end{columns}
-
-\end{frame}
-
-%------------------------------------------------------------------------------
-% Ray-based vs Wave-based
-%------------------------------------------------------------------------------
-\begin{frame}{Computational Acoustics: Wave-based vs Ray-based Simulation}
-
-    \vspace{-2mm}
-
-    \begin{columns}[t]
-
-        % -------------------------------------------------
-        % Wave-based
-        % -------------------------------------------------
-        \begin{column}{0.46\textwidth}
-            \centering
-
-            \textbf{\Large Wave-based}
-
-            \vspace{3mm}
-
-            \centering
-            \includegraphics[height=2.5cm]{images/wave_based.png}
-
-            \vspace{-1mm}
-
-            \begin{itemize}
-                \item We discretize the \textbf{wave equation}, the mathematical model describing wave propagation
-
-                \item This allows us to capture phenomena such as \textbf{diffraction and interference}
-            \end{itemize}
-
-        \end{column}
-
-        % -------------------------------------------------
-        % Ray-based
-        % -------------------------------------------------
-        \begin{column}{0.46\textwidth}
-            \centering
-
-            \textbf{\Large Ray-based}
-
-            \vspace{3mm}
-
-            \centering
-            \includegraphics[height=2.5cm]{images/ray_based.png}
-
-            \vspace{-1mm}
-
-            \begin{itemize}
-                \item The \textbf{eikonal equation} describes wavefront travel times in the high-frequency limit
-
-                \item We trace \textbf{rays} normal to the wavefronts
-            \end{itemize}
-
-        \end{column}
-
-    \end{columns}
-
-\end{frame}
-
-%------------------------------------------------------------------------------
-% Thesis focus
-%------------------------------------------------------------------------------
-\begin{frame}{The Challenge: Accurate and Efficient Simulation}
-
-    \begin{center}
-        \textbf{Different applications require different compromises between accuracy and computational cost}
-    \end{center}
-
-    \vspace{7mm}
-
-    \begin{columns}[c]
-    
-        \begin{column}{0.38\textwidth}
-            \centering
-    
-            \textbf{\Large Wave-based}
-    
-            \vspace{3mm}
-    
-            \fbox{%
-                \parbox[c][1.5cm][c]{0.9\linewidth}{%
-                    \centering
-                    \textcolor{green!60!black}{\textbf{Accurate wave physics}}
-    
-                    \vspace{2mm}
-    
-                    \textcolor{red!70!black}{\textbf{Higher computational cost}}
-                }%
-            }
-    
-        \end{column}
-    
-        \begin{column}{0.20\textwidth}
-            \centering
-            {\Huge $\longleftrightarrow$}
-        \end{column}
-    
-        \begin{column}{0.38\textwidth}
-            \centering
-    
-            \textbf{\Large Ray-based}
-    
-            \vspace{3mm}
-    
-            \fbox{%
-                \parbox[c][1.5cm][c]{0.9\linewidth}{%
-                    \textcolor{red!70!black}{\textbf{Simplified wave behaviour}}
-    
-                    \vspace{2mm}
-    
-                    \centering
-                    \textcolor{green!60!black}{\textbf{Efficient}}
-                }%
-            }
-    
-        \end{column}
-    
-    \end{columns}
-
-    \vspace{9mm}
-
-    \begin{center}
-        \Large
-        \textbf{This work focuses on making wave-based simulation \\ more efficient}
-    \end{center}
-
-\end{frame}
-
-
-% Topics index
-\renewcommand{\currentnavsection}{3}
-\begin{frame}[plain,noframenumbering,label=nav-model]
-
-    %\vspace{-1cm}
-    \begin{center}
-        \sffamily\huge\bfseries\color{black} 3 - Choice of the Mathematical Model
-    \end{center}
-    
-    %\vspace{1cm}
-    \begin{center}
-        %\includegraphics[width=0.8\textwidth]{example-image-duck}
-    \end{center}
-    
-\end{frame}
-
-\begin{frame}{Physical Behaviour and Desiderata}
-
-    \note{
-    The first step is to choose a mathematical model that describes
-    the physical attenuation we want to study, while remaining simple
-    enough to allow an efficient numerical analysis.
-    }
-
-    \begin{center}
-        \textbf{Atmospheric absorption attenuates sound as it propagates}
-    \end{center}
-
-    \vspace{6mm}
-
-    \begin{columns}[c]
-
-        \begin{column}{0.48\textwidth}
-            \centering
-
-            \textbf{\Large Physical behaviour}
-
-            \vspace{3mm}
-
-            \fbox{%
-                \parbox[c][4cm][c]{0.9\linewidth}{%
-                    \small
-                    \vspace{3mm}
-                    The attenuation $\alpha$ depends on frequency
-
-                    \begin{itemize}
-                        \item At low frequencies:
-                        \[
-                        \alpha(\omega)\sim \omega^2
-                        \]
-                        \item At high frequencies:
-                        \textbf{the attenuation approaches a plateau}
-                    \end{itemize}
-                }%
-            }
-
-        \end{column}
-
-        \begin{column}{0.48\textwidth}
-            \centering
-
-            \textbf{\Large Modelling goal}
-
-            \vspace{3mm}
-
-            \fbox{%
-                \parbox[c][4cm][c]{0.9\linewidth}{%
-                    \small
-                    We want a model that
-
-                    \vspace{2mm}
-
-                    \begin{itemize}
-                        \item captures the relevant
-                        \textbf{attenuation behaviour}
-                        \item remains simple enough for
-                        \textbf{mathematical and numerical analysis}
-                    \end{itemize}
-                }%
-            }
-
-        \end{column}
-
-    \end{columns}
-
-\end{frame}
-
-\begin{frame}{Damped Wave Equation}
-
-    \note{
-    We therefore use a simpler damped wave equation. It does not reproduce
-    the full high-frequency atmospheric absorption law, but it captures
-    the relevant low-frequency behaviour and is much more suitable for
-    developing and analysing efficient numerical methods.
-    }
-
-    \vspace{-3mm}
-
-    \begin{center}
-        \textbf{A simpler model with the right balance between physics and tractability:}
-    \end{center}
-
-    \vspace{-12mm}
-
-    \centering
-    \Large
-    \begin{equation*}
-        \partial_{tt}u - c^2 \Delta u + \underbrace{\gamma \partial_t u}_{\text{Telegrapher}} - \underbrace{\nu \partial_t \partial_{xx}u}_{\text{Viscoelastic}} = 0
-    \end{equation*}
-
-    \vspace{-3mm}
-
-    \begin{columns}[t]
-
-        \begin{column}{0.36\textwidth}
-            \centering
-    
-            \textbf{\Large Model behaviour}
-    
-            \vspace{3mm}
-    
-            \fbox{%
-                \parbox[c][3.8cm][c]{0.9\linewidth}{%
-                    \centering
-                    \small
-                    $\gamma$ controls the
-                    \textbf{baseline absorption}
-    
-                    \vspace{3mm}
-    
-                    $\nu$ controls the
-                    \textbf{quadratic frequency dependence}
-    
-                    \vspace{-5mm}
-    
-                    \[
-                    \alpha(\omega)
-                    \sim
-                    -\frac{\gamma}{2c}
-                    -
-                    \frac{\nu}{2c^3}\omega^2
-                    \]
-                }%
-            }
-    
-        \end{column}
-    
-        \begin{column}{0.30\textwidth}
-            \centering
-    
-            \textcolor{green!60!black}{\textbf{\Large Pros}}
-    
-            \vspace{3mm}
-    
-            \fbox{%
-                \parbox[c][3.8cm][c]{0.9\linewidth}{%
-                    \centering
-                    \small
-                    \textbf{Simple}
-    
-                    \vspace{3mm}
-    
-                    Can be tuned to match the physical behavior in a frequency range
-                }%
-            }
-    
-        \end{column}
-    
-        \begin{column}{0.30\textwidth}
-            \centering
-    
-            \textcolor{red!70!black}{\textbf{\Large Cons}}
-    
-            \vspace{3mm}
-    
-            \fbox{%
-                \parbox[c][3.8cm][c]{0.9\linewidth}{%
-                    \centering
-                    \small
-                    Cannot reproduce the
-                    \textbf{high-frequency attenuation plateau}
-                }%
-            }
-    
-        \end{column}
-    
-    \end{columns}
-
-\end{frame}
-
-\begin{frame}{Model Problem}
-
-    One-dimensional damped wave equation over a finite domain:
-    \begin{equation*}
-        \partial_{tt}u - c^2 \partial_{xx}u + \gamma \partial_t u - \nu \partial_t \partial_{xx}u = 0, \quad x \in \Omega = [0,L_x], \quad t \in \mathbf{R}^{+}
-    \end{equation*}
-    
-    \textbf{Initial Conditions}:
-    \begin{equation*}
-        u(x,0) = u_0(x), \quad \partial_t u(x,0) = v_0(x), \quad x \in \Omega
-    \end{equation*}
-
-    \textbf{Boundary Conditions} (Homogeneous Neumann):
-    \begin{equation*}
-        u_x(0,t) = u_x(L_x,t) = 0, \quad t \in \mathbf{R}^{+}
-    \end{equation*}
-
-\end{frame}
-
-% Topics index
-\renewcommand{\currentnavsection}{4}
-\begin{frame}[plain,noframenumbering,label=nav-solvers]
-
-    %\vspace{-1cm}
-    \begin{center}
-        \sffamily\huge\bfseries\color{black} 4 - Numerical Methods
-    \end{center}
-    
-    \vspace{2mm}
-    \begin{center}
-        %\includegraphics[width=0.8\textwidth]{example-image-duck}
-    \end{center}
-    \begin{itemize}
-        \item[1.] \textbf{Finite-Difference Time-Domain} Method
-        \item[2.] \textbf{Pseudo-Spectral Time-Domain} Method
-    \end{itemize}
-    
-\end{frame}
-
-%------------------------------------------------------------------------------
-% FDTD
-%------------------------------------------------------------------------------
-\begin{frame}{1. Finite-Difference Time-Domain Method: Overview}
-
-    \note{
-    FDTD solves the wave equation directly in space and time.
-    The domain is divided into a grid, and spatial derivatives are
-    approximated locally using neighbouring grid points.
-    }
-
-    \begin{center}
-        \textbf{Finite-Difference Time-Domain Method (FDTD) solves the wave equation directly on a spatial grid}
-    \end{center}
-
-    \vspace{5mm}
-
-    \begin{columns}[c]
-
-        \begin{column}{0.43\textwidth}
-            \centering
-
-                    \textbf{\Large Spatial grid}
-
-                    \vspace{4mm}
-
-                    \begin{tikzpicture}[scale=0.85]
-
-                        % Grid
-                        \draw[step=0.5cm, gray!50] (0,0) grid (5,3);
-                    
-                        % Grid points
-                        \foreach \x in {0,0.5,...,5}
-                            \foreach \y in {0,0.5,...,3}
-                                \fill (\x,\y) circle (1.2pt);
-                    
-                        % Highlighted point
-                        \fill[blue] (2.5,1.5) circle (2.5pt);
-                    
-                        % Neighbours
-                        \fill[red] (2,1.5) circle (2pt);
-                        \fill[red] (3,1.5) circle (2pt);
-                        \fill[red] (2.5,1) circle (2pt);
-                        \fill[red] (2.5,2) circle (2pt);
-                    
-                        % Connections used by finite differences
-                        \draw[red, thick] (2,1.5) -- (2.5,1.5);
-                        \draw[red, thick] (3,1.5) -- (2.5,1.5);
-                        \draw[red, thick] (2.5,1) -- (2.5,1.5);
-                        \draw[red, thick] (2.5,2) -- (2.5,1.5);
-                    
-                        \node[above=3mm] at (2.75,1.05)
-                            {\small $u_i$};
-                    
-                    \end{tikzpicture}
-
-                    \vspace{3mm}
-
-                    \small
-                    The sound field is represented on a cartesian \textbf{spatial grid}
-
-        \end{column}
-
-        \begin{column}{0.43\textwidth}
-            \centering
-
-                    \textbf{\Large Finite differences}
-
-                    \vspace{-2mm}
-
-                    \[
-                    u_{xx}(x_i,t)
-                    \approx
-                    \frac{
-                    u_{i+1}-2u_i+u_{i-1}
-                    }{\Delta x^2}
-                    \]
-
-                    \vspace{3mm}
-
-                    \small
-                    Derivatives are approximated using \textbf{local finite-difference stencils}
-
-        \end{column}
-
-    \end{columns}
-
-\end{frame}
-
-%------------------------------------------------------------------------------
-% FDTD applied to the damped wave equation
-%------------------------------------------------------------------------------
-\begin{frame}{1. Finite-Difference Time-Domain Method: Implicit Scheme}
-
-    \note{
-    We discretize each derivative using centered finite differences.
-    The mixed derivative introduces unknown values at the new time level
-    and therefore leads to an implicit scheme.
-    }
-
-    \begin{columns}[c]
-
-        % -------------------------------------------------
-        % Finite differences
-        % -------------------------------------------------
-        \begin{column}{0.58\textwidth}
-            \centering
-
-            \textbf{Centered finite-difference stencils}
-
-            \vspace{-6mm}
-
-            \begin{align*}
-                u_t
-                &\approx
-                \frac{u_i^{n+1}-u_i^{n-1}}
-                     {2\Delta t}
-                \\[4mm]
-                u_{tt}
-                &\approx
-                \frac{u_i^{n+1}-2u_i^n+u_i^{n-1}}
-                     {\Delta t^2}
-                \\[4mm]
-                u_{xx}
-                &\approx
-                \frac{u_{i+1}^n-2u_i^n+u_{i-1}^n}
-                     {\Delta x^2}
-                \\[4mm]
-                u_{txx}
-                &\approx
-                \frac{1}{2\Delta t}
-                \left[
-                \frac{u_{i+1}^{n+1}-2u_i^{n+1}+u_{i-1}^{n+1}}
-                     {\Delta x^2}
-                -
-                \frac{u_{i+1}^{n-1}-2u_i^{n-1}+u_{i-1}^{n-1}}
-                     {\Delta x^2}
-                \right]
-            \end{align*}
-
-        \end{column}
-
-        % -------------------------------------------------
-        % Resulting scheme
-        % -------------------------------------------------
-        \begin{column}{0.38\textwidth}
-            \centering
-
-            \fbox{%
-                \parbox[c][5.7cm][c]{0.92\linewidth}{%
-                    \centering
-
-                    \textbf{\Large Resulting scheme}
-
-                    \vspace{5mm}
-
-                    \small
-                    The \(u_{txx}\) term contains
-                    \textbf{\(u^{n+1}\)} at neighbouring
-                    grid points
-
-                    \vspace{4mm}
-
-                    Therefore, the scheme is
-                    \textbf{implicit}:
-
-                    \vspace{-5mm}
-
-                    \[
-                    A\,\mathbf u^{n+1}
-                    =
-                    B\,\mathbf u^n
-                    +
-                    C\,\mathbf u^{n-1}
-                    +
-                    \Delta t^2\mathbf f^n
-                    \]
-
-                    \vspace{0mm}
-
-                    \small
-                    A linear system must be solved
-                    at every time step
-                }%
-            }
-
-        \end{column}
-
-    \end{columns}
-
-\end{frame}
-
-%------------------------------------------------------------------------------
-% PSTD: basic idea
-%------------------------------------------------------------------------------
-\begin{frame}{2. Pseudo-Spectral Time-Domain Method: Overview}
-
-    \note{
-    PSTD keeps the same time-domain formulation, but changes how the
-    spatial derivatives are evaluated. The solution is decomposed into
-    cosine modes using the DCT. Since the Laplacian is diagonal in this
-    basis, each mode can be treated independently.
-    }
-
-    \textbf{Prerequisites}: \textbf{Rectangle} domain with \textbf{Neumann} boundary conditions
-
-    \vspace{2mm}
-
-    \begin{columns}[c]
-
-        % -------------------------------------------------
-        % DCT decomposition
-        % -------------------------------------------------
-        \begin{column}{0.44\textwidth}
-            \centering
-
-            \fbox{%
-                \parbox[c][5cm][c]{0.9\linewidth}{%
-                    \centering
-
-                    \textbf{\Large Cosine decomposition}
-
-                    \vspace{-6mm}
-
-                    \[
-                    u_i(t)
-                    =
-                    \sum_{m=0}^{N-1}
-                    U_m(t)\,\phi_m(i)
-                    \]
-
-                    \vspace{0mm}
-
-                    \small
-                    The sound field is represented as a \textbf{sum of cosine modes}
-
-                    \vspace{3mm}
-
-                    The modal coefficients \(U_m\) are obtained using the \textbf{DCT}
-                }%
-            }
-
-        \end{column}
-
-        % -------------------------------------------------
-        % Spectral Laplacian
-        % -------------------------------------------------
-        \begin{column}{0.44\textwidth}
-            \centering
-
-            \fbox{%
-                \parbox[c][5cm][c]{0.9\linewidth}{%
-                    \centering
-
-                    \textbf{\Large Spectral derivatives}
-
-                    \vspace{-6mm}
-
-                    \[
-                    u_{xx}
-                    \;\approx\;
-                    \mathcal{C}^{-1}
-                    \!\left[
-                    \lambda_m\,\mathcal{C}[u]
-                    \right]
-                    \]
-
-                    \vspace{0mm}
-
-                    \small
-                    The DCT \textbf{diagonalizes the Laplacian}
-
-                    \vspace{2mm}
-
-                    We only need to perform a \textbf{multiplication in the Fourier domain}
-                }%
-            }
-
-        \end{column}
-
-    \end{columns}
-
-    \vspace{0mm}
-
-    \begin{center}
-        \[
-        \boxed{
-        \text{PDE}
-        \quad\xrightarrow{\text{DCT}}\quad
-        \text{independent ODEs}
-        }
-        \]
-    \end{center}
-
-\end{frame}
-
-%------------------------------------------------------------------------------
-% PSTD: exact time integration
-%------------------------------------------------------------------------------
-\begin{frame}{2. Pseudo-Spectral Time-Domain Method: Exact Time Integration}
-
-    \note{
-    After the spatial decomposition, each cosine mode satisfies an independent
-    ordinary differential equation. Instead of approximating this equation
-    with a finite-difference time integrator, we use the exact evolution formula
-    obtained from Duhamel's formula.
-    }
-
-    \begin{center}
-        \textbf{Each modal equation can be integrated exactly in time}
-    \end{center}
-
-    \vspace{-2mm}
-
-    % Modal equation
-    \begin{center}
-        \fbox{%
-            \parbox[c][2cm][c]{0.75\linewidth}{%
-                \centering
-
-                \vspace{-2mm}
-
-                \[
-                U_m''
-                +
-                (\gamma-\nu\lambda_m)U_m'
-                -
-                c^2\lambda_m U_m
-                =
-                F_m(t)
-                \]
-                
-                \small
-                Independent ODE for each cosine mode
-            }%
-        }
-    \end{center}
-
-    \vspace{0mm}
-
-            \centering
-
-            \fbox{%
-                \parbox[c][3.7cm][c]{0.9\linewidth}{%
-                    \centering
-
-                    \textbf{\Large Duhamel formula}
-
-                    \vspace{-2mm}
-
-                    \[
-                    \mathbf Z_m(t_{n+1})
-                    =
-                    e^{A_m\Delta t}
-                    \mathbf Z_m(t_n)
-                    +
-                    \int_0^{\Delta t}
-                    e^{A_m(\Delta t-\tau)}
-                    \mathbf W_m(\tau)\,d\tau
-                    \]
-
-                    \vspace{2mm}
-
-                    \small
-                    Gives the \textbf{exact}
-                    time-stepping scheme
-                }%
-            }
-
-    \vspace{5mm}
-
-    \begin{center}
-        \[
-        \boxed{
-        \text{Modal ODE}
-        \quad\xrightarrow{\text{Duhamel}}\quad
-        \text{exact time evolution}
-        }
-        \]
-    \end{center}
-
-\end{frame}
-
-%------------------------------------------------------------------------------
-% FDTD vs PSTD
-%------------------------------------------------------------------------------
-\begin{frame}{FDTD vs PSTD: Spatial Accuracy}
-
-    \vspace{3mm}
-
-    \begin{columns}[c]
-
-        \begin{column}{0.44\textwidth}
-            \centering
-
-            \textbf{\Large FDTD}
-
-            \vspace{4mm}
-
-            \fbox{%
-                \parbox[c][4.5cm][c]{0.9\linewidth}{%
-                    \centering
-
-                    \textbf{Second-order spatial accuracy}
-
-                    \vspace{-6mm}
-
-                    \[
-                    O(\Delta x^2)
-                    \]
-
-                    \vspace{-1mm}
-
-                    \small
-                    The approximation error decreases \textbf{algebraically} as the grid is refined
-
-                    \vspace{3mm}
-
-                    Local finite-difference stencil
-                }%
-            }
-
-        \end{column}
-
-        \begin{column}{0.12\textwidth}
-            \centering
-            {\Huge $\longleftrightarrow$}
-        \end{column}
-
-        \begin{column}{0.44\textwidth}
-            \centering
-
-            \textbf{\Large PSTD}
-
-            \vspace{4mm}
-
-            \fbox{%
-                \parbox[c][4.5cm][c]{0.9\linewidth}{%
-                    \centering
-
-                    \textbf{Spectral spatial accuracy} for \textbf{sufficiently smooth solutions}
-
-                    \vspace{-6mm}
-
-                    \[
-                    O(e^{-1/\Delta x})
-                    \]
-
-                    \vspace{-1mm}
-
-                    \small
-                    The approximation error decreases \textbf{exponentially} as the grid is refined
-
-                    \vspace{3mm}
-
-                    Global spectral representation
-                }%
-            }
-
-        \end{column}
-
-    \end{columns}
-
-    \vspace{2mm}
-
-    \begin{center}
-        \textit{PSTD can achieve high spatial accuracy with few grid points for sufficiently smooth solutions}
-    \end{center}
-
-\end{frame}
-
-%------------------------------------------------------------------------------
-% FDTD vs PSTD: Temporal Accuracy
-%------------------------------------------------------------------------------
-\begin{frame}{FDTD vs PSTD: Temporal Accuracy}
-
-    \vspace{3mm}
-
-    \begin{columns}[c]
-
-        % -------------------------------------------------
-        % FDTD
-        % -------------------------------------------------
-        \begin{column}{0.44\textwidth}
-            \centering
-
-            \textbf{\Large FDTD}
-
-            \vspace{4mm}
-
-            \fbox{%
-                \parbox[c][4.5cm][c]{0.9\linewidth}{%
-                    \centering
-
-                    \textbf{Second-order temporal accuracy}
-
-                    \vspace{-6mm}
-
-                    \[
-                    O(\Delta t^2)
-                    \]
-
-                    \vspace{-1mm}
-
-                    \small
-                    Time derivatives are approximated using
-                    \textbf{finite differences}
-
-                    \vspace{3mm}
-
-                    The temporal discretization introduces
-                    \textbf{approximation error}
-                }%
-            }
-
-        \end{column}
-
-        \begin{column}{0.12\textwidth}
-            \centering
-            {\Huge $\longleftrightarrow$}
-        \end{column}
-
-        % -------------------------------------------------
-        % PSTD
-        % -------------------------------------------------
-        \begin{column}{0.44\textwidth}
-            \centering
-
-            \textbf{\Large PSTD}
-
-            \vspace{4mm}
-
-            \fbox{%
-                \parbox[c][4.5cm][c]{0.9\linewidth}{%
-                    \centering
-
-                    \textbf{Exact modal evolution}
-
-                    \vspace{-6mm}
-
-                    \[
-                    \mathbf Z_m^{n+1}
-                    =
-                    e^{A_m\Delta t}\mathbf Z_m^n
-                    +
-                    \text{forcing term}
-                    \]
-
-                    \vspace{-1mm}
-
-                    \small
-                    The homogeneous modal dynamics are
-                    \textbf{integrated exactly in time}
-
-                    \vspace{3mm}
-
-                    For a non-constant force, the forcing is
-                    \textbf{approximated over each time step}
-                }%
-            }
-
-        \end{column}
-
-    \end{columns}
-
-    \vspace{5mm}
-
-    \begin{center}
-        \textit{PSTD introduces no temporal discretization error in the
-        homogeneous modal evolution}
-    \end{center}
-
-\end{frame}
-
-%------------------------------------------------------------------------------
-% Numerical comparison
-%------------------------------------------------------------------------------
-\begin{frame}{FDTD vs PSTD: Numerical Results}
-
-    \note{
-    These experiments confirm the theoretical expectations. For smooth
-    solutions, FDTD exhibits approximately second-order convergence, while
-    PSTD reaches machine precision because the solution is very well
-    represented by the cosine basis. For non-smooth solutions, the spectral
-    advantage is reduced.
-    }
-
-    \begin{center}
-        \textbf{The numerical results confirm the theoretical behaviour}
-    \end{center}
-
-    \vspace{4mm}
-
-    \begin{table}
-    \centering
-    \small
-    \setlength{\tabcolsep}{4pt}
-    \renewcommand{\arraystretch}{1.15}
-    \begin{tabular}{lcc|cc}
-        \toprule
-        & \multicolumn{2}{c|}{\textbf{FDTD}} &
-          \multicolumn{2}{c}{\textbf{PSTD}} \\
-        \textbf{Test case}
-        & \textbf{$N=800$}
-        & \textbf{Rate}
-        & \textbf{$N=800$}
-        & \textbf{Rate} \\
-        \midrule
-        \textbf{Smooth} standing wave, undamped
-            & $3.63\times10^{-8}$ & $3.20$
-            & $2.86\times10^{-14}$ & -- \\
-
-        Non-smooth standing wave, undamped
-            & $3.93\times10^{-4}$ & $1.03$
-            & $1.46\times10^{-5}$ & $0.31$ \\
-
-        \textbf{Smooth} standing wave, damped
-            & $2.89\times10^{-7}$ & $1.92$
-            & $4.78\times10^{-14}$ & -- \\
-
-        Non-smooth standing wave, damped
-            & $5.97\times10^{-7}$ & $2.22$
-            & $4.55\times10^{-7}$ & $1.58$ \\
-
-        \textbf{Smooth} propagating wave, undamped
-            & $2.16\times10^{-6}$ & $2.05$
-            & $1.01\times10^{-14}$ & -- \\
-
-        Non-smooth propagating wave, undamped
-            & $3.46\times10^{-3}$ & $0.92$
-            & $8.19\times10^{-5}$ & $2.74$ \\
-        \bottomrule
-    \end{tabular}
-    \end{table}
-
-\end{frame}
-
-% Topics index
-\renewcommand{\currentnavsection}{5}
-\begin{frame}[plain,noframenumbering,label=nav-decomposition]
-
-    %\vspace{-1cm}
-    \begin{center}
-        \sffamily\huge\bfseries\color{black} 5 - Domain Decomposition
-    \end{center}
-    
-    \vspace{2mm}
-    \begin{center}
-        %\includegraphics[width=0.8\textwidth]{example-image-duck}
-    \end{center}
-    \begin{itemize}
-        \item[1.] Optimized \textbf{Schwarz Waveform Relaxation} Method
-        \item[2.] \textbf{Adaptive Rectangular Decomposition}
-    \end{itemize}
-    
-\end{frame}
-
-%------------------------------------------------------------------------------
-% Domain decomposition
-%------------------------------------------------------------------------------
-\begin{frame}{Domain Decomposition: Overview}
-
-    \note{
-    Large-scale simulations can become expensive because the computational
-    domain contains many degrees of freedom. Domain decomposition splits
-    the domain into smaller subdomains, which can then be treated separately.
-    Information is exchanged only through the interfaces between subdomains.
-    This can reduce the computational cost and also allows parallel computation.
-    }
-
-    \begin{center}
-        \textbf{Divide et impera approach}
-    \end{center}
-
-    \vspace{-2mm}
-
-    \centering
-
-\begin{tikzpicture}[
-    >=Stealth,
-    thick,
-    scale=0.8,
-    transform shape
-]
-
-    % Large domain: same overall size as the two subdomains
-    \node[
-        draw,
-        minimum width=4.4cm,
-        minimum height=2.4cm,
-        align=center
-    ] (global) at (0,0) {
-        \textbf{Large domain}
-    };
-
-    % Arrow
-    \draw[->, line width=1.2pt]
-        (2.5,0) -- (3.7,0);
-
-    % Two subdomains: same total dimensions as large domain
-    \draw[thick] (4.0,-1.2) rectangle (6.2,1.2);
-    \draw[thick] (6.2,-1.2) rectangle (8.4,1.2);
-
-    \node[font=\small] at (5.1,0)
-        {\textbf{Subdomain 1}};
-
-    \node[font=\small] at (7.3,0)
-        {\textbf{Subdomain 2}};
-
-    % Interface
-    \draw[dashed] (6.2,-1.2) -- (6.2,1.2);
-
-    \draw[<->]
-        (5.9,1.5) -- node[above,font=\scriptsize]
-        {exchange information} (6.5,1.5);
-
-\end{tikzpicture}
-
-    \vspace{6mm}
-
-    \begin{columns}[c]
-
-        \begin{column}{0.30\textwidth}
-            \centering
-            \fbox{%
-                \parbox[c][2.5cm][c]{0.9\linewidth}{%
-                    \centering
-                    \textcolor{green!40!black}{\textbf{Smaller problems}}
-
-                    \vspace{2mm}
-
-                    \small
-                    Each subdomain contains
-                    \textbf{fewer unknowns}
-                }%
-            }
-        \end{column}
-
-        \begin{column}{0.30\textwidth}
-            \centering
-            \fbox{%
-                \parbox[c][2.5cm][c]{0.9\linewidth}{%
-                    \centering
-                    \textcolor{green!40!black}{\textbf{Parallelism}}
-
-                    \vspace{2mm}
-
-                    \small
-                    Subdomains can often be
-                    \textbf{solved simultaneously}
-                }%
-            }
-        \end{column}
-
-        \begin{column}{0.30\textwidth}
-            \centering
-            \fbox{%
-                \parbox[c][2.5cm][c]{0.9\linewidth}{%
-                    \centering
-                    \textcolor{red!75!black}{\textbf{Interface coupling}}
-
-                    \vspace{2mm}
-
-                    \small
-                    Subdomains must exchange
-                    information across interfaces
-                }%
-            }
-        \end{column}
-
-    \end{columns}
-
-\end{frame}
-
-\begin{comment}
-% Speed-up strategies
-\begin{frame}{Strategies to Speed Up Wave-based Simulation}
-  \begin{itemize}
-    \item \textbf{Domain decomposition + parallel computing}
-      \begin{itemize}
-        \item Rigorous mathematical framework, but still \textbf{resource-intensive}.
-      \end{itemize}
-    \item \textbf{RIR precomputation}
-      \begin{itemize}
-        \item Store RIR on a grid \parencite{llopis_development_2020, raghuvanshi_precomputed_2010}.
-        \item Train a \textbf{neural network} \parencite{xie_real-time_2024, chandak_efficient_2011, geronazzo_sonic_2023}.
-      \end{itemize}
-    \item \textbf{Hybrid simulation approaches}
-      \begin{itemize}
-        \item Frequency-based: low-frequency \textbf{FEM} + high-frequency \textbf{RT}.
-        \item Distance-based: near-field \textbf{BEM} + far-field \textbf{RT}.
-      \end{itemize}
-  \end{itemize}
-\end{frame}
-\end{comment}
-
-% 3. Schwarz WR Method (Expanded)
-\begin{frame}{1. Optimized Schwarz Waveform Relaxation Method: Overview}
-
-Consider a domain $\Omega$ decomposed into $2$ subdomains $\Omega_1,\Omega_2$ overlapping by $L=b-a$:
-\vspace{-7mm}
-\begin{center}
-    \begin{tikzpicture}[scale=0.4, every node/.style={transform shape}]
-      % 1. Subdomains (width = 6, height = 0.6)
-      % Centered mathematically around x=0
-      \draw[subdom=red!80]   (-5,-1.5) rectangle (1,-0.9);
-      \draw[subdom=black!80] (-1,-1.5) rectangle (5,-0.9);
-    
-      % 2. Overlap region (width = 2, exactly centered from -1 to 1)
-      \fill[overlap] (-1,-1.5) rectangle (1,-0.9);
-    
-      % 3. Bottom brace for \Omega_1
-      % Drawn left-to-right, points DOWN
-      \draw[mybrace] (-5,-1.6) -- (1,-1.6) 
-        node[midway, yshift=-30pt] {\Huge $\Omega_1 = [0, b]$};
-    
-      % 4. Top brace for \Omega_2
-      % Drawn right-to-left, reverses the mirror effect to point UP
-      \draw[mybrace] (5,-0.8) -- (-1,-0.8) 
-        node[midway, yshift=30pt] {\Huge $\Omega_2 = [a, L_x]$};
-    \end{tikzpicture}
-\end{center}
-
-\vspace{-3mm}
-
-\textbf{Idea}: Update the \textbf{space-time} solution iteratively in each subdomain, using data from the previous iteration as transmission conditions
-
-\vspace{2mm}
-
-\textbf{Algorithm}:
-\vspace{-3mm}
-\begin{enumerate}
-    \item Compute the solution in $\Omega_1$ using random data at $x=b$
-    \vspace{-2mm}
-    \item Compute the solution in $\Omega_2$ using data at $x=a$ from iteration $1$
-    \vspace{-2mm}
-    \item Compute again the solution in $\Omega_1$ using data at $x=b$ from iteration $2$
-    \vspace{-2mm}
-    \item And so on\ldots
-\end{enumerate}
-
-\end{frame}
-
-\begin{frame}{1. Optimized Schwarz Waveform Relaxation Method: Transmission Conditions}
-
-    How to transfer data across subdomains? $\rightarrow$ \textbf{Transmission Conditions}
-
-    \begin{center}
-    \begin{tikzpicture}[scale=0.7, every node/.style={transform shape}]
-        % Left subdomain (Omega_1) - Drawn as a U-shape open on the right
-        \draw[red!80, very thick] (0,1.6) -- (-5,1.6) -- (-5,-1.6) -- (0,-1.6);
-        
-        % Right subdomain (Omega_2) - Drawn as a U-shape open on the left
-        \draw[black!80, very thick] (0,1.6) -- (5,1.6) -- (5,-1.6) -- (0,-1.6);
-    
-        % Interface - Now fully visible as the subdomains don't have vertical lines at x=0
-        \draw[dashed, thick] (0,-1.8) -- (0,2.0);
-    
-        % Orange arrows: same line, positive slope
-        \draw[->, very thick, orange]
-            (-4.8,-1.3) -- (0,-0.65);
-    
-        % Blue arrows: same line, opposite slope
-        % Virtual arrow in Omega_1: dashed because it is not present
-        \draw[->, very thick, orange, dashed]
-            (0,-0.65) -- (-4.8,0);
-        
-        % Blue arrow in Omega_1: dashed because it is not present
-        \draw[->, very thick, blue]
-            (0,0.65) -- (-4.8,1.3);
-    
-        % Actual incoming arrow in Omega_2
-        \draw[->, very thick, blue]
-            (4.8,0) -- (0,0.65);
-    
-        % Transparent condition: only outgoing right-going wave transmitted
-        \node at (0,0) {\Large $\leftarrow$};
-    
-        % Labels
-        \node at (-2.5,2.25) {\Large $\Omega_1$};
-        \node at ( 2.5,2.25) {\Large $\Omega_2$};
-    \end{tikzpicture}
-    \end{center}
-
-    Transmission Conditions desiderata:
-    \begin{itemize}
-        \item Transmit the incoming waves from the neighboring subdomain without modifying them
-        \item Do not generate reflections
-    \end{itemize}
-    
-\end{frame}
-
-\begin{frame}{1. Optimized Schwarz Waveform Relaxation Method: \\Robin-Like Transmission Conditions}
-
-    \begin{itemize}
-        \item We enforce parametrized Robin-like transmission conditions:
-        \begin{align*}
-            \big(\partial_x + \lambda(q,r)\big) v^{(k+1)}(b,t) &= \big(\partial_x + \lambda(q,r)\big) w^{(k)}(b,t), \\
-            \big(\partial_x - \lambda(q,r)\big) w^{(k+1)}(a,t) &= \big(\partial_x - \lambda(q,r)\big) v^{(k)}(a,t)
-        \end{align*}
-        where $\lambda(q,r) = q \partial_t + r$
-        %
-        \item How to choose $q,r$?
-        %
-        \item We compute the convergence factor of the algorithm and find the parameters $q,r$ minimizing it
-    \end{itemize}
-    
-\end{frame}
-
-\begin{frame}{1. Optimized Schwarz Waveform Relaxation Method: Convergence Factor}
-    Transforming to the \textbf{Laplace domain} ($t \rightleftharpoons s$) yields
-    \begin{equation*}
-        \partial_{xx} \widehat{u} = - \kappa^2(s) \widehat{u}
-    \end{equation*}
-    where the wavenumber $\kappa(s)$ is defined as
-    \begin{equation*}
-        \kappa(s) = -i \, \frac{s}{c} \sqrt{ \frac{1 + \gamma s^{-1}}{1 + \nu c^{-2} s} }
-    \end{equation*}
-
-    Imposing the boundary conditions and the transmission conditions $\partial_x \pm \Lambda$, with $\Lambda = qs + r$, yields a \textbf{relation between the error across two iterations}:
-    \begin{equation*}
-        A_v^{(k+1)}(s) = \rho^2(s,L;q,r) A_v^{(k-1)}(s)
-    \end{equation*}
-    Evaluating $|\rho(s,L;q,r)|^2$ gives the \textbf{convergence factor} $R$:
-    \begin{equation*}
-        R(s, L; q, r) = \left| \frac{i \kappa(s) \, \sinh(i \kappa(s) \, a) - \Lambda(s;q,r) \, \cosh(i \kappa(s) \, a)}{i \kappa(s) \, \sinh(i \kappa(s) \, b) + \Lambda(s;q,r) \, \cosh(i \kappa(s) \, b)} \right|^2
-    \end{equation*}
-\end{frame}
-
-\begin{frame}{1. Optimized Schwarz Waveform Relaxation Method: Parameter Optimization Strategies}
-    \textbf{Frequency Band}:
-    Optimization is performed on the imaginary axis ($s = \mathrm{i}\omega$) over the resolvable frequencies $\omega \in [\omega_{\min}, \omega_{\max}]$:
-    \vspace{-2mm}
-    \begin{itemize}
-        \item $\omega_{\min} = \pi/T$ (limited by total simulation time $T$)
-        \vspace{-2mm}
-        \item $\omega_{\max} = \pi/\Delta t$ (Nyquist frequency due to time step $\Delta t$)
-    \end{itemize}
-
-        \textbf{$L_\infty$ (Minimax) Optimization}:
-        \begin{equation*}
-            \min_{(q, r) \in \mathbb{R}^2} \max_{\omega \in [\omega_{\min}, \omega_{\max}]} R(\omega; q, r)
-        \end{equation*}
-\end{frame}
-
-\begin{frame}{1. Optimized Schwarz Waveform Relaxation Method: Numerical Results}
-    \centering
-    \includegraphics[width=0.8\textwidth]{images/swr_nu_sweep.png}
-\end{frame}
-
-%------------------------------------------------------------------------------
-% ARD: overview
-%------------------------------------------------------------------------------
-\begin{frame}{2. Adaptive Rectangular Decomposition: Overview}
-
-    \note{
-    The PSTD formulation naturally works on rectangular computational domains
-    with homogeneous Neumann boundary conditions. This is restrictive when we
-    want to model realistic acoustic environments or absorbing boundaries.
-    ARD addresses this limitation by decomposing the domain into rectangular
-    subdomains. Different subdomains can use different boundary treatments,
-    allowing us to connect the PSTD region to PML regions and implement partial
-    or total absorption.
-    }
-
-    \begin{columns}[c]
-
-        % -------------------------------------------------
-        % Motivation
-        % -------------------------------------------------
-        \begin{column}{0.45\textwidth}
-            \centering
-
-                    \textbf{\Large Why ARD?}
-
-                    \begin{itemize}
-                        \item ARD is a \textbf{workaround} for the PSTD limitations
-                        %
-                        \item PSTD is limited to \textbf{rectangular domains} with \textbf{homogeneous Neumann boundaries}
-                        %
-                        \item ARD allows us to employ PSTD for \textbf{arbitrarily shaped domains} with \textbf{absorbing boundaries}
-                    \end{itemize}
-
-        \end{column}
-
-        % -------------------------------------------------
-        % Main idea / preprocessing
-        % -------------------------------------------------
-        \begin{column}{0.45\textwidth}
-            \centering
-
-            \vspace{5mm}
-
-            \textbf{\Large How does ARD work?}
-
-            \vspace{0mm}
-
-            \begin{enumerate}
-                \item Domain voxelization
-                \item Rectangular decomposition
-                \item Independent evolution of each subdomain
-                \item Localized interface correction
-            \end{enumerate}
-
-            \vspace{0mm}
-
-            \includegraphics[width=0.9\linewidth]
-            {images/ard_preprocessing.png}
-
-        \end{column}
-
-    \end{columns}
-
-\end{frame}
-
-\begin{frame}{2. Adaptive Rectangular Decomposition:  Continuity Restoration Problem}
-
-    \begin{itemize}
-        \item Consider a domain $\Omega = [0,L]$ split into two non-overlapping subdomains
-        $\Omega_1 = [0,L/2]$ and $\Omega_2 = [L/2,L]$:
-        \begin{center}
-            \begin{tikzpicture}[scale=0.4, every node/.style={transform shape}]
-              % 1. Subdomains (adjacent, no overlap)
-              \draw[subdom=red!80]   (-5,-1.5) rectangle (0,-0.9);
-              \draw[subdom=black!80] (0,-1.5) rectangle (5,-0.9);
-        
-              % 2. Bottom brace for \Omega_1
-              \draw[mybrace] (-5,-1.6) -- (0,-1.6) 
-                node[midway, yshift=-30pt] {\Huge $\Omega_1 = [0,L/2]$};
-        
-              % 3. Top brace for \Omega_2
-              \draw[mybrace] (5,-0.8) -- (0,-0.8) 
-                node[midway, yshift=30pt] {\Huge $\Omega_2 = [L/2,L]$};
-            \end{tikzpicture}
-        \end{center}
-        \item We impose homogeneous Neumann conditions at the artificial interface
-        $\Gamma = \{L/2\}$
-        \item We need a way to \textbf{compute the global solution} in $\Omega$ \textbf{starting from the local solutions} in $\Omega_1$ and $\Omega_2$
-        \item We approach this problem through \textbf{distributional Laplacian decomposition}
-    \end{itemize}
-
-\end{frame}
-
-\begin{frame}{2. Adaptive Rectangular Decomposition:  Distributional Laplacian Decomposition}
-
-    For a piecewise smooth field, we have that
-
-    \vspace{-4mm}
-    
-    \[
-    \boxed{
-    \underbrace{\bar u_{xx}}_{\text{Distributional Laplacian}}
-    =
-    \underbrace{\overline{u_{xx}}}_{\text{Piecewise Laplacian}}
-    +
-    \underbrace{\cancel{[\partial_x u]_\Gamma\,\delta_\Gamma}}_{\text{Jump in the normal derivative}}
-    +
-    \underbrace{[u]_\Gamma\,\delta'_\Gamma}_{\text{Jump in the field}}
-    }
-    \]
-
-    where $[\cdot]_\Gamma$ is the \textbf{jump operator} across the interface and $\delta_\Gamma$ is the Dirac delta
-
-    \vspace{3mm}
-
-    This means that, the damped wave equation over the decomposed domain becomes
-    \begin{equation*}
-    \bar u_{tt}
-    +
-    \gamma\bar u_t
-    -
-    \nu\overline{u_{txx}}
-    -
-    c^2\overline{u_{xx}}
-    =
-    \underbrace{c^2[u]\delta_\Gamma'
-    +
-    \nu[\dot u]\delta_\Gamma'}_{\text{\large\bfseries Correction terms}}
-    \end{equation*}
-
-\end{frame}
-
-\begin{frame}{2. Adaptive Rectangular Decomposition:  Continuity Restoration Strategy}
-
-    \centering
-    \includegraphics[width=0.95\textwidth]{images/interface_handling.png}
-
-    \begin{itemize}
-        \item We start from the \textbf{local solution} in the two subdomains
-        \item Then, we \textbf{enforce the correction term} $c^2[u]\delta_\Gamma'
-        +
-        \nu[\dot u]\delta_\Gamma'$
-        \item Finally, we obtain the solution of the \textbf{global problem}
-    \end{itemize}
-
-\end{frame}
-
-%------------------------------------------------------------------------------
-% ARD-PSTD: time step
-%------------------------------------------------------------------------------
-\begin{frame}{2. Adaptive Rectangular Decomposition: Time Stepping Loop}
-
-    \note{
-    At every time step, ARD follows a symmetric Kick-Drift-Kick sequence.
-    First, the interface correction is applied for half a time step.
-    Then each subdomain is propagated independently using the exact PSTD
-    modal evolution. Finally, a second half-kick restores the interface coupling.
-    }
-
-    \centering
-
-    \textbf{Numerical scheme to restore the continuity of the solution}
-
-    \vspace{2mm}
-
-    \centering
-
-    \begin{tikzpicture}[
-        >=Stealth,
-        thick,
-        transform shape,
-        every node/.style={align=center}
-    ]
-
-        % First kick
-        \node[
-            draw,
-            minimum width=7cm,
-            minimum height=1.7cm,
-            font=\small
-        ] (kick1) at (0,-0.2) {
-            \textbf{Half-kick}\\[1mm]
-            {\scriptsize
-            $\displaystyle
-            \mathbf v^{n+1/2}
-            =
-            \mathbf v^n
-            +
-            \frac{\Delta t}{2}
-            \left(
-            c^2 C_{\mathrm{res}}\mathbf u^n
-            +
-            \nu C_{\mathrm{res}}\mathbf v^n
-            \right)$
-            }
-        };
-
-        % Exact drift
-        \node[
-            draw,
-            minimum width=7cm,
-            minimum height=1cm,
-            font=\small
-        ] (drift) at (0,-2.3) {
-            \\[0.8mm]
-            \textbf{Exact drift}\\[1mm]
-            {\scriptsize
-            $\displaystyle
-            \mathbf Z_m^*
-            =
-            S_m(\Delta t)\,
-            \mathbf Z_m^{n+1/2}
-            $}\\[-2mm]
-        };
-
-        % Second kick
-        \node[
-            draw,
-            minimum width=7cm,
-            minimum height=1.7cm,
-            font=\small
-        ] (kick2) at (0,-4.4) {
-            \textbf{Half-kick}\\[1mm]
-            {\scriptsize
-            $\displaystyle
-            \mathbf v^{n+1}
-            =
-            \mathbf v^*
-            +
-            \frac{\Delta t}{2}
-            \left(
-            c^2 C_{\mathrm{res}}\mathbf u^*
-            +
-            \nu C_{\mathrm{res}}\mathbf v^*
-            \right)$
-            }
-        };
-
-        % Arrows
-        \draw[->] (kick1.south) -- (drift.north);
-        \draw[->] (drift.south) -- (kick2.north);
-
-    \end{tikzpicture}
-
-\end{frame}
-
-\begin{frame}{2. Adaptive Rectangular Decomposition: 3D Benchmark}
-    \pgfsetblendmode{multiply}
-    \centering
-    \begin{tabular}{ccc}
-        \includegraphics[width=0.30\textwidth]{images/ard_u_t03.png} &
-        \includegraphics[width=0.30\textwidth]{images/ard_u_t08.png} &
-        \includegraphics[width=0.30\textwidth]{images/ard_u_t16.png} \\
-        {\small $t=0.03$ s} & {\small $t=0.08$ s} & {\small $t=0.16$ s}
-    \end{tabular}
-
-    \vspace{3mm}
-    \begin{block}{}
-        \centering\small
-        Lossless ARD-PSTD in the three-subdomain room. The wavefronts clearly cross the virtual interfaces without visible spurious reflections.
-    \end{block}
-
-\end{frame}
-
-\begin{frame}{2. ARD: Cross-solver frequency response}
-    \pgfsetblendmode{multiply}
-    \centering
-    \includegraphics[width=0.88\textwidth,height=0.62\textheight,keepaspectratio]{images/ard_3d_frequency_response.png}
-
-    \vspace{2mm}
-    \begin{block}{}
-        \centering\small
-        Below 200 Hz, coarse ARD-PSTD, fine FDTD, and fine TD-FEM agree closely on the modal peaks in the three-subdomain room.
-    \end{block}
-\end{frame}
-
-\begin{frame}{2. ARD: Damping in the three-subdomain room}
-    \pgfsetblendmode{multiply}
-    \centering
-    \begin{tabular}{cccc}
-        \includegraphics[width=0.22\textwidth]{images/damp_lossless_400.png} &
-        \includegraphics[width=0.22\textwidth]{images/damp_low_400.png} &
-        \includegraphics[width=0.22\textwidth]{images/damp_real_400.png} &
-        \includegraphics[width=0.22\textwidth]{images/damp_high_400.png} \\
-        {\scriptsize $\nu=0$} & {\scriptsize $\nu=2.4\times10^{-6}$} & {\scriptsize $\nu=1.2\times10^{-5}$} & {\scriptsize $\nu=5.9\times10^{-5}$}
-    \end{tabular}
-
-    \vspace{3mm}
-    \begin{block}{}
-        \centering\small
-        ARD-PSTD at $\Delta h=0.20$ m and $t=0.08$ s. Increasing $\nu$ progressively smooths the reverberant field. The snapshots provide a qualitative damping comparison.
-    \end{block}
-\end{frame}
-
-% Topics index
-\renewcommand{\currentnavsection}{6}
-\begin{frame}[plain,noframenumbering,label=nav-inversion]
-
-    %\vspace{-1cm}
-    \begin{center}
-        \sffamily\huge\bfseries\color{black} 6 - Differentiable Physics Neural Networks
-        \\ for Sound Field Reconstruction
-    \end{center}
-    
-    \vspace{2mm}
-    \begin{center}
-        \includegraphics[width=0.6\textwidth]{images/inverse_problem.png}
-    \end{center}
-    
-\end{frame}
-
-\begin{frame}{3. Differentiable Physics Neural Network: Architecture}
-
-    \note{
-    The DPNN combines a neural representation of the unknown initial
-    pressure field with a differentiable physical solver.
-    The network predicts the initial condition, while gamma and nu are
-    optimized as trainable physical parameters.
-    The solver maps these quantities to the pressure measured at sparse sensors.
-    The mismatch with observations is then backpropagated through the solver.
-    }
-
-    \centering
-
-    \begin{tikzpicture}[
-        >=Stealth,
-        thick,
-        transform shape,
-        scale=0.7,
-        every node/.style={align=center},
-        box/.style={
-            draw,
-            rounded corners,
-            minimum height=1.1cm,
-            minimum width=2.4cm,
-            fill=blue!10
-        },
-        solver/.style={
-            draw,
-            rounded corners,
-            minimum height=1.5cm,
-            minimum width=3.0cm,
-            fill=red!10
-        }
-    ]
-
-        % Input and network
-        \node (x) {$x\in[-1,1]$};
-
-        \node[box, right=1.0cm of x] (siren) {
-            \textbf{SIREN}\\
-            {\scriptsize trainable weights $\Theta$}
-        };
-
-        \node[box, right=1.0cm of siren] (u0) {
-            $u_0(x;\Theta)$
-        };
-
-        % Physical parameters
-        \node[box, below=1.5cm of siren] (params) {
-            $\xi_\gamma,\xi_\nu$
-        };
-
-        \node[right=0.8cm of params] (mapping) {
-            $\displaystyle
-            \begin{gathered}
-            \gamma=\gamma_{\mathrm{ref}}e^{\xi_\gamma},\\
-            \nu=\nu_{\mathrm{ref}}e^{\xi_\nu}
-            \end{gathered}
-            $
-        };
-
-        % Solver
-        \node[solver, right=1.5cm of u0] (solver) {
-            \textbf{Differentiable}\\
-            \textbf{PSTD solver}
-        };
-
-        % Output
-        \node[right=1.0cm of solver] (pred) {
-            $u_{\mathrm{pred}}(x_i,t)$
-        };
-
-        \node[below=0.6cm of pred] (obs) {
-            $u_{\mathrm{obs}}(x_i,t)$
-        };
-
-        % Loss
-        \node[
-            draw,
-            circle,
-            minimum size=1.0cm,
-            right=1.0cm of pred,
-            yshift=-0.3cm
-        ] (loss) {
-            $\mathcal L$
-        };
-
-        % Forward arrows
-        \draw[->] (x) -- (siren);
-        \draw[->] (siren) -- (u0);
-        \draw[->] (u0) -- (solver);
-        \draw[->] (params) -- (mapping);
-        \draw[->] (mapping) -- (solver);
-
-        \draw[->] (solver) -- (pred);
-        \draw[->] (pred) -- (loss);
-        \draw[->] (obs) -- (loss);
-
-            % Backpropagation to SIREN
-        \draw[
-            ->,
-            dashed
-        ]
-        (loss.north west)
-        .. controls +(0,1.2) and +(0,1.2) ..
-        (siren.north)
-        node[midway, above, font=\scriptsize]
-        {automatic differentiation};
-    
-        % Backpropagation to physical parameters
-        \draw[
-            ->,
-            dashed
-        ]
-        (loss.south west)
-        .. controls +(-1.0,-1.2) and +(1.0,-1.2) ..
-        (params.south)
-        node[midway, below, font=\scriptsize, rotate=10]
-        {automatic differentiation};
-
-    \end{tikzpicture}
-
-    \vspace{-7mm}
-
-    \begin{itemize}
-        \item \textbf{Unknown initial condition:} represented continuously by SIREN
-        \item \textbf{Unknown damping coefficients:} unconstrained $\xi_\gamma,\xi_\nu$ give strictly positive $\gamma,\nu$
-        \item \textbf{Physics layer:} differentiable PSTD solver strongly enforces the wave equation
-        \item \textbf{Inverse problem:} sparse sensor data $u_{\mathrm{obs}}(x_i,t)$ drive the joint optimization
-    \end{itemize}
-
-\end{frame}
-
-\begin{frame}{3. Differentiable Physics Neural Network: Data-fitting Objective and Differentiable Solver}
-
-    \note{
-    The DPNN is trained by matching sparse noisy sensor measurements.
-    The physical dynamics are embedded in the differentiable numerical solver,
-    so the proposed objective contains no external regularization term.
-
-    For the forward model, we use the homogeneous PSTD solver.
-    Since there is no time-dependent forcing, the exact modal solution at each
-    time instant can be evaluated independently. Therefore, all requested
-    time instants can be computed in parallel rather than through sequential
-    time stepping as in standard numerical methods.
-    }
-
-    % =========================================================
-    % Objective function
-    % =========================================================
-
-    \centering
-    \textbf{Data-fitting objective}
-
-    \vspace{-5mm}
-
-    \small
-    \begin{equation*}
-    \mathcal{L}(\Theta,\xi_\gamma,\xi_\nu)
-    =
-    \frac{1}{S N_t}
-    \sum_{s=1}^{S}\sum_{n=0}^{N_t-1}
-    \left|
-    u_{\mathrm{pred}}(x_s,t_n;\Theta,\xi_\gamma,\xi_\nu)
-    -
-    u_{\mathrm{obs}}(x_s,t_n)
-    \right|^2
-    \end{equation*}
-
-    \vspace{0mm}
-    \hrule
-    \vspace{0mm}
-
-    % =========================================================
-    % Differentiable solver
-    % =========================================================
-
-    \textbf{Differentiable homogeneous PSTD solver}
-
-    \vspace{0mm}
-
-    \begin{tikzpicture}[
-        >=Stealth,
-        thick,
-        transform shape,
-        every node/.style={align=center},
-        box/.style={
-            draw,
-            rounded corners,
-            minimum height=0.95cm,
-            minimum width=2.8cm,
-            fill=blue!10
-        }
-    ]
-
-        % Initial state
-        \node[box] (init) {
-            $u_0(x;\Theta),\;\gamma,\;\nu$
-        };
-
-        % Exact propagation
-        \node[
-            box,
-            right=1.5cm of init,
-            minimum width=4.0cm
-        ] (solver) {
-            \textbf{Exact modal propagation}\\
-            $\displaystyle
-            \mathbf Z_m(t)
-            =
-            S_m(t)\mathbf Z_m(0)
-            $
-        };
-
-        % Measurements
-        \node[
-            box,
-            right=1.5cm of solver
-        ] (output) {
-            $u_{\mathrm{pred}}(x_i,t)$
-        };
-
-        \draw[->] (init) -- (solver);
-        \draw[->] (solver) -- (output);
-
-    \end{tikzpicture}
-
-    \vspace{-4mm}
-
-        \[
-        \boxed{
-        \mathbf Z_m(t_1),\;
-        \mathbf Z_m(t_2),\;
-        \ldots,\;
-        \mathbf Z_m(t_K)
-        }
-        \qquad
-        \text{evaluated independently and in parallel}
-        \]
-
-        \vspace{1mm}
-
-        Fully vectorized forward evaluation and backpropagation through the solver
-
-\end{frame}
-
-\begin{frame}{3. DPNN benchmark: physical experiments}
-    \small
-    \textbf{Three initial pressure profiles} on a 1D domain $[0,2]$ m:
-    \begin{itemize}
-        \item \textbf{Standing waves:} sum of the first five cosine modes
-        \item \textbf{Gaussian pulse:} smooth, centred at $x=1$ m, $\sigma=0.1$ m
-        \item \textbf{Triangular pulse:} non-smooth, centred at $x=1$ m, half-width $0.1$ m
-    \end{itemize}
-    \vspace{2mm}
-    \textbf{Synthetic microphone recordings}
-    \begin{itemize}
-        \item \textbf{10 sensors}, recording for \textbf{2 s} at 41 instants ($\Delta t=0.05$ s)
-        \item Gaussian measurement noise at \textbf{30 dB signal-to-noise ratio}
-        \item Common medium: $c=1$ m/s, $\gamma=0.1$ s$^{-1}$, $\nu=0.005$ m$^2$/s
-    \end{itemize}
-\end{frame}
-
-\begin{frame}{3. DPNN benchmark: compared methods}
-    \setbeamercolor{block title}{fg=black,bg=black!12}
-    \setbeamercolor{block body}{fg=black,bg=black!5}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.32\textwidth}
-            \begin{block}{PSTD-DPNN}
-                \footnotesize
-                Initial field: SIREN, 3 hidden layers of 32 units.\\[2mm]
-                \textbf{2,211} trainable parameters.\\[2mm]
-                Exact modal propagator; 40 spatial nodes.
-            \end{block}
-        \end{column}
-        \begin{column}{0.32\textwidth}
-            \begin{block}{FDTD-DPNN}
-                \footnotesize
-                Initial field: SIREN, 3 hidden layers of 32 units.\\[2mm]
-                \textbf{2,211} trainable parameters.\\[2mm]
-                Second-order differences; 41 spatial nodes.
-            \end{block}
-        \end{column}
-        \begin{column}{0.32\textwidth}
-            \begin{block}{PINN}
-                \footnotesize
-                Space-time field: SIREN, 4 hidden layers of 128 units.\\[2mm]
-                \textbf{50,051} trainable parameters.\\[2mm]
-                PDE residual at 300 collocation points per epoch.
-            \end{block}
-        \end{column}
-    \end{columns}
-    \vspace{3mm}
-    \centering\small
-    All methods estimate $\gamma$ and $\nu$ and use \textbf{350 Adam epochs on CPU}.
-\end{frame}
-
-\begin{frame}{3. DPNN benchmark: quantitative comparison}
-    \centering
-    \small
-    \begin{tabular}{llrr}
-        \toprule
-        Profile & Method & Field error & Time / epoch \\
-        \midrule
-        Standing waves & PSTD-DPNN & 6.21\% & 12.5 ms \\
-        & FDTD-DPNN & 7.90\% & 21.6 ms \\
-        & PINN & \textbf{2.80\%} & 95.1 ms \\
-        \midrule
-        Gaussian pulse & PSTD-DPNN & \textbf{1.68\%} & \textbf{12.1 ms} \\
-        & FDTD-DPNN & 5.91\% & 21.0 ms \\
-        & PINN & 5.73\% & 93.1 ms \\
-        \midrule
-        Triangular pulse & PSTD-DPNN & \textbf{3.09\%} & \textbf{13.8 ms} \\
-        & FDTD-DPNN & 14.67\% & 22.4 ms \\
-        & PINN & 28.20\% & 91.3 ms \\
-        \bottomrule
-    \end{tabular}
-
-    \vspace{2mm}
-    \footnotesize
-    The \textbf{PINN is most accurate for standing waves}, but represents the full space-time field with \textbf{50,051 parameters} and takes 95.1 ms/epoch. PSTD-DPNN represents only the initial field (2,211 parameters) and takes 12.5 ms/epoch. It has the lowest error for the two localized profiles.
-\end{frame}
-
-\begin{frame}{3. DPNN benchmark: what determines parameter recovery}
-    \centering
-    \small
-    \begin{tabular}{lrrr}
-        \toprule
-        Profile & PSTD-DPNN field error & $\gamma$ error & $\nu$ error \\
-        \midrule
-        Standing waves & 6.21\% & \textbf{86.0\%} & 11.0\% \\
-        Gaussian pulse & 1.68\% & 3.5\% & 2.0\% \\
-        Triangular pulse & 3.09\% & 4.7\% & 3.6\% \\
-        \bottomrule
-    \end{tabular}
-
-    \vspace{3mm}
-    \begin{block}{}
-        \centering\small
-        \textbf{Modal decay depends on $\gamma+\nu k^2$.} Limited or unevenly observed modal content can make the two contributions difficult to separate, offering a possible explanation for the larger standing-wave errors. The localized cases recover both parameters within \textbf{5\%}.
-    \end{block}
-\end{frame}
-
-\begin{frame}{3. DPNN benchmark: multimodal standing waves}
-    \pgfsetblendmode{multiply}
-    \centering
-    \begin{columns}[c,onlytextwidth]
-        \begin{column}{0.38\textwidth}
-            \centering
-            \includegraphics[width=\textwidth]{images/0_StandingWaves_u0_recon.pdf}
-            \vspace{1mm}
-            {\scriptsize Reconstruction of $u_0(x)$}
-        \end{column}
-        \begin{column}{0.58\textwidth}
-            \centering
-            \includegraphics[width=\textwidth]{images/0_StandingWaves_spacetime.png}
-            \vspace{1mm}
-            {\scriptsize Reference field and absolute errors}
-        \end{column}
-    \end{columns}
-
-    \vspace{2mm}
-    \begin{block}{}
-        \centering
-        \small
-        For multimodal standing waves, the tested PINN gives the lowest field error (\textbf{2.80\%}). PSTD-DPNN and FDTD-DPNN give 6.21\% and 7.90\%, while PSTD-DPNN takes \textbf{12.5 ms/epoch} versus 95.1 ms/epoch for the PINN.
-    \end{block}
-\end{frame}
-
-\begin{frame}{3. DPNN benchmark: smooth Gaussian pulse}
-    \pgfsetblendmode{multiply}
-
-    \centering
-
-    \vspace{0mm}
-
-    \begin{columns}[c,onlytextwidth]
-
-        % Initial condition
-        \begin{column}{0.38\textwidth}
-            \centering
-            \includegraphics[
-                width=\textwidth
-            ]{images/1_Smooth_u0_recon.pdf}
-
-            \vspace{1mm}
-            {\scriptsize Reconstruction of $u_0(x)$}
-        \end{column}
-
-        % Spacetime
-        \begin{column}{0.58\textwidth}
-            \centering
-            \includegraphics[width=\textwidth]{images/1_Smooth_spacetime.png}
-
-            \vspace{1mm}
-            {\scriptsize Reference field and absolute errors}
-        \end{column}
-
-    \end{columns}
-
-    \vspace{4mm}
-
-    \begin{block}{}
-        \centering
-        \small
-        For the smooth pulse, PSTD-DPNN gives \textbf{1.68\% field error} and recovers $\gamma$ and $\nu$ within 3.5\% and 2.0\%. The tested PINN gives 5.73\% field error and costs 93.1 ms/epoch, versus \textbf{12.1 ms/epoch} for PSTD-DPNN.
-    \end{block}
-
-\end{frame}
-
-\begin{frame}{3. DPNN benchmark: non-smooth triangular pulse}
-    \pgfsetblendmode{multiply}
-    \centering
-    \begin{columns}[c,onlytextwidth]
-        \begin{column}{0.38\textwidth}
-            \centering
-            \includegraphics[width=\textwidth]{images/2_Triangle_u0_recon.pdf}
-            \vspace{1mm}
-            {\scriptsize Reconstruction of $u_0(x)$}
-        \end{column}
-        \begin{column}{0.58\textwidth}
-            \centering
-            \includegraphics[width=\textwidth]{images/2_Triangle_spacetime.png}
-            \vspace{1mm}
-            {\scriptsize Reference field and absolute errors}
-        \end{column}
-    \end{columns}
-    \vspace{4mm}
-    \begin{block}{}
-        \centering\small
-        PSTD-DPNN gives \textbf{3.09\% field error} and estimates both attenuation parameters within \textbf{5\%} in this test. FDTD-DPNN and the tested PINN baseline show 14.67\% and 28.20\% field error, respectively.
-    \end{block}
-\end{frame}
-
-\renewcommand{\currentnavsection}{7}
-\begin{frame}[plain,noframenumbering,label=nav-conclusions]
-    \begin{center}
-        \sffamily\huge\bfseries\color{black} 7 - Conclusion and Future Work
-    \end{center}
-\end{frame}
-
-\begin{frame}{Conclusions and original contributions}
-    \small
-    \begin{itemize}
-        \item \textbf{PSTD.} Extended the method to the damped wave equation and derived exact time evolution for the retained modes with piecewise constant forcing.
-        \item \textbf{OSWR.} Formulated the method for the damped wave equation and derived a convergence factor to select Robin parameters. Optimization accelerated convergence in the tested cases.
-        \item \textbf{ARD.} Derived the interface correction for the damped wave equation via distributional Laplacian decomposition. This formulation provides a basis for extending ARD to other partial differential equations. In the three-subdomain room, modal peaks agreed with those from monolithic solvers below 200 Hz.
-        \item \textbf{DPNN.} Embedded PSTD in a neural network to reconstruct the initial field and estimate damping jointly. PSTD-DPNN gave the lowest field error for the two localized pulses. The PINN gave the lowest error for standing waves.
-    \end{itemize}
-\end{frame}
-
-\begin{frame}{Future work}
-    \begin{itemize}
-        \item \textbf{OSWR.} Seek analytical formulas relating the optimal Robin parameters $q$ and $r$ to the physical and geometric parameters, using equioscillation and asymptotic analysis.
-        \item \textbf{ARD.} Test higher-order integration of the interface correction and analyse stability of the full split update. Quantify the error introduced by staircasing curved walls across frequencies and angles of incidence.
-        \item \textbf{DPNN.} Test joint field and damping recovery in three dimensions with PSTD, then also test it with a differentiable ARD solver for arbitrarily shaped rooms.
-    \end{itemize}
-\end{frame}
-
-\begin{frame}[plain,noframenumbering]{Ending}
-    \begin{center}
-        \Huge
-        Thanks for your attention!
-    \end{center}
-\end{frame}
-
-% References
-%\begin{frame}{References}
-%\bibliographystyle{plain}
-%\bibliography{ref.bib}
-%\end{frame}
-
+	
+	% Title slide
+	\begin{frame}[plain,noframenumbering]
+		\metroset{progressbar=none} % Disable elements for title slide
+		\begin{tikzpicture}[remember picture,overlay]
+			% Black left sidebar
+			\fill[black] (current page.south west) rectangle ([xshift=4cm]current page.north west);
+			
+			% Three vertically centered logos
+			\node (dd29) at ([xshift=2cm,yshift=-0.5\paperheight]current page.north west) 
+			{\includegraphics[width=2.5cm]{images/m3i_logo.png}};
+			\node (polimi) [above=0.5cm of dd29]
+			{\includegraphics[width=3cm]{images/polimi_logo.png}};
+			\node (mox) [below=0.5cm of dd29]
+			{\includegraphics[width=3cm]{images/mox_logo.png}};
+			
+			% Title text in white area
+			\node[
+			anchor=north west,
+			text width=0.65\paperwidth,
+			xshift=4.45cm,
+			yshift=-1.55cm,
+			align=left
+			] at (current page.north west) {%
+				\parbox[t]{0.65\paperwidth}{%
+					\raggedright\sffamily\LARGE\bfseries\color{black}%
+					Domain Decomposition and\\
+					Differentiable Physics\\
+					for the Viscoelastic Wave Equation\par
+				}\\[0.55em]
+				{\sffamily\large\color{black}PhD Defence -- 39th cycle}\\[0.25em]
+				{\sffamily\normalsize\color{black}PhD Program in Mathematical Models and Methods in Engineering}\\[1.1em]
+				{\sffamily\large\color{black}\insertauthor}\\[0.25em]
+				{\sffamily\normalsize\color{black}Supervised by I. Mazzieri, G. Ciaramella and F. Antonacci}
+			};
+		\end{tikzpicture}
+	\end{frame}
+	
+	% Overview
+	\renewcommand{\currentnavsection}{1}
+	\begin{frame}[plain,noframenumbering,label=nav-acoustics]
+		
+		%\vspace{-1cm}
+		\begin{center}
+			\sffamily\huge\bfseries\color{black} 1 - Acoustics and Applications
+		\end{center}
+		
+		\vspace{1cm}
+		\begin{center}
+			\includegraphics[width=0.8\textwidth]{images/acoustic_design.png}
+		\end{center}
+		
+	\end{frame}
+	
+	\begin{frame}{What is Sound?}
+		
+		\note{Sound is produced by the motion of particles in a medium. 
+			When a source vibrates, it causes neighbouring particles to move,
+			creating a disturbance that propagates through the medium.}
+		
+		\begin{center}
+			\textbf{Sound is a disturbance that propagates through a medium}
+		\end{center}
+		
+		\vspace{5mm}
+		
+		\begin{columns}[c]
+			
+			% Particle view
+			\begin{column}{0.45\textwidth}
+				\centering
+				
+				\fbox{%
+					\parbox[c][4.5cm][c]{0.9\linewidth}{%
+						\centering
+						
+						\textbf{\Large Particles}
+						
+						\vspace{4mm}
+						
+						\includegraphics[width=0.8\linewidth]
+						{images/sound_particle.png}
+						
+						\vspace{3mm}
+						
+						\small
+						The particles of the medium
+						\textbf{oscillate} as the sound propagates
+					}%
+				}
+				
+			\end{column}
+			
+			% Wave view
+			\begin{column}{0.45\textwidth}
+				\centering
+				
+				\fbox{%
+					\parbox[c][4.5cm][c]{0.9\linewidth}{%
+						\centering
+						
+						\textbf{\Large Wave}
+						
+						\vspace{4mm}
+						
+						\includegraphics[width=0.8\linewidth]
+						{images/sound_wave.png}
+						
+						\vspace{3mm}
+						
+						\small
+						Instead of tracking every particle,
+						we describe the disturbance as a
+						\textbf{wave}
+					}%
+				}
+				
+			\end{column}
+			
+		\end{columns}
+		
+		\vspace{5mm}
+		
+		\begin{center}
+			\textit{The wave describes how pressure and particle density vary through the medium}
+		\end{center}
+		
+	\end{frame}
+	
+	%------------------------------------------------------------------------------
+	% Sound field
+	%------------------------------------------------------------------------------
+	\begin{frame}{What is the Sound Field?}
+		
+		\note{
+			The sound field describes the acoustic disturbance throughout the
+			environment. Rather than following individual particles, we describe
+			quantities such as pressure at every position and time.
+		}
+		
+		\begin{center}
+			\textbf{The sound field describes the state of the acoustic pressure in space and time}
+		\end{center}
+		
+		\vspace{2mm}
+		
+		\begin{columns}[c]
+			
+			% -------------------------------------------------
+			% Spatial view
+			% -------------------------------------------------
+			\begin{column}{0.44\textwidth}
+				\centering
+				
+				\fbox{%
+					\parbox[c][4.8cm][c]{0.9\linewidth}{%
+						\centering
+						
+						\textbf{\Large In space}
+						
+						\vspace{2mm}
+						
+						\includegraphics[width=0.75\linewidth]
+						{images/cad-2.png}
+						
+						\vspace{1mm}
+						
+						\small
+						The sound field tells us how the
+						\textbf{acoustic pressure varies from
+							one location to another}
+					}%
+				}
+				
+			\end{column}
+			
+			% -------------------------------------------------
+			% Time evolution
+			% -------------------------------------------------
+			\begin{column}{0.44\textwidth}
+				\centering
+				
+				\fbox{%
+					\parbox[c][4.8cm][c]{0.9\linewidth}{%
+						\centering
+						
+						\textbf{\Large In time}
+						
+						\vspace{4mm}
+						
+						\includegraphics[width=0.85\linewidth]
+						{images/sound_wave.png}
+						
+						\vspace{3mm}
+						
+						\small
+						It also describes how the acoustic
+						disturbance \textbf{changes over time}
+					}%
+				}
+				
+			\end{column}
+			
+		\end{columns}
+		
+		\vspace{2mm}
+		
+		\begin{center}
+			\small
+			\textit{In a mathematical model, the sound field is represented by a function such as \(u(x,t)\)}
+		\end{center}
+		
+	\end{frame}
+	
+	%------------------------------------------------------------------------------
+	% Acoustic problem
+	%------------------------------------------------------------------------------
+	\begin{frame}{An Acoustic Problem}
+		
+		\note{
+			An acoustic problem is defined by three main ingredients:
+			the source that generates the sound, the environment in which
+			the sound propagates, and the resulting sound field, which can
+			be observed at a receiver.
+		}
+		
+		\vspace{-2mm}
+		
+		\begin{center}
+			\textbf{Three ingredients define an acoustic problem}
+		\end{center}
+		
+		\vspace{2mm}
+		
+		\begin{columns}[c]
+			
+			% -------------------------------------------------
+			% Sound source
+			% -------------------------------------------------
+			\begin{column}{0.30\textwidth}
+				\centering
+				
+				\fbox{%
+					\parbox[t][4.8cm][t]{0.9\linewidth}{%
+						\vspace{4mm}
+						\centering
+						
+						\textbf{\Large Sound Source}
+						
+						\vspace{4mm}
+						
+						\includegraphics[height=14mm]
+						{images/volume.png}
+						
+						\vspace{3mm}
+						
+						\small
+						Generates the acoustic disturbance
+					}%
+				}
+				
+			\end{column}
+			
+			% -------------------------------------------------
+			% Environment
+			% -------------------------------------------------
+			\begin{column}{0.30\textwidth}
+				\centering
+				
+				\fbox{%
+					\parbox[t][4.8cm][t]{0.9\linewidth}{%
+						\vspace{4mm}
+						\centering
+						
+						\textbf{\Large Environment}
+						
+						\vspace{4mm}
+						
+						\includegraphics[height=14mm]
+						{images/room.png}
+						
+						\vspace{3mm}
+						
+						\small
+						The medium in which sound propagates and its boundaries
+					}%
+				}
+				
+			\end{column}
+			
+			% -------------------------------------------------
+			% Receiver
+			% -------------------------------------------------
+			\begin{column}{0.30\textwidth}
+				\centering
+				
+				\fbox{%
+					\parbox[t][4.8cm][t]{0.9\linewidth}{%
+						\vspace{4mm}
+						\centering
+						
+						\textbf{\Large Receiver}
+						
+						\vspace{4mm}
+						
+						\includegraphics[height=14mm]
+						{images/microphone.png}
+						
+						\vspace{3mm}
+						
+						\small
+						Measures the sound pressure
+					}%
+				}
+				
+			\end{column}
+			
+		\end{columns}
+		
+	\end{frame}
+	
+	%------------------------------------------------------------------------------
+	% Direct and inverse problems
+	%------------------------------------------------------------------------------
+	\begin{frame}{Direct, Inverse, and Optimization Problems}
+		
+		\note{
+			Acoustic problems can be formulated in three complementary ways.
+			In the direct problem, the system is known and we predict the acoustic response.
+			In the inverse problem, measurements are used to infer unknown properties of
+			an existing system. In the design problem, instead, we specify a desired
+			acoustic response and search for a system that achieves it.
+		}
+		
+		\begin{columns}[c]
+			
+			% -------------------------------------------------
+			% Direct problem
+			% -------------------------------------------------
+			\begin{column}{0.33\textwidth}
+				\centering
+				\fbox{%
+					\parbox[t][5.5cm][t]{0.9\linewidth}{%
+						\vspace{5mm}
+						\centering
+						\textcolor{blue}{\textbf{\Large Direct Problem}}
+						\vspace{6mm}
+						
+						\boxed{\text{Source + Environment}}
+						
+						\vspace{2mm}
+						
+						{\Large $\downarrow$}
+						
+						\vspace{2mm}
+						
+						\boxed{\text{Sound Field}}
+						
+						\vspace{3mm}
+						
+						\small
+						Predict the acoustic response
+						when the system is known
+					}%
+				}
+			\end{column}
+			
+			% -------------------------------------------------
+			% Inverse problem
+			% -------------------------------------------------
+			\begin{column}{0.33\textwidth}
+				\centering
+				\fbox{%
+					\parbox[t][5.5cm][t]{0.9\linewidth}{%
+						\vspace{5mm}
+						\centering
+						\textcolor{orange}{\textbf{\Large Inverse Problem}}
+						\vspace{6mm}
+						
+						\boxed{\text{Measurements}}
+						
+						\vspace{2mm}
+						
+						{\Large $\downarrow$}
+						
+						\vspace{2mm}
+						
+						\boxed{\text{Source / Environment}}
+						
+						\vspace{3mm}
+						
+						\small
+						Infer unknown properties of an
+						existing system
+					}%
+				}
+			\end{column}
+			
+			% -------------------------------------------------
+			% Design problem
+			% -------------------------------------------------
+			\begin{column}{0.33\textwidth}
+				\centering
+				\fbox{%
+					\parbox[t][5.5cm][t]{0.9\linewidth}{%
+						\vspace{2mm}
+						\centering
+						\textcolor{red}{\textbf{\Large Optimization Problem}}
+						
+						\vspace{3mm}
+						
+						\boxed{\text{Desired Response}}
+						
+						\vspace{2mm}
+						
+						{\Large $\downarrow$}
+						
+						\vspace{2mm}
+						
+						\boxed{\text{Source / Environment}}
+						
+						\vspace{3mm}
+						
+						\small
+						Find a system that achieves
+						a desired acoustic response
+					}%
+				}
+			\end{column}
+			
+		\end{columns}
+		
+	\end{frame}
+	
+	%------------------------------------------------------------------------------
+	% Thesis focus
+	%------------------------------------------------------------------------------
+	\begin{frame}{Solution of Direct Problems}
+		
+		\note{The focus of my work is acoustic simulation. Acoustic simulation predicts the sound field generated by a source in a given environment.}
+		
+		\begin{center}
+			\textbf{To solve the direct problem, we perform an acoustic simulation}
+		\end{center}
+		
+		\begin{center}
+			\begin{tikzpicture}[
+				>=Stealth,
+				thick
+				]
+				
+				% Room / Environment
+				\node[
+				draw,
+				minimum width=3.0cm,
+				minimum height=2.4cm,
+				align=center
+				] (env) at (0,0) {
+					\includegraphics[height=9mm]{images/room.png}\\[2mm]
+					Room / Environment
+				};
+				
+				% Sound Source
+				\node[
+				draw,
+				minimum width=3.0cm,
+				minimum height=2.4cm,
+				align=center
+				] (source) at (0,3.6) {
+					\includegraphics[height=9mm]{images/volume.png}\\[2mm]
+					Sound Source
+				};
+				
+				% Acoustic Simulation
+				\node[
+				draw,
+				minimum width=3.0cm,
+				minimum height=2.4cm,
+				align=center
+				] (sim) at (4.5,1.8) {
+					\includegraphics[height=9mm]{images/binary.png}\\[2mm]
+					Acoustic\\
+					Simulation
+				};
+				
+				% Sound Field -- intentionally larger
+				\node[
+				draw,
+				minimum width=4.2cm,
+				minimum height=3.2cm,
+				align=center
+				] (field) at (9,1.8) {
+					\includegraphics[height=25mm]{images/cad-2.png}\\[2mm]
+					Sound Field
+				};
+				
+				% Arrows
+				\draw[->] (env.east) -- (sim.south west);
+				\draw[->] (source.east) -- (sim.north west);
+				\draw[->] (sim.east) -- (field.west);
+				
+			\end{tikzpicture}
+		\end{center}
+		
+	\end{frame}
+	
+	%------------------------------------------------------------------------------
+	% Inverse problem: iterative solution
+	%------------------------------------------------------------------------------
+	\begin{frame}{Solution of Inverse and Optimization Problems}
+		
+		\note{
+			Both inverse problems and design optimization can be solved through the
+			same simulation-based workflow. We start from a guess of the unknown
+			parameters, simulate the acoustic response, and compare it with a reference.
+			In an inverse problem, the reference is measured data. In an optimization
+			problem, it is a desired acoustic response. The mismatch is used to update
+			the parameters and the process is repeated.
+		}
+		
+		\begin{center}
+			\textbf{
+				Simulate, compare, and iteratively refine the unknown/design parameters
+			}
+		\end{center}
+		
+		\vspace{5mm}
+		
+		\centering
+		\begin{tikzpicture}[
+			>=Stealth,
+			thick,
+			every node/.style={align=center}
+			]
+			
+			% Guess / design
+			\node[
+			draw,
+			minimum width=3.0cm,
+			minimum height=1.3cm
+			] (guess) at (0,0) {
+				\textbf{Guess}\\
+				\small
+				Source / Environment
+			};
+			
+			% Simulation
+			\node[
+			draw,
+			minimum width=3.0cm,
+			minimum height=1.3cm
+			] (sim) at (4.2,0) {
+				\textbf{Acoustic}\\
+				\textbf{Simulation}
+			};
+			
+			% Simulated response
+			\node[
+			draw,
+			minimum width=3.0cm,
+			minimum height=1.3cm
+			] (pred) at (8.4,0) {
+				\textbf{Simulated}\\
+				\textbf{Response}
+			};
+			
+			% Reference
+			\node[
+			draw,
+			minimum width=3.0cm,
+			minimum height=1.3cm
+			] (ref) at (8.4,-2.8) {
+				\textbf{Reference}\\
+				\small
+				Measured / Desired
+			};
+			
+			% Update
+			\node[
+			draw,
+			minimum width=3.0cm,
+			minimum height=1.3cm
+			] (update) at (4.2,-2.8) {
+				\textbf{Update}\\
+				\small
+				Parameters
+			};
+			
+			% Forward arrows
+			\draw[->] (guess) -- (sim);
+			\draw[->] (sim) -- (pred);
+			
+			% Comparison
+			\draw[<->] (pred) -- node[right, xshift=2mm, font=\scriptsize]
+			{mismatch} (ref);
+			
+			% Update loop
+			\draw[->] (ref) -- (update);
+			\draw[->] (update) -- (guess);
+			
+		\end{tikzpicture}
+		
+	\end{frame}
+	
+	%------------------------------------------------------------------------------
+	% Motivation
+	%------------------------------------------------------------------------------
+	\begin{frame}{Applications and Requirements}
+		
+		\begin{center}
+			\textbf{Applications of acoustic simulation:}
+		\end{center}
+		
+		\vspace{3mm}
+		
+		\begin{columns}[c]
+			
+			\begin{column}{0.30\textwidth}
+				\centering
+				\fbox{%
+					\parbox[c][3.5cm][c]{0.9\linewidth}{%
+						\centering
+						\textbf{Acoustic Design}
+						
+						\vspace{2mm}
+						
+						\small
+						Designing room geometry and
+						acoustic treatments
+						
+						\vspace{7mm}
+						
+						\textcolor{red}{\textit{\footnotesize Optimization problem}}
+					}%
+				}
+			\end{column}
+			
+			\begin{column}{0.30\textwidth}
+				\centering
+				\fbox{%
+					\parbox[c][3.5cm][c]{0.9\linewidth}{%
+						\centering
+						\textbf{Acoustic Virtual Reality}
+						
+						\vspace{2mm}
+						
+						\small
+						Experiencing dynamic
+						virtual environments
+						
+						\vspace{6mm}
+						
+						\textcolor{blue}{\textit{\footnotesize Direct problem}}
+					}%
+				}
+			\end{column}
+			
+			\begin{column}{0.30\textwidth}
+				\centering
+				\fbox{%
+					\parbox[c][3.5cm][c]{0.9\linewidth}{%
+						\centering
+						\textbf{Sound Field Reconstruction}
+						
+						\vspace{2mm}
+						
+						\small
+						Reconstructing the acoustic field
+						from measurements
+						
+						\vspace{2mm}
+						
+						\textcolor{orange}{\textit{\footnotesize Inverse problem}}
+					}%
+				}
+			\end{column}
+			
+		\end{columns}
+		
+		\vspace{2mm}
+		
+		\begin{center}
+			\begin{tikzpicture}[>=Stealth]
+				
+				\node (accurate) at (0.8,0) [font=\large\bfseries]
+				{Accurate wave simulation};
+				
+				\node (plus) at (4.15,0) [font=\Huge\bfseries]
+				{$+$};
+				
+				\node (repeated) at (7.3,0) [font=\large\bfseries]
+				{Repeated simulations};
+				
+				\draw[->, line width=2.5pt]
+				(4.15,-0.5) -- (4.15,-1.15);
+				
+				\node at (4.15,-1.45) [font=\large\bfseries]
+				{Need for efficient simulation methods};
+				
+			\end{tikzpicture}
+		\end{center}
+		
+	\end{frame}
+	
+	%------------------------------------------------------------------------------
+	% Acoustic Design
+	%------------------------------------------------------------------------------
+	\begin{frame}{Acoustic Design}
+		\vspace{-3mm}
+		
+		\begin{center}
+			\textbf{Examples of goals:}
+		\end{center}
+		\begin{columns}[c]
+			
+			\begin{column}{0.31\textwidth}
+				\centering
+				\fbox{%
+					\parbox[c][1.8cm][c]{0.9\linewidth}{%
+						\centering
+						\textbf{Speech intelligibility}
+						
+						\vspace{2mm}
+						
+						\small
+						Reduce \textbf{reverberation}
+					}%
+				}
+			\end{column}
+			
+			\begin{column}{0.31\textwidth}
+				\centering
+				\fbox{%
+					\parbox[c][1.8cm][c]{0.9\linewidth}{%
+						\centering
+						\textbf{Concert hall quality}
+						
+						\vspace{2mm}
+						
+						\small
+						Improve the \textbf{acoustic quality}
+					}%
+				}
+			\end{column}
+			
+			\begin{column}{0.31\textwidth}
+				\centering
+				\fbox{%
+					\parbox[c][1.8cm][c]{0.9\linewidth}{%
+						\centering
+						\textbf{Multipurpose halls}
+						
+						\vspace{2mm}
+						
+						\small
+						Adaptable acoustic properties
+					}%
+				}
+			\end{column}
+			
+		\end{columns}
+		
+		\vspace{2mm}
+		
+		\begin{center}
+			\textbf{Possible interventions:}
+		\end{center}
+		
+		\vspace{0cm}
+		
+		\begin{columns}[c]
+			
+			\begin{column}{0.31\textwidth}
+				\centering
+				\fbox{%
+					\parbox[c][3cm][c]{0.9\linewidth}{%
+						\centering
+						\textbf{Panel absorbers}
+						
+						\vspace{3mm}
+						
+						\includegraphics[height=22mm]{images/panel_absorber.png}
+					}%
+				}
+			\end{column}
+			
+			\begin{column}{0.31\textwidth}
+				\centering
+				\fbox{%
+					\parbox[c][3cm][c]{0.9\linewidth}{%
+						\centering
+						\textbf{Diffusers}
+						
+						\vspace{3mm}
+						
+						\includegraphics[height=22mm]{images/diffusers.png}
+					}%
+				}
+			\end{column}
+			
+			\begin{column}{0.31\textwidth}
+				\centering
+				\fbox{%
+					\parbox[c][3cm][c]{0.9\linewidth}{%
+						\centering
+						\textbf{Bass traps}
+						
+						\vspace{3mm}
+						
+						\rotatebox{-90}{%
+							\includegraphics[height=22mm]{images/bass_traps.png}%
+						}
+					}%
+				}
+			\end{column}
+			
+		\end{columns}
+	\end{frame}
+	
+	%------------------------------------------------------------------------------
+	% Acoustic Virtual Reality
+	%------------------------------------------------------------------------------
+	\begin{frame}{Acoustic Virtual Reality}
+		
+		\begin{columns}[c]
+			
+			\begin{column}{0.48\textwidth}
+				
+				\includegraphics[height=25mm]{images/avr.png}
+				
+				\includegraphics[height=35mm]{images/avr_classroom.jpg}
+				
+			\end{column}
+			
+			\begin{column}{0.48\textwidth}
+				
+				\textbf{Idea:} the user experiences the acoustics of a virtual environment
+				
+				\vspace{4mm}
+				
+				\begin{itemize}
+					\item The user can \textbf{move through the environment}
+					
+					\item The room or its acoustic properties can \textbf{change}, the sound sources can \textbf{move}
+					
+					\item The acoustic response must be \textbf{updated continuously}
+				\end{itemize}
+				
+			\end{column}
+			
+		\end{columns}
+		
+	\end{frame}
+	
+	
+	%------------------------------------------------------------------------------
+	% Sound Field Reconstruction
+	%------------------------------------------------------------------------------
+	\begin{frame}{Sound Field Reconstruction}
+		
+		\begin{columns}[c]
+			
+			\begin{column}{0.52\textwidth}
+				\centering
+				
+				\begin{tikzpicture}[scale=1.2]
+					% Room
+					\draw[thick] (0,0) rectangle (5,3);
+					
+					% Source
+					\fill[blue] (0.7,1.5) circle (0.05);
+					
+					% Sensors
+					\foreach \x/\y in {
+						2.0/0.5,
+						3.0/1.0,
+						2.4/2.2,
+						4.2/2.4,
+						4.3/0.7}
+					{
+						\fill (\x,\y) circle (0.07);
+					}
+					
+					% Wavefronts -- clipped to the room
+					\begin{scope}
+						\clip (0,0) rectangle (5,3);
+						
+						\foreach \r in {0.45,0.85,1.25,1.65,2.05,2.45,2.85,3.25}
+						{
+							\draw[dashed] (0.7,1.5) circle (\r);
+						}
+					\end{scope}
+				\end{tikzpicture}
+				
+			\end{column}
+			
+			\begin{column}{0.43\textwidth}
+				
+				\textbf{Goal:} reconstruct the acoustic field from measurements
+				
+				\vspace{4mm}
+				
+				\begin{itemize}
+					\item Measure the sound at a \textbf{limited number of locations}
+					
+					\item Use these measurements to estimate the \textbf{complete sound field}
+					
+					\item The measurements are \textbf{noisy}
+				\end{itemize}
+				
+			\end{column}
+			
+		\end{columns}
+		
+	\end{frame}
+	
+	% Overview
+	\renewcommand{\currentnavsection}{2}
+	\begin{frame}[plain,noframenumbering,label=nav-simulation]
+		
+		%\vspace{-1cm}
+		\begin{center}
+			\sffamily\huge\bfseries\color{black} 2 - Acoustic Simulation Methods
+		\end{center}
+		
+		%\vspace{1cm}
+		\begin{center}
+			\includegraphics[width=0.8\textwidth]{images/full-acoustic-ray-tracing-simulation.png}
+		\end{center}
+		
+	\end{frame}
+	
+	%------------------------------------------------------------------------------
+	% Two approaches
+	%------------------------------------------------------------------------------
+	\begin{frame}{Two Approaches to Acoustic Simulation}
+		
+		\note{The acoustic response of an environment can be studied either physically or computationally.}
+		
+		\vspace{0mm}
+		
+		\begin{columns}[t]
+			
+			\begin{column}{0.45\textwidth}
+				\centering
+				
+				\textbf{\Large Scale Models}
+				
+				\vspace{3mm}
+				
+				\includegraphics[height=28mm]{images/scale_model.png}
+				
+				\vspace{3mm}
+				
+				\small
+				\begin{itemize}
+					\item Build a physical model of the environment and measure its acoustic response
+					\item The physics is naturally enforced
+				\end{itemize}
+				
+			\end{column}
+			
+			\begin{column}{0.45\textwidth}
+				\centering
+				
+				\textbf{\Large Computational Acoustics}
+				
+				\vspace{1mm}
+				
+				\includegraphics[height=28mm]{images/cad-2.png}
+				
+				\vspace{1mm}
+				
+				\small
+				\begin{itemize}
+					\item Represent the environment in a computer and calculate its acoustic response
+					\item The physics is reproduced numerically
+				\end{itemize}
+				
+			\end{column}
+			
+		\end{columns}
+		
+	\end{frame}
+	
+	%------------------------------------------------------------------------------
+	% Scale models
+	%------------------------------------------------------------------------------
+	\begin{frame}{Scale Models}
+		
+		\vspace{2mm}
+		% First row: image + main characteristics
+		\begin{columns}[c]
+			
+			\begin{column}{0.48\textwidth}
+				\centering
+				\includegraphics[width=0.8\linewidth]
+				{images/scale_model_2.jpg}
+			\end{column}
+			
+			\begin{column}{0.48\textwidth}
+				
+				\textbf{How do they work?}
+				
+				\vspace{2mm}
+				
+				\begin{itemize}
+					\item Room geometry and acoustic properties are \textbf{scaled consistently}
+					
+					\item Measurements are performed on the \textbf{physical model}
+				\end{itemize}
+				
+			\end{column}
+			
+		\end{columns}
+		
+		\vspace{8mm}
+		
+		% Second row: pros + cons
+		\begin{columns}[t]
+			
+			\begin{column}{0.48\textwidth}
+				
+				\fbox{%
+					\parbox[c][2.5cm][c]{0.9\linewidth}{%
+						\centering
+						
+						\textcolor{green}{\textbf{Pros}}
+						
+						\vspace{2mm}
+						
+						\small
+						Can reproduce \\ \textbf{complex acoustic phenomena}
+					}%
+				}
+				
+			\end{column}
+			
+			\begin{column}{0.48\textwidth}
+				
+				\fbox{%
+					\parbox[c][2.5cm][c]{0.9\linewidth}{%
+						\centering
+						
+						\textcolor{red}{\textbf{Cons}}
+						
+						\vspace{2mm}
+						
+						\small
+						Building a new physical model is
+						\textbf{expensive and inflexible}\\
+						when geometry or materials change
+					}%
+				}
+				
+			\end{column}
+			
+		\end{columns}
+		
+	\end{frame}
+	
+	%------------------------------------------------------------------------------
+	% Ray-based vs Wave-based
+	%------------------------------------------------------------------------------
+	\begin{frame}{Computational Acoustics: Wave-based vs Ray-based Simulation}
+		
+		\vspace{-2mm}
+		
+		\begin{columns}[t]
+			
+			% -------------------------------------------------
+			% Wave-based
+			% -------------------------------------------------
+			\begin{column}{0.46\textwidth}
+				\centering
+				
+				\textbf{\Large Wave-based}
+				
+				\vspace{3mm}
+				
+				\centering
+				\includegraphics[height=2.5cm]{images/wave_based.png}
+				
+				\vspace{-1mm}
+				
+				\begin{itemize}
+					\item We discretize the \textbf{wave equation}, the mathematical model describing wave propagation
+					
+					\item This allows us to capture phenomena such as \textbf{diffraction and interference}
+				\end{itemize}
+				
+			\end{column}
+			
+			% -------------------------------------------------
+			% Ray-based
+			% -------------------------------------------------
+			\begin{column}{0.46\textwidth}
+				\centering
+				
+				\textbf{\Large Ray-based}
+				
+				\vspace{3mm}
+				
+				\centering
+				\includegraphics[height=2.5cm]{images/ray_based.png}
+				
+				\vspace{-1mm}
+				
+				\begin{itemize}
+					\item The \textbf{eikonal equation} describes wavefront travel times in the high-frequency limit
+					
+					\item We trace \textbf{rays} normal to the wavefronts
+				\end{itemize}
+				
+			\end{column}
+			
+		\end{columns}
+		
+	\end{frame}
+	
+	%------------------------------------------------------------------------------
+	% Thesis focus
+	%------------------------------------------------------------------------------
+	\begin{frame}{The Challenge: Accurate and Efficient Simulation}
+		
+		\begin{center}
+			\textbf{Different applications require different compromises between accuracy and computational cost}
+		\end{center}
+		
+		\vspace{7mm}
+		
+		\begin{columns}[c]
+			
+			\begin{column}{0.38\textwidth}
+				\centering
+				
+				\textbf{\Large Wave-based}
+				
+				\vspace{3mm}
+				
+				\fbox{%
+					\parbox[c][1.5cm][c]{0.9\linewidth}{%
+						\centering
+						\textcolor{green!60!black}{\textbf{Accurate wave physics}}
+						
+						\vspace{2mm}
+						
+						\textcolor{red!70!black}{\textbf{Higher computational cost}}
+					}%
+				}
+				
+			\end{column}
+			
+			\begin{column}{0.20\textwidth}
+				\centering
+				{\Huge $\longleftrightarrow$}
+			\end{column}
+			
+			\begin{column}{0.38\textwidth}
+				\centering
+				
+				\textbf{\Large Ray-based}
+				
+				\vspace{3mm}
+				
+				\fbox{%
+					\parbox[c][1.5cm][c]{0.9\linewidth}{%
+						\textcolor{red!70!black}{\textbf{Simplified wave behaviour}}
+						
+						\vspace{2mm}
+						
+						\centering
+						\textcolor{green!60!black}{\textbf{Efficient}}
+					}%
+				}
+				
+			\end{column}
+			
+		\end{columns}
+		
+		\vspace{9mm}
+		
+		\begin{center}
+			\Large
+			\textbf{This work focuses on making wave-based simulation \\ more efficient}
+		\end{center}
+		
+	\end{frame}
+	
+	
+	% Topics index
+	\renewcommand{\currentnavsection}{3}
+	\begin{frame}[plain,noframenumbering,label=nav-model]
+		
+		%\vspace{-1cm}
+		\begin{center}
+			\sffamily\huge\bfseries\color{black} 3 - Choice of the Mathematical Model
+		\end{center}
+		
+		%\vspace{1cm}
+		\begin{center}
+			%\includegraphics[width=0.8\textwidth]{example-image-duck}
+		\end{center}
+		
+	\end{frame}
+	
+	\begin{frame}{Physical Behaviour and Desiderata}
+		
+		\note{
+			The first step is to choose a mathematical model that describes
+			the physical attenuation we want to study, while remaining simple
+			enough to allow an efficient numerical analysis.
+		}
+		
+		\begin{center}
+			\textbf{Atmospheric absorption attenuates sound as it propagates}
+		\end{center}
+		
+		\vspace{6mm}
+		
+		\begin{columns}[c]
+			
+			\begin{column}{0.48\textwidth}
+				\centering
+				
+				\textbf{\Large Physical behaviour}
+				
+				\vspace{3mm}
+				
+				\fbox{%
+					\parbox[c][4cm][c]{0.9\linewidth}{%
+						\small
+						\vspace{3mm}
+						The attenuation $\alpha$ depends on frequency
+						
+						\begin{itemize}
+							\item At low frequencies:
+							\[
+							\alpha(\omega)\sim \omega^2
+							\]
+							\item At high frequencies:
+							\textbf{the attenuation approaches a plateau}
+						\end{itemize}
+					}%
+				}
+				
+			\end{column}
+			
+			\begin{column}{0.48\textwidth}
+				\centering
+				
+				\textbf{\Large Modelling goal}
+				
+				\vspace{3mm}
+				
+				\fbox{%
+					\parbox[c][4cm][c]{0.9\linewidth}{%
+						\small
+						We want a model that
+						
+						\vspace{2mm}
+						
+						\begin{itemize}
+							\item captures the relevant
+							\textbf{attenuation behaviour}
+							\item remains simple enough for
+							\textbf{mathematical and numerical analysis}
+						\end{itemize}
+					}%
+				}
+				
+			\end{column}
+			
+		\end{columns}
+		
+	\end{frame}
+	
+	\begin{frame}{Damped Wave Equation}
+		
+		\note{
+			We therefore use a simpler damped wave equation. It does not reproduce
+			the full high-frequency atmospheric absorption law, but it captures
+			the relevant low-frequency behaviour and is much more suitable for
+			developing and analysing efficient numerical methods.
+		}
+		
+		\vspace{-3mm}
+		
+		\begin{center}
+			\textbf{A simpler model with the right balance between physics and tractability:}
+		\end{center}
+		
+		\vspace{-12mm}
+		
+		\centering
+		\Large
+		\begin{equation*}
+			\partial_{tt}u - c^2 \Delta u + \underbrace{\gamma \partial_t u}_{\text{Telegrapher}} - \underbrace{\nu \partial_t \partial_{xx}u}_{\text{Viscoelastic}} = 0
+		\end{equation*}
+		
+		\vspace{-3mm}
+		
+		\begin{columns}[t]
+			
+			\begin{column}{0.36\textwidth}
+				\centering
+				
+				\textbf{\Large Model behaviour}
+				
+				\vspace{3mm}
+				
+				\fbox{%
+					\parbox[c][3.8cm][c]{0.9\linewidth}{%
+						\centering
+						\small
+						$\gamma$ controls the
+						\textbf{baseline absorption}
+						
+						\vspace{3mm}
+						
+						$\nu$ controls the
+						\textbf{quadratic frequency dependence}
+						
+						\vspace{-5mm}
+						
+						\[
+						\alpha(\omega)
+						\sim
+						-\frac{\gamma}{2c}
+						-
+						\frac{\nu}{2c^3}\omega^2
+						\]
+					}%
+				}
+				
+			\end{column}
+			
+			\begin{column}{0.30\textwidth}
+				\centering
+				
+				\textcolor{green!60!black}{\textbf{\Large Pros}}
+				
+				\vspace{3mm}
+				
+				\fbox{%
+					\parbox[c][3.8cm][c]{0.9\linewidth}{%
+						\centering
+						\small
+						\textbf{Simple}
+						
+						\vspace{3mm}
+						
+						Can be tuned to match the physical behavior in a frequency range
+					}%
+				}
+				
+			\end{column}
+			
+			\begin{column}{0.30\textwidth}
+				\centering
+				
+				\textcolor{red!70!black}{\textbf{\Large Cons}}
+				
+				\vspace{3mm}
+				
+				\fbox{%
+					\parbox[c][3.8cm][c]{0.9\linewidth}{%
+						\centering
+						\small
+						Cannot reproduce the
+						\textbf{high-frequency attenuation plateau}
+					}%
+				}
+				
+			\end{column}
+			
+		\end{columns}
+		
+	\end{frame}
+	
+	\begin{frame}{Model Problem}
+		
+		One-dimensional damped wave equation over a finite domain:
+		\begin{equation*}
+			\partial_{tt}u - c^2 \partial_{xx}u + \gamma \partial_t u - \nu \partial_t \partial_{xx}u = 0, \quad x \in \Omega = [0,L_x], \quad t \in \mathbf{R}^{+}
+		\end{equation*}
+		
+		\textbf{Initial Conditions}:
+		\begin{equation*}
+			u(x,0) = u_0(x), \quad \partial_t u(x,0) = v_0(x), \quad x \in \Omega
+		\end{equation*}
+		
+		\textbf{Boundary Conditions} (Homogeneous Neumann):
+		\begin{equation*}
+			u_x(0,t) = u_x(L_x,t) = 0, \quad t \in \mathbf{R}^{+}
+		\end{equation*}
+		
+	\end{frame}
+	
+	% Topics index
+	\renewcommand{\currentnavsection}{4}
+	\begin{frame}[plain,noframenumbering,label=nav-solvers]
+		
+		%\vspace{-1cm}
+		\begin{center}
+			\sffamily\huge\bfseries\color{black} 4 - Numerical Methods
+		\end{center}
+		
+		\vspace{2mm}
+		\begin{center}
+			%\includegraphics[width=0.8\textwidth]{example-image-duck}
+		\end{center}
+		\begin{itemize}
+			\item[1.] \textbf{Finite-Difference Time-Domain} Method
+			\item[2.] \textbf{Pseudo-Spectral Time-Domain} Method
+		\end{itemize}
+		
+	\end{frame}
+	
+	%------------------------------------------------------------------------------
+	% FDTD
+	%------------------------------------------------------------------------------
+	\begin{frame}{1. Finite-Difference Time-Domain Method: Overview}
+		
+		\note{
+			FDTD solves the wave equation directly in space and time.
+			The domain is divided into a grid, and spatial derivatives are
+			approximated locally using neighbouring grid points.
+		}
+		
+		\begin{center}
+			\textbf{Finite-Difference Time-Domain Method (FDTD) solves the wave equation directly on a spatial grid}
+		\end{center}
+		
+		\vspace{5mm}
+		
+		\begin{columns}[c]
+			
+			\begin{column}{0.43\textwidth}
+				\centering
+				
+				\textbf{\Large Spatial grid}
+				
+				\vspace{4mm}
+				
+				\begin{tikzpicture}[scale=0.85]
+					
+					% Grid
+					\draw[step=0.5cm, gray!50] (0,0) grid (5,3);
+					
+					% Grid points
+					\foreach \x in {0,0.5,...,5}
+					\foreach \y in {0,0.5,...,3}
+					\fill (\x,\y) circle (1.2pt);
+					
+					% Highlighted point
+					\fill[blue] (2.5,1.5) circle (2.5pt);
+					
+					% Neighbours
+					\fill[red] (2,1.5) circle (2pt);
+					\fill[red] (3,1.5) circle (2pt);
+					\fill[red] (2.5,1) circle (2pt);
+					\fill[red] (2.5,2) circle (2pt);
+					
+					% Connections used by finite differences
+					\draw[red, thick] (2,1.5) -- (2.5,1.5);
+					\draw[red, thick] (3,1.5) -- (2.5,1.5);
+					\draw[red, thick] (2.5,1) -- (2.5,1.5);
+					\draw[red, thick] (2.5,2) -- (2.5,1.5);
+					
+					\node[above=3mm] at (2.75,1.05)
+					{\small $u_i$};
+					
+				\end{tikzpicture}
+				
+				\vspace{3mm}
+				
+				\small
+				The sound field is represented on a cartesian \textbf{spatial grid}
+				
+			\end{column}
+			
+			\begin{column}{0.43\textwidth}
+				\centering
+				
+				\textbf{\Large Finite differences}
+				
+				\vspace{-2mm}
+				
+				\[
+				u_{xx}(x_i,t)
+				\approx
+				\frac{
+					u_{i+1}-2u_i+u_{i-1}
+				}{\Delta x^2}
+				\]
+				
+				\vspace{3mm}
+				
+				\small
+				Derivatives are approximated using \textbf{local finite-difference stencils}
+				
+			\end{column}
+			
+		\end{columns}
+		
+	\end{frame}
+	
+	%------------------------------------------------------------------------------
+	% FDTD applied to the damped wave equation
+	%------------------------------------------------------------------------------
+	\begin{frame}{1. Finite-Difference Time-Domain Method: Implicit Scheme}
+		
+		\note{
+			We discretize each derivative using centered finite differences.
+			The mixed derivative introduces unknown values at the new time level
+			and therefore leads to an implicit scheme.
+		}
+		
+		\begin{columns}[c]
+			
+			% -------------------------------------------------
+			% Finite differences
+			% -------------------------------------------------
+			\begin{column}{0.58\textwidth}
+				\centering
+				
+				\textbf{Centered finite-difference stencils}
+				
+				\vspace{-6mm}
+				
+				\begin{align*}
+					u_t
+					&\approx
+					\frac{u_i^{n+1}-u_i^{n-1}}
+					{2\Delta t}
+					\\[4mm]
+					u_{tt}
+					&\approx
+					\frac{u_i^{n+1}-2u_i^n+u_i^{n-1}}
+					{\Delta t^2}
+					\\[4mm]
+					u_{xx}
+					&\approx
+					\frac{u_{i+1}^n-2u_i^n+u_{i-1}^n}
+					{\Delta x^2}
+					\\[4mm]
+					u_{txx}
+					&\approx
+					\frac{1}{2\Delta t}
+					\left[
+					\frac{u_{i+1}^{n+1}-2u_i^{n+1}+u_{i-1}^{n+1}}
+					{\Delta x^2}
+					-
+					\frac{u_{i+1}^{n-1}-2u_i^{n-1}+u_{i-1}^{n-1}}
+					{\Delta x^2}
+					\right]
+				\end{align*}
+				
+			\end{column}
+			
+			% -------------------------------------------------
+			% Resulting scheme
+			% -------------------------------------------------
+			\begin{column}{0.38\textwidth}
+				\centering
+				
+				\fbox{%
+					\parbox[c][5.7cm][c]{0.92\linewidth}{%
+						\centering
+						
+						\textbf{\Large Resulting scheme}
+						
+						\vspace{5mm}
+						
+						\small
+						The \(u_{txx}\) term contains
+						\textbf{\(u^{n+1}\)} at neighbouring
+						grid points
+						
+						\vspace{4mm}
+						
+						Therefore, the scheme is
+						\textbf{implicit}:
+						
+						\vspace{-5mm}
+						
+						\[
+						A\,\mathbf u^{n+1}
+						=
+						B\,\mathbf u^n
+						+
+						C\,\mathbf u^{n-1}
+						+
+						\Delta t^2\mathbf f^n
+						\]
+						
+						\vspace{0mm}
+						
+						\small
+						A linear system must be solved
+						at every time step
+					}%
+				}
+				
+			\end{column}
+			
+		\end{columns}
+		
+	\end{frame}
+	
+	%------------------------------------------------------------------------------
+	% PSTD: basic idea
+	%------------------------------------------------------------------------------
+	\begin{frame}{2. Pseudo-Spectral Time-Domain Method: Overview}
+		
+		\note{
+			PSTD keeps the same time-domain formulation, but changes how the
+			spatial derivatives are evaluated. The solution is decomposed into
+			cosine modes using the DCT. Since the Laplacian is diagonal in this
+			basis, each mode can be treated independently.
+		}
+		
+		\textbf{Prerequisites}: \textbf{Rectangle} domain with \textbf{Neumann} boundary conditions
+		
+		\vspace{2mm}
+		
+		\begin{columns}[c]
+			
+			% -------------------------------------------------
+			% DCT decomposition
+			% -------------------------------------------------
+			\begin{column}{0.44\textwidth}
+				\centering
+				
+				\fbox{%
+					\parbox[c][5cm][c]{0.9\linewidth}{%
+						\centering
+						
+						\textbf{\Large Cosine decomposition}
+						
+						\vspace{-6mm}
+						
+						\[
+						u_i(t)
+						=
+						\sum_{m=0}^{N-1}
+						U_m(t)\,\phi_m(i)
+						\]
+						
+						\vspace{0mm}
+						
+						\small
+						The sound field is represented as a \textbf{sum of cosine modes}
+						
+						\vspace{3mm}
+						
+						The modal coefficients \(U_m\) are obtained using the \textbf{DCT}
+					}%
+				}
+				
+			\end{column}
+			
+			% -------------------------------------------------
+			% Spectral Laplacian
+			% -------------------------------------------------
+			\begin{column}{0.44\textwidth}
+				\centering
+				
+				\fbox{%
+					\parbox[c][5cm][c]{0.9\linewidth}{%
+						\centering
+						
+						\textbf{\Large Spectral derivatives}
+						
+						\vspace{-6mm}
+						
+						\[
+						u_{xx}
+						\;\approx\;
+						\mathcal{C}^{-1}
+						\!\left[
+						\lambda_m\,\mathcal{C}[u]
+						\right]
+						\]
+						
+						\vspace{0mm}
+						
+						\small
+						The DCT \textbf{diagonalizes the Laplacian}
+						
+						\vspace{2mm}
+						
+						We only need to perform a \textbf{multiplication in the Fourier domain}
+					}%
+				}
+				
+			\end{column}
+			
+		\end{columns}
+		
+		\vspace{0mm}
+		
+		\begin{center}
+			\[
+			\boxed{
+				\text{PDE}
+				\quad\xrightarrow{\text{DCT}}\quad
+				\text{independent ODEs}
+			}
+			\]
+		\end{center}
+		
+	\end{frame}
+	
+	%------------------------------------------------------------------------------
+	% PSTD: exact time integration
+	%------------------------------------------------------------------------------
+	\begin{frame}{2. Pseudo-Spectral Time-Domain Method: Exact Time Integration}
+		
+		\note{
+			After the spatial decomposition, each cosine mode satisfies an independent
+			ordinary differential equation. Instead of approximating this equation
+			with a finite-difference time integrator, we use the exact evolution formula
+			obtained from Duhamel's formula.
+		}
+		
+		\begin{center}
+			\textbf{Each modal equation can be integrated exactly in time}
+		\end{center}
+		
+		\vspace{-2mm}
+		
+		% Modal equation
+		\begin{center}
+			\fbox{%
+				\parbox[c][2cm][c]{0.75\linewidth}{%
+					\centering
+					
+					\vspace{-2mm}
+					
+					\[
+					U_m''
+					+
+					(\gamma-\nu\lambda_m)U_m'
+					-
+					c^2\lambda_m U_m
+					=
+					F_m(t)
+					\]
+					
+					\small
+					Independent ODE for each cosine mode
+				}%
+			}
+		\end{center}
+		
+		\vspace{0mm}
+		
+		\centering
+		
+		\fbox{%
+			\parbox[c][3.7cm][c]{0.9\linewidth}{%
+				\centering
+				
+				\textbf{\Large Duhamel formula}
+				
+				\vspace{-2mm}
+				
+				\[
+				\mathbf Z_m(t_{n+1})
+				=
+				e^{A_m\Delta t}
+				\mathbf Z_m(t_n)
+				+
+				\int_0^{\Delta t}
+				e^{A_m(\Delta t-\tau)}
+				\mathbf W_m(\tau)\,d\tau
+				\]
+				
+				\vspace{2mm}
+				
+				\small
+				Gives the \textbf{exact}
+				time-stepping scheme
+			}%
+		}
+		
+		\vspace{5mm}
+		
+		\begin{center}
+			\[
+			\boxed{
+				\text{Modal ODE}
+				\quad\xrightarrow{\text{Duhamel}}\quad
+				\text{exact time evolution}
+			}
+			\]
+		\end{center}
+		
+	\end{frame}
+	
+	%------------------------------------------------------------------------------
+	% FDTD vs PSTD
+	%------------------------------------------------------------------------------
+	\begin{frame}{FDTD vs PSTD: Spatial Accuracy}
+		
+		\vspace{3mm}
+		
+		\begin{columns}[c]
+			
+			\begin{column}{0.44\textwidth}
+				\centering
+				
+				\textbf{\Large FDTD}
+				
+				\vspace{4mm}
+				
+				\fbox{%
+					\parbox[c][4.5cm][c]{0.9\linewidth}{%
+						\centering
+						
+						\textbf{Second-order spatial accuracy}
+						
+						\vspace{-6mm}
+						
+						\[
+						O(\Delta x^2)
+						\]
+						
+						\vspace{-1mm}
+						
+						\small
+						The approximation error decreases \textbf{algebraically} as the grid is refined
+						
+						\vspace{3mm}
+						
+						Local finite-difference stencil
+					}%
+				}
+				
+			\end{column}
+			
+			\begin{column}{0.12\textwidth}
+				\centering
+				{\Huge $\longleftrightarrow$}
+			\end{column}
+			
+			\begin{column}{0.44\textwidth}
+				\centering
+				
+				\textbf{\Large PSTD}
+				
+				\vspace{4mm}
+				
+				\fbox{%
+					\parbox[c][4.5cm][c]{0.9\linewidth}{%
+						\centering
+						
+						\textbf{Spectral spatial accuracy} for \textbf{sufficiently smooth solutions}
+						
+						\vspace{-6mm}
+						
+						\[
+						O(e^{-1/\Delta x})
+						\]
+						
+						\vspace{-1mm}
+						
+						\small
+						The approximation error decreases \textbf{exponentially} as the grid is refined
+						
+						\vspace{3mm}
+						
+						Global spectral representation
+					}%
+				}
+				
+			\end{column}
+			
+		\end{columns}
+		
+		\vspace{2mm}
+		
+		\begin{center}
+			\textit{PSTD can achieve high spatial accuracy with few grid points for sufficiently smooth solutions}
+		\end{center}
+		
+	\end{frame}
+	
+	%------------------------------------------------------------------------------
+	% FDTD vs PSTD: Temporal Accuracy
+	%------------------------------------------------------------------------------
+	\begin{frame}{FDTD vs PSTD: Temporal Accuracy}
+		
+		\vspace{3mm}
+		
+		\begin{columns}[c]
+			
+			% -------------------------------------------------
+			% FDTD
+			% -------------------------------------------------
+			\begin{column}{0.44\textwidth}
+				\centering
+				
+				\textbf{\Large FDTD}
+				
+				\vspace{4mm}
+				
+				\fbox{%
+					\parbox[c][4.5cm][c]{0.9\linewidth}{%
+						\centering
+						
+						\textbf{Second-order temporal accuracy}
+						
+						\vspace{-6mm}
+						
+						\[
+						O(\Delta t^2)
+						\]
+						
+						\vspace{-1mm}
+						
+						\small
+						Time derivatives are approximated using
+						\textbf{finite differences}
+						
+						\vspace{3mm}
+						
+						The temporal discretization introduces
+						\textbf{approximation error}
+					}%
+				}
+				
+			\end{column}
+			
+			\begin{column}{0.12\textwidth}
+				\centering
+				{\Huge $\longleftrightarrow$}
+			\end{column}
+			
+			% -------------------------------------------------
+			% PSTD
+			% -------------------------------------------------
+			\begin{column}{0.44\textwidth}
+				\centering
+				
+				\textbf{\Large PSTD}
+				
+				\vspace{4mm}
+				
+				\fbox{%
+					\parbox[c][4.5cm][c]{0.9\linewidth}{%
+						\centering
+						
+						\textbf{Exact modal evolution}
+						
+						\vspace{-6mm}
+						
+						\[
+						\mathbf Z_m^{n+1}
+						=
+						e^{A_m\Delta t}\mathbf Z_m^n
+						+
+						\text{forcing term}
+						\]
+						
+						\vspace{-1mm}
+						
+						\small
+						The homogeneous modal dynamics are
+						\textbf{integrated exactly in time}
+						
+						\vspace{3mm}
+						
+						For a non-constant force, the forcing is
+						\textbf{approximated over each time step}
+					}%
+				}
+				
+			\end{column}
+			
+		\end{columns}
+		
+		\vspace{5mm}
+		
+		\begin{center}
+			\textit{PSTD introduces no temporal discretization error in the
+				homogeneous modal evolution}
+		\end{center}
+		
+	\end{frame}
+	
+	%------------------------------------------------------------------------------
+	% Numerical comparison
+	%------------------------------------------------------------------------------
+	\begin{frame}{FDTD vs PSTD: Numerical Results}
+		
+		\note{
+			Errors are absolute discrete L2 errors at T=2 s.
+			The observed rate is computed from N=400 and N=800.
+			For smooth benchmarks, PSTD reaches nearly machine precision;
+			for non-smooth solutions, the spectral advantage is reduced.
+		}
+		
+		\small
+		\setlength{\parskip}{0pt}
+		
+		\textbf{Setup:} 
+		$N$ spatial grid points ($\Delta x=L/N$),
+		$T=2$ s, $\mathrm{CFL}=0.9$.\par
+		
+		\vspace{1.5mm}
+		
+		\textbf{Discrete $L^2$ error:}
+		$\displaystyle E_N=\sqrt{\Delta x\sum_{i=1}^{N}
+			|u_h(x_i,T)-u(x_i,T)|^2}$
+		\hfill
+		\textbf{Observed rate:}
+		$p=\log_2(E_{400}/E_{800})$.\par
+		
+		\vspace{1mm}
+		
+		{\footnotesize
+			$u_h$: numerical solution; 
+			$u$: analytical reference solution.\par}
+		
+		\vspace{2mm}
+		
+		{\centering
+			\footnotesize
+			\setlength{\tabcolsep}{4pt}
+			\renewcommand{\arraystretch}{1.0}
+			
+			\begin{tabular}{@{}l r@{}l r|r@{}l r@{}}
+				\toprule
+				& \multicolumn{3}{c|}{\textbf{FDTD}}
+				& \multicolumn{3}{c}{\textbf{PSTD}} \\
+				
+				\textbf{Test case}
+				& \multicolumn{2}{c}{\textbf{Error $E_{800}$}}
+				& \textbf{$p$}
+				& \multicolumn{2}{c}{\textbf{Error $E_{800}$}}
+				& \textbf{$p$} \\
+				\midrule
+				
+				Smooth standing wave, undamped
+				& $3.63$ & ${}\times10^{-8}$ & $3.20$
+				& $2.86$ & ${}\times10^{-14}$ & -- \\
+				
+				Non-smooth standing wave, undamped
+				& $3.93$ & ${}\times10^{-4}$ & $1.03$
+				& $1.46$ & ${}\times10^{-5}$ & $0.31$ \\
+				
+				Smooth standing wave, damped
+				& $2.89$ & ${}\times10^{-7}$ & $1.92$
+				& $4.78$ & ${}\times10^{-14}$ & -- \\
+				
+				Non-smooth standing wave, damped
+				& $5.97$ & ${}\times10^{-7}$ & $2.22$
+				& $4.55$ & ${}\times10^{-7}$ & $1.58$ \\
+				
+				Smooth propagating wave, undamped
+				& $2.16$ & ${}\times10^{-6}$ & $2.05$
+				& $1.01$ & ${}\times10^{-14}$ & -- \\
+				
+				Non-smooth propagating wave, undamped
+				& $3.46$ & ${}\times10^{-3}$ & $0.92$
+				& $8.19$ & ${}\times10^{-5}$ & $2.74$ \\
+				
+				\bottomrule
+			\end{tabular}\par}
+		
+		\vspace{1mm}
+		
+		{\scriptsize
+			--: rate not reported for near-machine-precision errors.\par}
+		
+	\end{frame}
+	
+	% Topics index
+	\renewcommand{\currentnavsection}{5}
+	\begin{frame}[plain,noframenumbering,label=nav-decomposition]
+		
+		%\vspace{-1cm}
+		\begin{center}
+			\sffamily\huge\bfseries\color{black} 5 - Domain Decomposition
+		\end{center}
+		
+		\vspace{2mm}
+		\begin{center}
+			%\includegraphics[width=0.8\textwidth]{example-image-duck}
+		\end{center}
+		\begin{itemize}
+			\item[1.] Optimized \textbf{Schwarz Waveform Relaxation} Method
+			\item[2.] \textbf{Adaptive Rectangular Decomposition}
+		\end{itemize}
+		
+	\end{frame}
+	
+	%------------------------------------------------------------------------------
+	% Domain decomposition
+	%------------------------------------------------------------------------------
+	\begin{frame}{Domain Decomposition: Overview}
+		
+		\note{
+			Large-scale simulations can become expensive because the computational
+			domain contains many degrees of freedom. Domain decomposition splits
+			the domain into smaller subdomains, which can then be treated separately.
+			Information is exchanged only through the interfaces between subdomains.
+			This can reduce the computational cost and also allows parallel computation.
+		}
+		
+		\begin{center}
+			\textbf{Divide et impera approach}
+		\end{center}
+		
+		\vspace{-2mm}
+		
+		\centering
+		
+		\begin{tikzpicture}[
+			>=Stealth,
+			thick,
+			scale=0.8,
+			transform shape
+			]
+			
+			% Large domain: same overall size as the two subdomains
+			\node[
+			draw,
+			minimum width=4.4cm,
+			minimum height=2.4cm,
+			align=center
+			] (global) at (0,0) {
+				\textbf{Large domain}
+			};
+			
+			% Arrow
+			\draw[->, line width=1.2pt]
+			(2.5,0) -- (3.7,0);
+			
+			% Two subdomains: same total dimensions as large domain
+			\draw[thick] (4.0,-1.2) rectangle (6.2,1.2);
+			\draw[thick] (6.2,-1.2) rectangle (8.4,1.2);
+			
+			\node[font=\small] at (5.1,0)
+			{\textbf{Subdomain 1}};
+			
+			\node[font=\small] at (7.3,0)
+			{\textbf{Subdomain 2}};
+			
+			% Interface
+			\draw[dashed] (6.2,-1.2) -- (6.2,1.2);
+			
+			\draw[<->]
+			(5.9,1.5) -- node[above,font=\scriptsize]
+			{exchange information} (6.5,1.5);
+			
+		\end{tikzpicture}
+		
+		\vspace{6mm}
+		
+		\begin{columns}[c]
+			
+			\begin{column}{0.30\textwidth}
+				\centering
+				\fbox{%
+					\parbox[c][2.5cm][c]{0.9\linewidth}{%
+						\centering
+						\textcolor{green!40!black}{\textbf{Smaller problems}}
+						
+						\vspace{2mm}
+						
+						\small
+						Each subdomain contains
+						\textbf{fewer unknowns}
+					}%
+				}
+			\end{column}
+			
+			\begin{column}{0.30\textwidth}
+				\centering
+				\fbox{%
+					\parbox[c][2.5cm][c]{0.9\linewidth}{%
+						\centering
+						\textcolor{green!40!black}{\textbf{Parallelism}}
+						
+						\vspace{2mm}
+						
+						\small
+						Subdomains can often be
+						\textbf{solved simultaneously}
+					}%
+				}
+			\end{column}
+			
+			\begin{column}{0.30\textwidth}
+				\centering
+				\fbox{%
+					\parbox[c][2.5cm][c]{0.9\linewidth}{%
+						\centering
+						\textcolor{red!75!black}{\textbf{Interface coupling}}
+						
+						\vspace{2mm}
+						
+						\small
+						Subdomains must exchange
+						information across interfaces
+					}%
+				}
+			\end{column}
+			
+		\end{columns}
+		
+	\end{frame}
+	
+	\begin{comment}
+		% Speed-up strategies
+		\begin{frame}{Strategies to Speed Up Wave-based Simulation}
+			\begin{itemize}
+				\item \textbf{Domain decomposition + parallel computing}
+				\begin{itemize}
+					\item Rigorous mathematical framework, but still \textbf{resource-intensive}.
+				\end{itemize}
+				\item \textbf{RIR precomputation}
+				\begin{itemize}
+					\item Store RIR on a grid \parencite{llopis_development_2020, raghuvanshi_precomputed_2010}.
+					\item Train a \textbf{neural network} \parencite{xie_real-time_2024, chandak_efficient_2011, geronazzo_sonic_2023}.
+				\end{itemize}
+				\item \textbf{Hybrid simulation approaches}
+				\begin{itemize}
+					\item Frequency-based: low-frequency \textbf{FEM} + high-frequency \textbf{RT}.
+					\item Distance-based: near-field \textbf{BEM} + far-field \textbf{RT}.
+				\end{itemize}
+			\end{itemize}
+		\end{frame}
+	\end{comment}
+	
+	% 3. Schwarz WR Method (Expanded)
+	\begin{frame}{1. Optimized Schwarz Waveform Relaxation Method: Overview}
+		
+		Consider a domain $\Omega$ decomposed into $2$ subdomains $\Omega_1,\Omega_2$ overlapping by $L=b-a$:
+		\vspace{-7mm}
+		\begin{center}
+			\begin{tikzpicture}[scale=0.4, every node/.style={transform shape}]
+				% 1. Subdomains (width = 6, height = 0.6)
+				% Centered mathematically around x=0
+				\draw[subdom=red!80]   (-5,-1.5) rectangle (1,-0.9);
+				\draw[subdom=black!80] (-1,-1.5) rectangle (5,-0.9);
+				
+				% 2. Overlap region (width = 2, exactly centered from -1 to 1)
+				\fill[overlap] (-1,-1.5) rectangle (1,-0.9);
+				
+				% 3. Bottom brace for \Omega_1
+				% Drawn left-to-right, points DOWN
+				\draw[mybrace] (-5,-1.6) -- (1,-1.6) 
+				node[midway, yshift=-30pt] {\Huge $\Omega_1 = [0, b]$};
+				
+				% 4. Top brace for \Omega_2
+				% Drawn right-to-left, reverses the mirror effect to point UP
+				\draw[mybrace] (5,-0.8) -- (-1,-0.8) 
+				node[midway, yshift=30pt] {\Huge $\Omega_2 = [a, L_x]$};
+			\end{tikzpicture}
+		\end{center}
+		
+		\vspace{-3mm}
+		
+		\textbf{Idea}: Update the \textbf{space-time} solution iteratively in each subdomain, using data from the previous iteration as transmission conditions
+		
+		\vspace{2mm}
+		
+		\textbf{Algorithm}:
+		\vspace{-3mm}
+		\begin{enumerate}
+			\item Compute the solution in $\Omega_1$ using random data at $x=b$
+			\vspace{-2mm}
+			\item Compute the solution in $\Omega_2$ using data at $x=a$ from iteration $1$
+			\vspace{-2mm}
+			\item Compute again the solution in $\Omega_1$ using data at $x=b$ from iteration $2$
+			\vspace{-2mm}
+			\item And so on\ldots
+		\end{enumerate}
+		
+	\end{frame}
+	
+	\begin{frame}{1. Optimized Schwarz Waveform Relaxation Method: Transmission Conditions}
+		
+		How to transfer data across subdomains? $\rightarrow$ \textbf{Transmission Conditions}
+		
+		\begin{center}
+			\begin{tikzpicture}[scale=0.7, every node/.style={transform shape}]
+				% Left subdomain (Omega_1) - Drawn as a U-shape open on the right
+				\draw[red!80, very thick] (0,1.6) -- (-5,1.6) -- (-5,-1.6) -- (0,-1.6);
+				
+				% Right subdomain (Omega_2) - Drawn as a U-shape open on the left
+				\draw[black!80, very thick] (0,1.6) -- (5,1.6) -- (5,-1.6) -- (0,-1.6);
+				
+				% Interface - Now fully visible as the subdomains don't have vertical lines at x=0
+				\draw[dashed, thick] (0,-1.8) -- (0,2.0);
+				
+				% Orange arrows: same line, positive slope
+				\draw[->, very thick, orange]
+				(-4.8,-1.3) -- (0,-0.65);
+				
+				% Blue arrows: same line, opposite slope
+				% Virtual arrow in Omega_1: dashed because it is not present
+				\draw[->, very thick, orange, dashed]
+				(0,-0.65) -- (-4.8,0);
+				
+				% Blue arrow in Omega_1: dashed because it is not present
+				\draw[->, very thick, blue]
+				(0,0.65) -- (-4.8,1.3);
+				
+				% Actual incoming arrow in Omega_2
+				\draw[->, very thick, blue]
+				(4.8,0) -- (0,0.65);
+				
+				% Transparent condition: only outgoing right-going wave transmitted
+				\node at (0,0) {\Large $\leftarrow$};
+				
+				% Labels
+				\node at (-2.5,2.25) {\Large $\Omega_1$};
+				\node at ( 2.5,2.25) {\Large $\Omega_2$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Transmission Conditions desiderata:
+		\begin{itemize}
+			\item Transmit the incoming waves from the neighboring subdomain without modifying them
+			\item Do not generate reflections
+		\end{itemize}
+		
+	\end{frame}
+	
+	\begin{frame}{1. Optimized Schwarz Waveform Relaxation Method: \\Robin-Like Transmission Conditions}
+		
+		\begin{itemize}
+			\item We enforce parametrized Robin-like transmission conditions:
+			\begin{align*}
+				\big(\partial_x + \lambda(q,r)\big) v^{(k+1)}(b,t) &= \big(\partial_x + \lambda(q,r)\big) w^{(k)}(b,t), \\
+				\big(\partial_x - \lambda(q,r)\big) w^{(k+1)}(a,t) &= \big(\partial_x - \lambda(q,r)\big) v^{(k)}(a,t)
+			\end{align*}
+			where $\lambda(q,r) = q \partial_t + r$
+			%
+			\item How to choose $q,r$?
+			%
+			\item We compute the convergence factor of the algorithm and find the parameters $q,r$ minimizing it
+		\end{itemize}
+		
+	\end{frame}
+	
+	\begin{frame}{1. Optimized Schwarz Waveform Relaxation Method: Convergence Factor}
+		Transforming to the \textbf{Laplace domain} ($t \rightleftharpoons s$) yields
+		\begin{equation*}
+			\partial_{xx} \widehat{u} = - \kappa^2(s) \widehat{u}
+		\end{equation*}
+		where the wavenumber $\kappa(s)$ is defined as
+		\begin{equation*}
+			\kappa(s) = -i \, \frac{s}{c} \sqrt{ \frac{1 + \gamma s^{-1}}{1 + \nu c^{-2} s} }
+		\end{equation*}
+		
+		Imposing the boundary conditions and the transmission conditions $\partial_x \pm \Lambda$, with $\Lambda = qs + r$, yields a \textbf{relation between the error across two iterations}:
+		\begin{equation*}
+			A_v^{(k+1)}(s) = \rho^2(s,L;q,r) A_v^{(k-1)}(s)
+		\end{equation*}
+		Evaluating $|\rho(s,L;q,r)|^2$ gives the \textbf{convergence factor} $R$:
+		\begin{equation*}
+			R(s, L; q, r) = \left| \frac{i \kappa(s) \, \sinh(i \kappa(s) \, a) - \Lambda(s;q,r) \, \cosh(i \kappa(s) \, a)}{i \kappa(s) \, \sinh(i \kappa(s) \, b) + \Lambda(s;q,r) \, \cosh(i \kappa(s) \, b)} \right|^2
+		\end{equation*}
+	\end{frame}
+	
+	\begin{frame}{1. Optimized Schwarz Waveform Relaxation Method: Parameter Optimization Strategies}
+		\textbf{Frequency Band}:
+		Optimization is performed on the imaginary axis ($s = \mathrm{i}\omega$) over the resolvable frequencies $\omega \in [\omega_{\min}, \omega_{\max}]$:
+		\vspace{-2mm}
+		\begin{itemize}
+			\item $\omega_{\min} = \pi/T$ (limited by total simulation time $T$)
+			\vspace{-2mm}
+			\item $\omega_{\max} = \pi/\Delta t$ (Nyquist frequency due to time step $\Delta t$)
+		\end{itemize}
+		
+		\textbf{$L_\infty$ (Minimax) Optimization}:
+		\begin{equation*}
+			\min_{(q, r) \in \mathbb{R}^2} \max_{\omega \in [\omega_{\min}, \omega_{\max}]} R(\omega; q, r)
+		\end{equation*}
+	\end{frame}
+	
+	\begin{frame}{1. Optimized Schwarz Waveform Relaxation Method: Numerical Results}
+		\centering
+		\includegraphics[width=0.8\textwidth]{images/swr_nu_sweep.png}
+	\end{frame}
+	
+	%------------------------------------------------------------------------------
+	% ARD: overview
+	%------------------------------------------------------------------------------
+	\begin{frame}{2. Adaptive Rectangular Decomposition: Overview}
+		
+		\note{
+			The PSTD formulation naturally works on rectangular computational domains
+			with homogeneous Neumann boundary conditions. This is restrictive when we
+			want to model realistic acoustic environments or absorbing boundaries.
+			ARD addresses this limitation by decomposing the domain into rectangular
+			subdomains. Different subdomains can use different boundary treatments,
+			allowing us to connect the PSTD region to PML regions and implement partial
+			or total absorption.
+		}
+		
+		\begin{columns}[c]
+			
+			% -------------------------------------------------
+			% Motivation
+			% -------------------------------------------------
+			\begin{column}{0.45\textwidth}
+				\centering
+				
+				\textbf{\Large Why ARD?}
+				
+				\begin{itemize}
+					\item ARD is a \textbf{workaround} for the PSTD limitations
+					%
+					\item PSTD is limited to \textbf{rectangular domains} with \textbf{homogeneous Neumann boundaries}
+					%
+					\item ARD allows us to employ PSTD for \textbf{arbitrarily shaped domains} with \textbf{absorbing boundaries}
+				\end{itemize}
+				
+			\end{column}
+			
+			% -------------------------------------------------
+			% Main idea / preprocessing
+			% -------------------------------------------------
+			\begin{column}{0.45\textwidth}
+				\centering
+				
+				\vspace{5mm}
+				
+				\textbf{\Large How does ARD work?}
+				
+				\vspace{0mm}
+				
+				\begin{enumerate}
+					\item Domain voxelization
+					\item Rectangular decomposition
+					\item Independent evolution of each subdomain
+					\item Localized interface correction
+				\end{enumerate}
+				
+				\vspace{0mm}
+				
+				\includegraphics[width=0.9\linewidth]
+				{images/ard_preprocessing.png}
+				
+			\end{column}
+			
+		\end{columns}
+		
+	\end{frame}
+	
+	\begin{frame}{2. Adaptive Rectangular Decomposition:  Continuity Restoration Problem}
+		
+		\begin{itemize}
+			\item Consider a domain $\Omega = [0,L]$ split into two non-overlapping subdomains
+			$\Omega_1 = [0,L/2]$ and $\Omega_2 = [L/2,L]$:
+			\begin{center}
+				\begin{tikzpicture}[scale=0.4, every node/.style={transform shape}]
+					% 1. Subdomains (adjacent, no overlap)
+					\draw[subdom=red!80]   (-5,-1.5) rectangle (0,-0.9);
+					\draw[subdom=black!80] (0,-1.5) rectangle (5,-0.9);
+					
+					% 2. Bottom brace for \Omega_1
+					\draw[mybrace] (-5,-1.6) -- (0,-1.6) 
+					node[midway, yshift=-30pt] {\Huge $\Omega_1 = [0,L/2]$};
+					
+					% 3. Top brace for \Omega_2
+					\draw[mybrace] (5,-0.8) -- (0,-0.8) 
+					node[midway, yshift=30pt] {\Huge $\Omega_2 = [L/2,L]$};
+				\end{tikzpicture}
+			\end{center}
+			\item We impose homogeneous Neumann conditions at the artificial interface
+			$\Gamma = \{L/2\}$
+			\item We need a way to \textbf{compute the global solution} in $\Omega$ \textbf{starting from the local solutions} in $\Omega_1$ and $\Omega_2$
+			\item We approach this problem through \textbf{distributional Laplacian decomposition}
+		\end{itemize}
+		
+	\end{frame}
+	
+	\begin{frame}{2. Adaptive Rectangular Decomposition:  Distributional Laplacian Decomposition}
+		
+		For a piecewise smooth field, we have that
+		
+		\vspace{-4mm}
+		
+		\[
+		\boxed{
+			\underbrace{\bar u_{xx}}_{\text{Distributional Laplacian}}
+			=
+			\underbrace{\overline{u_{xx}}}_{\text{Piecewise Laplacian}}
+			+
+			\underbrace{\cancel{[\partial_x u]_\Gamma\,\delta_\Gamma}}_{\text{Jump in the normal derivative}}
+			+
+			\underbrace{[u]_\Gamma\,\delta'_\Gamma}_{\text{Jump in the field}}
+		}
+		\]
+		
+		where $[\cdot]_\Gamma$ is the \textbf{jump operator} across the interface and $\delta_\Gamma$ is the Dirac delta
+		
+		\vspace{3mm}
+		
+		This means that, the damped wave equation over the decomposed domain becomes
+		\begin{equation*}
+			\bar u_{tt}
+			+
+			\gamma\bar u_t
+			-
+			\nu\overline{u_{txx}}
+			-
+			c^2\overline{u_{xx}}
+			=
+			\underbrace{c^2[u]\delta_\Gamma'
+				+
+				\nu[\dot u]\delta_\Gamma'}_{\text{\large\bfseries Correction terms}}
+		\end{equation*}
+		
+	\end{frame}
+	
+	\begin{frame}{2. Adaptive Rectangular Decomposition:  Continuity Restoration Strategy}
+		
+		\centering
+		\includegraphics[width=0.95\textwidth]{images/interface_handling.png}
+		
+		\begin{itemize}
+			\item We start from the \textbf{local solution} in the two subdomains
+			\item Then, we \textbf{enforce the correction term} $c^2[u]\delta_\Gamma'
+			+
+			\nu[\dot u]\delta_\Gamma'$
+			\item Finally, we obtain the solution of the \textbf{global problem}
+		\end{itemize}
+		
+	\end{frame}
+	
+	%------------------------------------------------------------------------------
+	% ARD-PSTD: time step
+	%------------------------------------------------------------------------------
+	\begin{frame}{2. Adaptive Rectangular Decomposition: Interface Discretization}
+		
+		\small
+		\setlength{\parskip}{0pt}
+		\setlength{\abovedisplayskip}{3pt}
+		\setlength{\belowdisplayskip}{3pt}
+		\setlength{\abovedisplayshortskip}{3pt}
+		\setlength{\belowdisplayshortskip}{3pt}
+		
+		\textbf{From the continuous to the discrete correction:}
+		\[
+		[u]_\Gamma\delta'_\Gamma
+		\;\longrightarrow\; C_{\mathrm{res}}\mathbf u,
+		\qquad C_{\mathrm{res}}=L_h-L_h^{(N)}.
+		\]
+		$L_h$: global discrete Laplacian; \quad
+		$L_h^{(N)}$: piecewise discrete Laplacian with Neumann BCs.
+		
+		\vspace{2mm}
+		
+		\textbf{Example: second-order centred stencil}
+		
+		\begin{columns}[c,onlytextwidth]
+			\begin{column}{0.38\textwidth}
+				\centering
+				\begin{tikzpicture}[x=1.05cm,y=0.65cm,>=Stealth]
+					\draw[thick] (-2.05,0)--(2.05,0);
+					
+					\draw[dashed,thick] (0,-0.65)--(0,0.65)
+					node[above] {$\Gamma$};
+					
+					\node at (-1.35,0.65) {$\Omega_1$};
+					\node at (1.35,0.65) {$\Omega_2$};
+					
+					\foreach \x/\lab in {
+						-1.5/{j-1},-0.5/j,0.5/{j+1},1.5/{j+2}
+					} {
+						\fill (\x,0) circle (1.6pt);
+						\node[below] at (\x,0) {$u_{\lab}$};
+					}
+					
+					\draw[<->,thick] (-0.5,0.2)--(0.5,0.2);
+				\end{tikzpicture}
+			\end{column}
+			
+			\begin{column}{0.60\textwidth}
+				\[
+				\begin{aligned}
+					(L_h\mathbf u)_j
+					&=\frac{u_{j-1}-2u_j+u_{j+1}}{\Delta x^2},
+					\\[1mm]
+					(L_h^{(N)}\mathbf u)_j
+					&=\frac{u_{j-1}-u_j}{\Delta x^2}.
+				\end{aligned}
+				\]
+			\end{column}
+		\end{columns}
+		
+		\vspace{1mm}
+		
+		\[
+		\begin{pmatrix}
+			(C_{\mathrm{res}}\mathbf u)_j\\
+			(C_{\mathrm{res}}\mathbf u)_{j+1}
+		\end{pmatrix}
+		=\frac{1}{\Delta x^2}
+		\begin{pmatrix}
+			-1&1\\
+			1&-1
+		\end{pmatrix}
+		\begin{pmatrix}
+			u_j\\u_{j+1}
+		\end{pmatrix}.
+		\]
+		
+		\vspace{1mm}
+		
+		\textbf{Discrete interface source:}
+		$c^2 C_{\mathrm{res}}\mathbf u
+		+\nu C_{\mathrm{res}}\dot{\mathbf u}$.
+		\quad Only the interface nodes are affected.
+		
+	\end{frame}
+	
+	\begin{frame}{2. Adaptive Rectangular Decomposition: 3D Benchmark}
+		\pgfsetblendmode{multiply}
+		\centering
+		\setlength{\parskip}{0pt}
+		\footnotesize
+		Lossless 3D ARD-PSTD simulation: horizontal $xy$ slices at $z=3.0$ m.\par
+		$\Delta h=0.20$ m.
+		
+		\vspace{1mm}
+		\setlength{\tabcolsep}{3pt}
+		\begin{tabular}{ccc}
+			\includegraphics[width=0.23\textwidth]{images/ard_slice_t03.png} &
+			\includegraphics[width=0.23\textwidth]{images/ard_slice_t08.png} &
+			\includegraphics[width=0.23\textwidth]{images/ard_slice_t16.png} \\
+			$t=0.03$ s & $t=0.08$ s & $t=0.16$ s
+		\end{tabular}\par
+		
+		\vspace{1mm}
+		\includegraphics[width=0.55\textwidth]{images/ard_colorbar.png}\par
+		
+		\vspace{1mm}
+		{\footnotesize Wavefronts cross the virtual interfaces without
+			visible discontinuities.\par}
+	\end{frame}
+	
+	\begin{frame}{2. ARD: Cross-solver frequency response}
+		\pgfsetblendmode{multiply}
+		\centering
+		\includegraphics[width=0.88\textwidth,height=0.62\textheight,keepaspectratio]{images/ard_3d_frequency_response.png}
+		
+		\vspace{2mm}
+		\begin{block}{}
+			\centering\small
+			Below 200 Hz, coarse ARD-PSTD, fine FDTD, and fine TD-FEM agree closely on the modal peaks in the three-subdomain room.
+		\end{block}
+	\end{frame}
+	
+	\begin{frame}{2. ARD: Damping in the three-subdomain room}
+		\pgfsetblendmode{multiply}
+		\centering
+		\setlength{\parskip}{0pt}
+		\footnotesize
+		3D ARD-PSTD simulation: horizontal $xy$ slices at $z=3.0$ m.\par
+		$\Delta h=0.20$ m, $t=0.08$ s, damping coefficient $\nu$ in $\mathrm{m^2/s}$.
+		
+		\vspace{1mm}
+		\setlength{\tabcolsep}{3pt}
+		\begin{tabular}{cccc}
+			\includegraphics[width=0.20\textwidth]{images/ard_slice_damp_lossless.png} &
+			\includegraphics[width=0.20\textwidth]{images/ard_slice_damp_low.png} &
+			\includegraphics[width=0.20\textwidth]{images/ard_slice_damp_real.png} &
+			\includegraphics[width=0.20\textwidth]{images/ard_slice_damp_high.png} \\
+			{\scriptsize $\nu=0$} &
+			{\scriptsize $\nu=2.4\times10^{-6}$} &
+			{\scriptsize $\nu=1.2\times10^{-5}$} &
+			{\scriptsize $\nu=5.9\times10^{-5}$}
+		\end{tabular}\par
+		
+		\vspace{1mm}
+		\includegraphics[width=0.55\textwidth]{images/ard_colorbar.png}\par
+		
+		\vspace{1mm}
+		{\footnotesize Increasing $\nu$ progressively smooths the
+			reverberant field.\par}
+	\end{frame}
+	
+	% Topics index
+	\renewcommand{\currentnavsection}{6}
+	\begin{frame}[plain,noframenumbering,label=nav-inversion]
+		
+		%\vspace{-1cm}
+		\begin{center}
+			\sffamily\huge\bfseries\color{black} 6 - Differentiable Physics Neural Networks
+			\\ for Sound Field Reconstruction
+		\end{center}
+		
+		\vspace{2mm}
+		\begin{center}
+			\includegraphics[width=0.6\textwidth]{images/inverse_problem.png}
+		\end{center}
+		
+	\end{frame}
+	
+	\begin{frame}{3. Differentiable Physics Neural Network: Architecture}
+		
+		\note{
+			The DPNN combines a neural representation of the unknown initial
+			pressure field with a differentiable physical solver.
+			The network predicts the initial condition, while gamma and nu are
+			optimized as trainable physical parameters.
+			The solver maps these quantities to the pressure measured at sparse sensors.
+			The mismatch with observations is then backpropagated through the solver.
+		}
+		
+		\centering
+		
+		\begin{tikzpicture}[
+			>=Stealth,
+			thick,
+			transform shape,
+			scale=0.7,
+			every node/.style={align=center},
+			box/.style={
+				draw,
+				rounded corners,
+				minimum height=1.1cm,
+				minimum width=2.4cm,
+				fill=blue!10
+			},
+			solver/.style={
+				draw,
+				rounded corners,
+				minimum height=1.5cm,
+				minimum width=3.0cm,
+				fill=red!10
+			}
+			]
+			
+			% Input and network
+			\node (x) {$x\in[-1,1]$};
+			
+			\node[box, right=1.0cm of x] (siren) {
+				\textbf{SIREN}\\
+				{\scriptsize trainable weights $\Theta$}
+			};
+			
+			\node[box, right=1.0cm of siren] (u0) {
+				$u_0(x;\Theta)$
+			};
+			
+			% Physical parameters
+			\node[box, below=1.5cm of siren] (params) {
+				$\xi_\gamma,\xi_\nu$
+			};
+			
+			\node[right=0.8cm of params] (mapping) {
+				$\displaystyle
+				\begin{gathered}
+					\gamma=\gamma_{\mathrm{ref}}e^{\xi_\gamma},\\
+					\nu=\nu_{\mathrm{ref}}e^{\xi_\nu}
+				\end{gathered}
+				$
+			};
+			
+			% Solver
+			\node[solver, right=1.5cm of u0] (solver) {
+				\textbf{Differentiable}\\
+				\textbf{PSTD solver}
+			};
+			
+			% Output
+			\node[right=1.0cm of solver] (pred) {
+				$u_{\mathrm{pred}}(x_i,t)$
+			};
+			
+			\node[below=0.6cm of pred] (obs) {
+				$u_{\mathrm{obs}}(x_i,t)$
+			};
+			
+			% Loss
+			\node[
+			draw,
+			circle,
+			minimum size=1.0cm,
+			right=1.0cm of pred,
+			yshift=-0.3cm
+			] (loss) {
+				$\mathcal L$
+			};
+			
+			% Forward arrows
+			\draw[->] (x) -- (siren);
+			\draw[->] (siren) -- (u0);
+			\draw[->] (u0) -- (solver);
+			\draw[->] (params) -- (mapping);
+			\draw[->] (mapping) -- (solver);
+			
+			\draw[->] (solver) -- (pred);
+			\draw[->] (pred) -- (loss);
+			\draw[->] (obs) -- (loss);
+			
+			% Backpropagation to SIREN
+			\draw[
+			->,
+			dashed
+			]
+			(loss.north west)
+			.. controls +(0,1.2) and +(0,1.2) ..
+			(siren.north)
+			node[midway, above, font=\scriptsize]
+			{automatic differentiation};
+			
+			% Backpropagation to physical parameters
+			\draw[
+			->,
+			dashed
+			]
+			(loss.south west)
+			.. controls +(-1.0,-1.2) and +(1.0,-1.2) ..
+			(params.south)
+			node[midway, below, font=\scriptsize, rotate=10]
+			{automatic differentiation};
+			
+		\end{tikzpicture}
+		
+		\vspace{-7mm}
+		
+		\begin{itemize}
+			\item \textbf{Unknown initial condition:} represented continuously by SIREN
+			\item \textbf{Unknown damping coefficients:} unconstrained $\xi_\gamma,\xi_\nu$ give strictly positive $\gamma,\nu$
+			\item \textbf{Physics layer:} differentiable PSTD solver strongly enforces the wave equation
+			\item \textbf{Inverse problem:} sparse sensor data $u_{\mathrm{obs}}(x_i,t)$ drive the joint optimization
+		\end{itemize}
+		
+	\end{frame}
+	
+	\begin{frame}{3. Differentiable Physics Neural Network: Data-fitting Objective and Differentiable Solver}
+		
+		\note{
+			The DPNN is trained by matching sparse noisy sensor measurements.
+			The physical dynamics are embedded in the differentiable numerical solver,
+			so the proposed objective contains no external regularization term.
+			
+			For the forward model, we use the homogeneous PSTD solver.
+			Since there is no time-dependent forcing, the exact modal solution at each
+			time instant can be evaluated independently. Therefore, all requested
+			time instants can be computed in parallel rather than through sequential
+			time stepping as in standard numerical methods.
+		}
+		
+		% =========================================================
+		% Objective function
+		% =========================================================
+		
+		\centering
+		\textbf{Data-fitting objective}
+		
+		\vspace{-5mm}
+		
+		\small
+		\begin{equation*}
+			\mathcal{L}(\Theta,\xi_\gamma,\xi_\nu)
+			=
+			\frac{1}{S N_t}
+			\sum_{s=1}^{S}\sum_{n=0}^{N_t-1}
+			\left|
+			u_{\mathrm{pred}}(x_s,t_n;\Theta,\xi_\gamma,\xi_\nu)
+			-
+			u_{\mathrm{obs}}(x_s,t_n)
+			\right|^2
+		\end{equation*}
+		
+		\vspace{0mm}
+		\hrule
+		\vspace{0mm}
+		
+		% =========================================================
+		% Differentiable solver
+		% =========================================================
+		
+		\textbf{Differentiable homogeneous PSTD solver}
+		
+		\vspace{0mm}
+		
+		\begin{tikzpicture}[
+			>=Stealth,
+			thick,
+			transform shape,
+			every node/.style={align=center},
+			box/.style={
+				draw,
+				rounded corners,
+				minimum height=0.95cm,
+				minimum width=2.8cm,
+				fill=blue!10
+			}
+			]
+			
+			% Initial state
+			\node[box] (init) {
+				$u_0(x;\Theta),\;\gamma,\;\nu$
+			};
+			
+			% Exact propagation
+			\node[
+			box,
+			right=1.5cm of init,
+			minimum width=4.0cm
+			] (solver) {
+				\textbf{Exact modal propagation}\\
+				$\displaystyle
+				\mathbf Z_m(t)
+				=
+				S_m(t)\mathbf Z_m(0)
+				$
+			};
+			
+			% Measurements
+			\node[
+			box,
+			right=1.5cm of solver
+			] (output) {
+				$u_{\mathrm{pred}}(x_i,t)$
+			};
+			
+			\draw[->] (init) -- (solver);
+			\draw[->] (solver) -- (output);
+			
+		\end{tikzpicture}
+		
+		\vspace{-4mm}
+		
+		\[
+		\boxed{
+			\mathbf Z_m(t_1),\;
+			\mathbf Z_m(t_2),\;
+			\ldots,\;
+			\mathbf Z_m(t_K)
+		}
+		\qquad
+		\text{evaluated independently and in parallel}
+		\]
+		
+		\vspace{1mm}
+		
+		Fully vectorized forward evaluation and backpropagation through the solver
+		
+	\end{frame}
+	
+	\begin{frame}{3. DPNN benchmark: physical experiments}
+		\small
+		\textbf{Three initial pressure profiles} on a 1D domain $[0,2]$ m:
+		\begin{itemize}
+			\item \textbf{Standing waves:} sum of the first five cosine modes
+			\item \textbf{Gaussian pulse:} smooth, centred at $x=1$ m, $\sigma=0.1$ m
+			\item \textbf{Triangular pulse:} non-smooth, centred at $x=1$ m, half-width $0.1$ m
+		\end{itemize}
+		\vspace{2mm}
+		\textbf{Synthetic microphone recordings}
+		\begin{itemize}
+			\item \textbf{10 sensors}, recording for \textbf{2 s} at 41 instants ($\Delta t=0.05$ s)
+			\item Gaussian measurement noise at \textbf{30 dB signal-to-noise ratio}
+			\item Common medium: $c=1$ m/s, $\gamma=0.1$ s$^{-1}$, $\nu=0.005$ m$^2$/s
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{3. DPNN benchmark: compared methods}
+		\setbeamercolor{block title}{fg=black,bg=black!12}
+		\setbeamercolor{block body}{fg=black,bg=black!5}
+		\begin{columns}[T,onlytextwidth]
+			\begin{column}{0.32\textwidth}
+				\begin{block}{PSTD-DPNN}
+					\footnotesize
+					Initial field: SIREN, 3 hidden layers of 32 units.\\[2mm]
+					\textbf{2,211} trainable parameters.\\[2mm]
+					Exact modal propagator; 40 spatial nodes.
+				\end{block}
+			\end{column}
+			\begin{column}{0.32\textwidth}
+				\begin{block}{FDTD-DPNN}
+					\footnotesize
+					Initial field: SIREN, 3 hidden layers of 32 units.\\[2mm]
+					\textbf{2,211} trainable parameters.\\[2mm]
+					Second-order differences; 41 spatial nodes.
+				\end{block}
+			\end{column}
+			\begin{column}{0.32\textwidth}
+				\begin{block}{PINN}
+					\footnotesize
+					Space-time field: SIREN, 4 hidden layers of 128 units.\\[2mm]
+					\textbf{50,051} trainable parameters.\\[2mm]
+					PDE residual at 300 collocation points per epoch.
+				\end{block}
+			\end{column}
+		\end{columns}
+		\vspace{3mm}
+		\centering\small
+		All methods estimate $\gamma$ and $\nu$ and use \textbf{350 Adam epochs on CPU}.
+	\end{frame}
+	
+	\begin{frame}{3. DPNN benchmark: quantitative comparison}
+		\centering
+		\small
+		\begin{tabular}{llrr}
+			\toprule
+			Profile & Method & Field error & Time / epoch \\
+			\midrule
+			Standing waves & PSTD-DPNN & 6.21\% & 12.5 ms \\
+			& FDTD-DPNN & 7.90\% & 21.6 ms \\
+			& PINN & \textbf{2.80\%} & 95.1 ms \\
+			\midrule
+			Gaussian pulse & PSTD-DPNN & \textbf{1.68\%} & \textbf{12.1 ms} \\
+			& FDTD-DPNN & 5.91\% & 21.0 ms \\
+			& PINN & 5.73\% & 93.1 ms \\
+			\midrule
+			Triangular pulse & PSTD-DPNN & \textbf{3.09\%} & \textbf{13.8 ms} \\
+			& FDTD-DPNN & 14.67\% & 22.4 ms \\
+			& PINN & 28.20\% & 91.3 ms \\
+			\bottomrule
+		\end{tabular}
+		
+		\vspace{2mm}
+		\footnotesize
+		The \textbf{PINN is most accurate for standing waves}, but represents the full space-time field with \textbf{50,051 parameters} and takes 95.1 ms/epoch. PSTD-DPNN represents only the initial field (2,211 parameters) and takes 12.5 ms/epoch. It has the lowest error for the two localized profiles.
+	\end{frame}
+	
+	\begin{frame}{3. DPNN benchmark: what determines parameter recovery}
+		\centering
+		\small
+		\begin{tabular}{lrrr}
+			\toprule
+			Profile & PSTD-DPNN field error & $\gamma$ error & $\nu$ error \\
+			\midrule
+			Standing waves & 6.21\% & \textbf{86.0\%} & 11.0\% \\
+			Gaussian pulse & 1.68\% & 3.5\% & 2.0\% \\
+			Triangular pulse & 3.09\% & 4.7\% & 3.6\% \\
+			\bottomrule
+		\end{tabular}
+		
+		\vspace{3mm}
+		\begin{block}{}
+			\centering\small
+			\textbf{Modal decay depends on $\gamma+\nu k^2$.} Limited or unevenly observed modal content can make the two contributions difficult to separate, offering a possible explanation for the larger standing-wave errors. The localized cases recover both parameters within \textbf{5\%}.
+		\end{block}
+	\end{frame}
+	
+	\begin{frame}{3. DPNN benchmark: multimodal standing waves}
+		\pgfsetblendmode{multiply}
+		\centering
+		\begin{columns}[c,onlytextwidth]
+			\begin{column}{0.38\textwidth}
+				\centering
+				\includegraphics[width=\textwidth]{images/0_StandingWaves_u0_recon.pdf}
+				\vspace{1mm}
+				{\scriptsize Reconstruction of $u_0(x)$}
+			\end{column}
+			\begin{column}{0.58\textwidth}
+				\centering
+				\includegraphics[width=\textwidth]{images/0_StandingWaves_spacetime.png}
+				\vspace{1mm}
+				{\scriptsize Reference field and absolute errors}
+			\end{column}
+		\end{columns}
+		
+		\vspace{2mm}
+		\begin{block}{}
+			\centering
+			\small
+			For multimodal standing waves, the tested PINN gives the lowest field error (\textbf{2.80\%}). PSTD-DPNN and FDTD-DPNN give 6.21\% and 7.90\%, while PSTD-DPNN takes \textbf{12.5 ms/epoch} versus 95.1 ms/epoch for the PINN.
+		\end{block}
+	\end{frame}
+	
+	\begin{frame}{3. DPNN benchmark: smooth Gaussian pulse}
+		\pgfsetblendmode{multiply}
+		
+		\centering
+		
+		\vspace{0mm}
+		
+		\begin{columns}[c,onlytextwidth]
+			
+			% Initial condition
+			\begin{column}{0.38\textwidth}
+				\centering
+				\includegraphics[
+				width=\textwidth
+				]{images/1_Smooth_u0_recon.pdf}
+				
+				\vspace{1mm}
+				{\scriptsize Reconstruction of $u_0(x)$}
+			\end{column}
+			
+			% Spacetime
+			\begin{column}{0.58\textwidth}
+				\centering
+				\includegraphics[width=\textwidth]{images/1_Smooth_spacetime.png}
+				
+				\vspace{1mm}
+				{\scriptsize Reference field and absolute errors}
+			\end{column}
+			
+		\end{columns}
+		
+		\vspace{4mm}
+		
+		\begin{block}{}
+			\centering
+			\small
+			For the smooth pulse, PSTD-DPNN gives \textbf{1.68\% field error} and recovers $\gamma$ and $\nu$ within 3.5\% and 2.0\%. The tested PINN gives 5.73\% field error and costs 93.1 ms/epoch, versus \textbf{12.1 ms/epoch} for PSTD-DPNN.
+		\end{block}
+		
+	\end{frame}
+	
+	\begin{frame}{3. DPNN benchmark: non-smooth triangular pulse}
+		\pgfsetblendmode{multiply}
+		\centering
+		\begin{columns}[c,onlytextwidth]
+			\begin{column}{0.38\textwidth}
+				\centering
+				\includegraphics[width=\textwidth]{images/2_Triangle_u0_recon.pdf}
+				\vspace{1mm}
+				{\scriptsize Reconstruction of $u_0(x)$}
+			\end{column}
+			\begin{column}{0.58\textwidth}
+				\centering
+				\includegraphics[width=\textwidth]{images/2_Triangle_spacetime.png}
+				\vspace{1mm}
+				{\scriptsize Reference field and absolute errors}
+			\end{column}
+		\end{columns}
+		\vspace{4mm}
+		\begin{block}{}
+			\centering\small
+			PSTD-DPNN gives \textbf{3.09\% field error} and estimates both attenuation parameters within \textbf{5\%} in this test. FDTD-DPNN and the tested PINN baseline show 14.67\% and 28.20\% field error, respectively.
+		\end{block}
+	\end{frame}
+	
+	\renewcommand{\currentnavsection}{7}
+	\begin{frame}[plain,noframenumbering,label=nav-conclusions]
+		\begin{center}
+			\sffamily\huge\bfseries\color{black} 7 - Conclusion and Future Work
+		\end{center}
+	\end{frame}
+	
+	\begin{frame}{Conclusions and original contributions}
+		\small
+		\begin{itemize}
+			\item \textbf{PSTD.} Extended the method to the damped wave equation and derived exact time evolution for the retained modes with piecewise constant forcing.
+			\item \textbf{OSWR.} Formulated the method for the damped wave equation and derived a convergence factor to select Robin parameters. Optimization accelerated convergence in the tested cases.
+			\item \textbf{ARD.} Derived the interface correction for the damped wave equation via distributional Laplacian decomposition. This formulation provides a basis for extending ARD to other partial differential equations. In the three-subdomain room, modal peaks agreed with those from monolithic solvers below 200 Hz.
+			\item \textbf{DPNN.} Embedded PSTD in a neural network to reconstruct the initial field and estimate damping jointly. PSTD-DPNN gave the lowest field error for the two localized pulses. The PINN gave the lowest error for standing waves.
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Future work}
+		\begin{itemize}
+			\item \textbf{OSWR.} Seek analytical formulas relating the optimal Robin parameters $q$ and $r$ to the physical and geometric parameters, using equioscillation and asymptotic analysis.
+			\item \textbf{ARD.} Test higher-order integration of the interface correction and analyse stability of the full split update. Quantify the error introduced by staircasing curved walls across frequencies and angles of incidence.
+			\item \textbf{DPNN.} Test joint field and damping recovery in three dimensions with PSTD, then also test it with a differentiable ARD solver for arbitrarily shaped rooms.
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}[plain,noframenumbering]{Ending}
+		\begin{center}
+			\Huge
+			Thanks for your attention!
+		\end{center}
+	\end{frame}
+	
+	% References
+	%\begin{frame}{References}
+	%\bibliographystyle{plain}
+	%\bibliography{ref.bib}
+	%\end{frame}
+	
 \end{document}
