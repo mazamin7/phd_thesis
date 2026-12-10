@@ -2141,6 +2141,74 @@
 		
 	\end{frame}
 	
+	\begin{frame}{FDTD vs PSTD: Beyond Accuracy}
+		\centering
+		\textbf{PSTD seems to be the perfect method. Is it really?}
+		
+		\vspace{1mm}
+		{\small
+			\setlength{\tabcolsep}{4pt}
+			\setlength{\aboverulesep}{1pt}
+			\setlength{\belowrulesep}{1pt}
+			\renewcommand{\arraystretch}{1.0}
+			\begin{tabular}{@{}>{\raggedright\arraybackslash}m{0.25\textwidth}
+					>{\centering\arraybackslash}m{0.345\textwidth}
+					>{\centering\arraybackslash}m{0.345\textwidth}@{}}
+				\toprule
+				& \textbf{FDTD} & \textbf{PSTD} \\
+				\midrule
+				\textbf{Domain geometry} & Flexible geometries & Rectangular domains \\
+				\textbf{Boundary conditions} & Flexible boundary conditions & Homogeneous Neumann \\
+				\midrule
+				\textbf{Spatial discretization}
+				& \begin{minipage}[c]{\linewidth}
+					\centering
+					\textbf{Local stencils}\par\vspace{0.4mm}
+					\begin{tikzpicture}[x=0.50cm,y=0.44cm]
+						\path[use as bounding box] (-0.12,-0.12) rectangle (6.12,1.05);
+						\draw[gray!65] (0,0)--(6,0);
+						\foreach \i in {0,...,6}{\fill[gray!35] (\i,0) circle (1.7pt);}
+						\foreach \i in {2,4}{
+							\draw[thick,black!75,-]
+							(\i,0.12) .. controls (\i,0.62) and (3,0.62) .. (3,0.12);
+							\fill[black!80] (\i,0) circle (2pt);
+						}
+						\fill[red!80!black] (3,0) circle (2.4pt);
+					\end{tikzpicture}
+				\end{minipage}
+				& \begin{minipage}[c]{\linewidth}
+					\centering
+					\textbf{Global spectral operators}\par\vspace{0.4mm}
+					\begin{tikzpicture}[x=0.50cm,y=0.44cm]
+						\path[use as bounding box] (-0.12,-0.12) rectangle (6.12,1.05);
+						\draw[gray!65] (0,0)--(6,0);
+						\foreach \i in {0,1,2,4,5,6}{
+							\pgfmathsetmacro{\arcH}{0.25*abs(\i-3)}
+							\draw[black!70,-]
+							(\i,0.12) .. controls (\i,\arcH+0.12) and (3,\arcH+0.12) .. (3,0.12);
+							\fill[black!80] (\i,0) circle (2pt);
+						}
+						\fill[red!80!black] (3,0) circle (2.4pt);
+					\end{tikzpicture}
+				\end{minipage} \\
+				\midrule
+				\textbf{Temporal stability}
+				& Conditionally stable\newline
+				$\displaystyle \mathrm{CFL}=\frac{c\Delta t}{\Delta h}\leq\frac{1}{\sqrt{d}}$
+				& Unconditionally stable\newline
+				$\displaystyle \Delta t$ is arbitrary \\
+				\bottomrule
+			\end{tabular}
+		}
+		
+		\vspace{1mm}
+		{\footnotesize $d$: number of spatial dimensions (1, 2 or 3); $\Delta h$: uniform grid spacing.\par}
+		\vspace{1.5mm}
+		{\small\itshape Can we retain the advantages of PSTD while overcoming its limitations?\par}
+		
+		\note{Looking at the previous results, PSTD might seem to be the perfect numerical method. However, our DCT-based formulation is restricted to rectangular domains with homogeneous Neumann boundary conditions. FDTD is more flexible in both respects. FDTD uses local stencils, whereas the spectral spatial operator is global. The CFL bound shown is the standard interior root condition on a uniform Cartesian grid with the centered Laplacian. For our exact homogeneous modal propagator, there is no CFL restriction: we can evaluate the solution directly at any future time. With time-dependent forcing, accuracy still depends on the forcing approximation. Interface coupling in ARD will introduce additional restrictions.}
+	\end{frame}
+	
 	% Topics index
 	\renewcommand{\currentnavsection}{5}
 	\begin{frame}[plain,noframenumbering,label=nav-decomposition]
@@ -2299,6 +2367,151 @@
 			\end{itemize}
 		\end{frame}
 	\end{comment}
+	
+	% Insert immediately after the frame "Domain Decomposition: Overview".
+	% Uses TikZ (arrows.meta, positioning) and booktabs, already in main.tex.
+	
+	\begin{frame}{Optimized Schwarz Waveform Relaxation: space-time domain decomposition}
+		\note{OSWR is a space-time iterative method. Each local problem is solved over
+			a time window. The transmission conditions use interface waveforms from the
+			other subdomain, and their parameters can be optimized to accelerate convergence.}
+		\centering
+		\textbf{Overlapping subdomains, coupled over an entire time window}
+		\vspace{2mm}
+		\begin{columns}[c,onlytextwidth]
+			\begin{column}{0.54\textwidth}
+				\centering
+				\begin{tikzpicture}[>=Stealth,thick,font=\small]
+					% Overlapping space-time cylinders
+					\fill[red!12] (0,0) rectangle (3.4,3.55);
+					\fill[black!9] (2.1,0) rectangle (5.5,3.55);
+					\fill[red!20!black!12] (2.1,0) rectangle (3.4,3.55);
+					\draw[red!75!black] (0,0) rectangle (3.4,3.55);
+					\draw[black!75] (2.1,0) rectangle (5.5,3.55);
+					\node[red!75!black] at (0.95,3.18) {$\Omega_1$};
+					\node at (4.55,3.18) {$\Omega_2$};
+					\node[font=\scriptsize] at (2.75,3.15) {Overlap};
+					% Arrows represent waveform exchange, not physical propagation.
+					\draw[->,red!75!black,line width=1.1pt] (1.35,2.38) -- (4.15,2.38);
+					\node[above,font=\scriptsize] at (2.75,2.38) {$\mathcal B_2 u_1$};
+					\draw[->,black!75,line width=1.1pt] (4.15,1.15) -- (1.35,1.15);
+					\node[below,font=\scriptsize] at (2.75,1.15) {$\mathcal B_1 u_2$};
+					\draw[->] (-0.35,-0.05) -- (-0.35,3.85) node[above] {$t$};
+					\node[left] at (-0.35,0) {$0$};
+					\node[left] at (-0.35,3.55) {$T$};
+					\draw[->] (0,-0.35) -- (5.85,-0.35) node[right] {$x$};
+					\node[below] at (2.1,-0.35) {$a$};
+					\node[below] at (3.4,-0.35) {$b$};
+				\end{tikzpicture}
+			\end{column}
+			\begin{column}{0.44\textwidth}
+				\centering
+				\begin{tikzpicture}[>=Stealth,
+					stepbox/.style={draw,align=center,text width=4.6cm,
+						minimum height=0.76cm,inner sep=3pt,font=\small}]
+					\node[stepbox] (solve) {Solve local problems\\over the time window};
+					\node[stepbox,below=3mm of solve] (exchange)
+					{Communication through\\transmission conditions};
+					\node[stepbox,below=3mm of exchange] (test)
+					{Convergence reached?};
+					\node[stepbox,below=3mm of test,draw=green!45!black]
+					(done) {Converged solution};
+					\draw[->,thick] (solve) -- (exchange);
+					\draw[->,thick] (exchange) -- (test);
+					\draw[->,thick] (test) -- node[right,font=\scriptsize]{Yes} (done);
+					\draw[->,thick,red!75!black] (test.east) -- ++(0.38,0)
+					|- node[pos=0.22,right,font=\scriptsize]{No} (solve.east);
+				\end{tikzpicture}
+			\end{column}
+		\end{columns}
+		\vspace{2mm}
+		\textit{Optimize transmission parameters to accelerate convergence.}
+	\end{frame}
+	
+	\begin{frame}{Adaptive Rectangular Decomposition: spatial domain decomposition}
+		\note{ARD takes a different approach. Non-overlapping rectangular subdomains
+			are initially decoupled by homogeneous Neumann conditions. At each time step,
+			local modal propagation and localized interface corrections are combined
+			without an iterative interface solve. Then the algorithm advances in time.}
+		\centering
+		\textbf{Non-overlapping subdomains, coupled at each time step}
+		\vspace{2mm}
+		\begin{columns}[c,onlytextwidth]
+			\begin{column}{0.54\textwidth}
+				\centering
+				\begin{tikzpicture}[>=Stealth,thick,font=\small]
+					% Time levels: independent local propagation and coupling.
+					\foreach \y/\n in {0/n,1.45/{n+1},2.90/{n+2}} {
+						\fill[red!12] (0,\y) rectangle (2.45,{\y+0.78});
+						\fill[black!9] (2.45,\y) rectangle (4.90,{\y+0.78});
+						\draw[red!75!black] (0,\y) rectangle (2.45,{\y+0.78});
+						\draw[black!75] (2.45,\y) rectangle (4.90,{\y+0.78});
+						\fill[green!45!black] (2.33,{\y+0.08}) rectangle (2.57,{\y+0.70});
+						\node at (1.16,{\y+0.39}) {$\Omega_1$};
+						\node at (3.74,{\y+0.39}) {$\Omega_2$};
+						\node[right] at (4.96,{\y+0.39}) {$t^{\n}$};
+					}
+					\foreach \y in {0,1.45} {
+						\draw[->,red!75!black] (1.16,{\y+0.85}) -- (1.16,{\y+1.38});
+						\draw[->,black!75] (3.74,{\y+0.85}) -- (3.74,{\y+1.38});
+					}
+					\draw[->] (-0.35,-0.05) -- (-0.35,3.88) node[above] {$t$};
+					\draw[->] (0,-0.35) -- (5.0,-0.35) node[right] {$x$};
+					\fill[green!45!black] (0.15,-0.85) rectangle (0.4,-0.60);
+					\node[right,font=\scriptsize] at (0.48,-0.725) {Localized interface correction};
+				\end{tikzpicture}
+			\end{column}
+			\begin{column}{0.44\textwidth}
+				\centering
+				\begin{tikzpicture}[>=Stealth,
+					stepbox/.style={draw,align=center,text width=4.6cm,
+						minimum height=0.84cm,inner sep=3pt,font=\small}]
+					\node[stepbox] (local) {Solve local problems with\\Homogeneous Neumann BCs};
+					\node[stepbox,below=4mm of local,draw=green!45!black] (couple)
+					{Localized correction\\at the interface};
+					\node[stepbox,below=4mm of couple] (next)
+					{Advance to next time step};
+					\draw[->,thick] (local) -- (couple);
+					\draw[->,thick] (couple) -- (next);
+					\draw[->,thick] (next.east) -- ++(0.38,0)
+					|- node[pos=0.22,right,font=\scriptsize]{$n\!+\!1$} (local.east);
+				\end{tikzpicture}
+			\end{column}
+		\end{columns}
+		\vspace{2mm}
+		\textit{One-shot coupling: no convergence loop within a time step.}
+	\end{frame}
+	
+	\begin{frame}{Why both? Two routes to efficient wave solvers}
+		\centering
+		\renewcommand{\arraystretch}{1.04}
+		\setlength{\tabcolsep}{5pt}
+		\small
+		\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}
+				>{\raggedright\arraybackslash}p{0.37\textwidth}
+				>{\raggedright\arraybackslash}p{0.37\textwidth}@{}}
+			\toprule
+			& \textbf{OSWR} & \textbf{ARD} \\
+			\midrule
+			\textbf{Decomposition} & Space-time; overlapping & Space; non-overlapping \\
+			\addlinespace[1pt]
+			\textbf{Coupling} & Robin-like conditions to optimize; iterate to convergence & Homogeneous Neumann BCs; one-shot correction per step \\
+			\addlinespace[1pt]
+			\textbf{Local solvers} & FDTD / FEM (Robin-like BCs) & PSTD (Neumann BCs) \\
+			\bottomrule
+		\end{tabular}
+		\vspace{2mm}
+		
+		\textit{The DCT-based PSTD solver does not directly support OSWR's Robin-like conditions.}
+		\vspace{1.5mm}
+		
+		\note{The two methods are complementary. OSWR needs discretizations able to
+			impose its Robin-like transmission conditions, such as FDTD. The particular
+			DCT-based PSTD formulation used here relies on homogeneous Neumann boundaries
+			and does not directly accommodate those transmission conditions. ARD exploits
+			this very restriction to obtain fast independent local solvers and restores
+			coupling through localized corrections.}
+	\end{frame}
 	
 	% 3. Schwarz WR Method (Expanded)
 	\begin{frame}{1. Optimized Schwarz Waveform Relaxation Method: Overview}
